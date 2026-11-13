@@ -109,7 +109,7 @@ export default function HomeHero() {
 
       <section
         aria-label="Tools I use"
-        className="hero-in pt-2 pb-28"
+        className="hero-in pt-2 pb-20 md:pb-28"
         style={d(1)}
       >
         <Marquee rows={marqueeRows} />

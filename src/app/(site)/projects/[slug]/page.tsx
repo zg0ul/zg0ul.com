@@ -212,7 +212,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </section>
 
       {p.featured_image && (
-        <section aria-label="Cover" className="pb-28">
+        <section aria-label="Cover" className="pb-20 md:pb-28">
           <div className="wrap rv">
             <div className="media clip aspect-[16/9] lg:aspect-[2/1]">
               <div className="zoom">
@@ -267,7 +267,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </section>
 
       {next && (
-        <section aria-label="Next project" className="pb-30">
+        <section aria-label="Next project" className="pb-20 md:pb-30">
           <div className="wrap">
             <Link
               href={`/projects/${next.slug}`}

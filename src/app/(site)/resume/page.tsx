@@ -64,7 +64,10 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section aria-label="Résumé" className="pb-36 [perspective:1600px]">
+      <section
+        aria-label="Résumé"
+        className="pb-24 [perspective:1600px] md:pb-36"
+      >
         <div className="wrap">
           <article className="paper-in mx-auto max-w-[880px] origin-top rounded-md bg-[#f6f4ec] px-6 pt-10 pb-12 text-[#15171c] shadow-[0_60px_120px_-40px_rgb(0_0_0/0.95),0_0_0_1px_rgb(240_235_216/0.08)] selection:bg-[#74c56b55] sm:px-16 sm:pt-14 sm:pb-16">
             <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-[#15171c] pb-4.5">
@@ -104,7 +107,7 @@ export default function ResumePage() {
                   </p>
                 </div>
                 <ul className="mt-1.5 list-disc pl-4 text-[13px] leading-[1.55] text-[#3a3c42]">
-                  {r.bullets.map((b) => (
+                  {r.bullets.slice(0, 3).map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>

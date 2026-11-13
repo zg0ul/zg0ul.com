@@ -27,7 +27,7 @@ export const experience: Role[] = [
     short:
       "React Native (Expo) apps in TypeScript, with Expo Router, React Query and Reanimated.",
     bullets: [
-      "React Native (Expo) apps in TypeScript with Expo Router, Zustand and React Query.",
+      "Build React Native (Expo) apps in TypeScript with Expo Router, Zustand and React Query.",
       "Forms with TanStack Form and Zod; motion with Reanimated and Moti.",
     ],
     stack: ["React Native", "Expo", "TypeScript", "NestJS"],
@@ -40,9 +40,11 @@ export const experience: Role[] = [
     short:
       "Sole mobile developer. Rebuilt the Flutter app and production moved to it. Wrote ~28% of the NestJS backend.",
     bullets: [
-      "Sole mobile developer. Rebuilt the Flutter app from scratch with Riverpod 3 and Clean Architecture; production moved to the rebuild.",
-      "54+ screens across 15 feature modules, ~122K lines of Dart.",
-      "~28% of the NestJS backend (169 endpoints) and the React admin panel.",
+      "Sole mobile developer; rebuilt the entire Flutter app from scratch with Riverpod 3 code generation and Clean Architecture, and production moved to the rebuild.",
+      "Delivered 54+ screens across 15 feature modules on a custom design system (~122K lines of Dart).",
+      "Wrote ~28% of the NestJS backend, including 169 REST endpoints for core fintech operations.",
+      "Built the React/Refine admin panel for internal operations and user management.",
+      "Shipped a bilingual (Arabic/English) UI, push notifications, multi-account budgeting and an AI financial chat to ~286 users.",
     ],
     stack: ["Flutter", "Dart", "Riverpod", "NestJS", "React", "Firebase"],
   },
@@ -53,19 +55,12 @@ export const experience: Role[] = [
     short:
       "YOLOv9 plate recognition, CNNs from scratch, and two full-stack geospatial AI tools.",
     bullets: [
-      "YOLOv9 UAE plate recognition and motion detection with custom post-processing.",
-      "Built Searchable Images and Searchable Maps, two full-stack AI tools.",
+      "Built motion detection and UAE license plate recognition with YOLOv9 and custom post-processing.",
+      "Wrote CNN models and image processing functions from scratch, without external libraries.",
+      "Built two full-stack AI tools: Searchable Images (AI image tagging and search) and Searchable Maps (plain-language geospatial queries).",
+      "Processed geospatial data with Python (rasterio), QGIS and PostgreSQL/PostGIS.",
     ],
     stack: ["Python", "YOLOv9", "QGIS", "PostGIS", "Next.js", "Gemini"],
-  },
-  {
-    title: "Data Science Intern",
-    company: "SHAI for AI",
-    period: "Mar — Jun 2023",
-    short:
-      "Churn prediction at 89% accuracy on 10,000+ records, plus automated preprocessing.",
-    bullets: ["Churn prediction at 89% accuracy on 10,000+ records."],
-    stack: ["Python", "Pandas", "scikit-learn"],
   },
   {
     title: "Fabrication Engineer Intern",
@@ -74,7 +69,9 @@ export const experience: Role[] = [
     short:
       "Designed and built the SARAB reading glasses: Fusion 360, 3D printing, laser cutting.",
     bullets: [
-      "Led the Fusion 360 design of the SARAB reading glasses; 3D printing and laser cutting.",
+      "Tech for Good team project: glasses that help blind people read by turning printed text into audio.",
+      "Led the Fusion 360 design of the glasses, built for a comfortable reading experience.",
+      "Learned 3D modelling, 3D printing and laser cutting on the job.",
     ],
     stack: ["Fusion 360", "3D printing", "Laser cutting"],
   },
@@ -259,6 +256,6 @@ export const marqueeRows = [
 ];
 
 export const stats = {
-  maluk: { value: "~260", label: "active users on my app" },
+  maluk: { value: "~286", label: "users on the app I built" },
   typing: { value: "70", unit: "wpm", label: "94% accuracy" },
 };

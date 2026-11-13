@@ -9,6 +9,14 @@
     --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
   }
+  /* Anchors (#contact, case-study index) stop below the sticky nav. */
+  html {
+    scroll-padding-top: 104px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+  }
   html.js.intro {
     --base: 2.75s;
   }
@@ -158,6 +166,83 @@
     border-color: var(--color-line);
     box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.8);
   }
+  /* Beats the html[data-scrolled] rule above so the open menu is opaque. */
+  html .site-nav .bar[data-open] {
+    background: rgb(14 16 21 / 0.97);
+  }
+  html[data-menu] {
+    overflow: hidden;
+  }
+  .menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgb(5 6 8 / 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .menu-backdrop[data-open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .burger {
+    position: relative;
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .burger i {
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    top: 50%;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 2px;
+    background: var(--color-foreground);
+    transition: transform 0.45s var(--ease-out);
+  }
+  .burger i:first-child {
+    transform: translateY(-4px);
+  }
+  .burger i:last-child {
+    transform: translateY(4px);
+  }
+  .burger[data-open] i:first-child {
+    transform: rotate(45deg);
+  }
+  .burger[data-open] i:last-child {
+    transform: rotate(-45deg);
+  }
+  .menu-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.5s var(--ease-io),
+      opacity 0.3s ease;
+  }
+  .menu-panel[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .menu-panel li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s var(--ease-out);
+  }
+  .menu-panel[data-open] li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 55ms + 120ms);
+  }
+
   .nl {
     position: relative;
     display: inline-flex;
@@ -526,10 +611,47 @@
     transform: scaleY(1);
     transform-origin: top;
   }
+  .xp[data-open] {
+    background: rgb(240 235 216 / 0.025);
+  }
+  .xp[data-open]::before {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  .xp-toggle {
+    transition:
+      transform 0.45s var(--ease-out),
+      background 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .xp:hover .xp-toggle {
+    border-color: var(--color-neon);
+    color: var(--color-neon);
+  }
+  .xp[data-open] .xp-toggle {
+    transform: rotate(45deg);
+    background: var(--color-neon);
+    border-color: var(--color-neon);
+    color: var(--color-background);
+  }
+  .xp-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.5s var(--ease-io),
+      opacity 0.35s ease;
+  }
+  .xp-panel[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
   .xp .co {
     transition: color 0.3s;
   }
-  .xp:hover .co {
+  .xp:hover .co,
+  .xp[data-open] .co {
     color: var(--color-neon);
   }
   .mail {
@@ -803,7 +925,13 @@
     background: var(--color-neon);
   }
   .case-prose ol {
+    list-style: decimal;
     padding-left: 1.3em;
+  }
+  .case-prose ol > li::marker {
+    color: var(--color-neon);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
   }
   .case-prose img {
     width: 100%;

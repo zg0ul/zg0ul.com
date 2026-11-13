@@ -102,6 +102,8 @@ export default function RootLayout({
       lang="en"
       className={`bg-background ${bricolage.variable} ${geist.variable} ${geistMono.variable} antialiased`}
       data-theme="dark"
+      // Lets Next disable smooth scrolling during route changes (else pages land mid-scroll).
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

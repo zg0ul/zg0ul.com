@@ -48,8 +48,11 @@ export default function MotionRuntime() {
       document.querySelectorAll<HTMLElement>("[data-par]").forEach((el) => {
         const r = (el.parentElement ?? el).getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const off =
+        // Elements are scaled ~1.12, so cap the shift at 5% of their height (no gaps).
+        const max = r.height * 0.05;
+        const raw =
           (r.top + r.height / 2 - mid) * parseFloat(el.dataset.par ?? "0");
+        const off = Math.max(-max, Math.min(max, raw));
         el.style.transform = `translate3d(0, ${(-off).toFixed(1)}px, 0)`;
       });
     };

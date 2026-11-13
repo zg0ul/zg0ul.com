@@ -23,7 +23,10 @@ const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 export default function AboutPage() {
   return (
     <>
-      <section aria-labelledby="ab-title" className="relative pt-14 pb-30">
+      <section
+        aria-labelledby="ab-title"
+        className="relative pt-14 pb-20 md:pb-30"
+      >
         <div
           className="halo -top-[200px] -right-20 size-[760px]"
           aria-hidden="true"
@@ -94,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="hw-title" className="pb-36">
+      <section aria-labelledby="hw-title" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="01"
@@ -106,7 +109,7 @@ export default function AboutPage() {
             {principles.map((pr, i) => (
               <div
                 key={pr.title}
-                className="bcard rv up flex min-h-[300px] flex-col justify-between"
+                className="bcard rv up flex flex-col justify-between md:min-h-[300px]"
                 style={d(i * 0.1)}
               >
                 <p className="kicker">{String(i + 1).padStart(2, "0")}</p>
@@ -210,7 +213,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ed-title" className="pt-10 pb-36">
+      <section aria-labelledby="ed-title" className="pt-10 pb-24 md:pb-36">
         <div className="wrap grid gap-4 lg:grid-cols-[1.1fr_1fr]">
           <div className="bcard rv up md:p-10">
             <p className="kicker mb-5">03 — Education</p>
@@ -266,7 +269,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sk-title" className="pb-36">
+      <section aria-labelledby="sk-title" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="04"

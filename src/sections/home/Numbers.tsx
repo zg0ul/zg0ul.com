@@ -77,7 +77,11 @@ export default async function Numbers() {
   const pad = gh?.days.length ? new Date(gh.days[0].date).getUTCDay() : 0;
 
   return (
-    <section id="numbers" aria-labelledby="num-title" className="pt-10 pb-36">
+    <section
+      id="numbers"
+      aria-labelledby="num-title"
+      className="pt-10 pb-24 md:pb-36"
+    >
       <div className="wrap">
         <SectionHead
           num="03"

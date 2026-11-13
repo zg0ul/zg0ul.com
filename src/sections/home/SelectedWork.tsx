@@ -23,7 +23,7 @@ export default function SelectedWork({
     <section
       id="work"
       aria-labelledby="work-title"
-      className="scroll-mt-24 pt-10 pb-36"
+      className="scroll-mt-24 pt-10 pb-24 md:pb-36"
     >
       <div className="wrap">
         <SectionHead
