@@ -45,7 +45,12 @@ export default function SiteNav() {
       />
       <header
         className="site-nav hero-in"
-        style={{ "--d": "0.05s" } as React.CSSProperties}
+        style={
+          {
+            "--d": "0.05s",
+            viewTransitionName: "site-header",
+          } as React.CSSProperties
+        }
       >
         <div className="wrap">
           <div

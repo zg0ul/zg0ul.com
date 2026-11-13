@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowUpRight } from "lucide-react";
@@ -134,7 +135,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
             className="hero-in text-faint mb-7 font-mono text-[13px]"
             style={d(0)}
           >
-            <Link className="nl px-0 text-[13px]" href="/projects">
+            <Link
+              className="nl px-0 text-[13px]"
+              href="/projects"
+              transitionTypes={["nav-back"]}
+            >
               Projects
             </Link>{" "}
             <span aria-hidden="true">/</span>{" "}
@@ -213,9 +218,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
       {p.featured_image && (
         <section aria-label="Cover" className="pb-20 md:pb-28">
-          <div className="wrap rv">
-            <div className="media clip aspect-[16/9] lg:aspect-[2/1]">
-              <div className="zoom">
+          <div className="wrap">
+            {/* Morph target for the project card image (no clip reveal, so the morph lands on a visible frame). */}
+            <ViewTransition
+              name={`project-${p.slug}`}
+              share="morph"
+              default="none"
+            >
+              <div className="media aspect-[16/9] lg:aspect-[2/1]">
                 <div data-par="0.12" className="absolute inset-0 scale-[1.12]">
                   <Image
                     src={p.featured_image}
@@ -227,7 +237,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   />
                 </div>
               </div>
-            </div>
+            </ViewTransition>
           </div>
         </section>
       )}
@@ -272,6 +282,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <Link
               href={`/projects/${next.slug}`}
               data-cur="view"
+              transitionTypes={["nav-forward"]}
               className="card rv border-line bg-surface grid items-center gap-8 rounded-[28px] border p-6 md:p-10 lg:grid-cols-[1fr_520px] lg:gap-12"
             >
               <div className="up">
@@ -284,19 +295,25 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </p>
               </div>
               {next.featured_image && (
-                <div className="media clip aspect-[16/9]" style={d(0.15)}>
-                  <div className="zoom">
-                    <div className="inner">
-                      <Image
-                        src={next.featured_image}
-                        alt=""
-                        fill
-                        sizes="520px"
-                        className="object-cover"
-                      />
+                <ViewTransition
+                  name={`project-${next.slug}`}
+                  share="morph"
+                  default="none"
+                >
+                  <div className="media clip aspect-[16/9]" style={d(0.15)}>
+                    <div className="zoom">
+                      <div className="inner">
+                        <Image
+                          src={next.featured_image}
+                          alt=""
+                          fill
+                          sizes="520px"
+                          className="object-cover"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                </ViewTransition>
               )}
             </Link>
           </div>

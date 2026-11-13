@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -30,28 +31,31 @@ export default function ProjectCard({
     <Link
       href={`/projects/${p.slug}`}
       data-cur="view"
+      transitionTypes={["nav-forward"]}
       className={cn("card rv block", className)}
       style={{ "--d": `${delay}s`, ...style } as React.CSSProperties}
     >
-      <div className={cn("media clip", aspect)}>
-        <div className="zoom">
-          <div className="inner">
-            {p.image ? (
-              <Image
-                src={p.image}
-                alt={`${p.title}: ${p.short}`}
-                fill
-                sizes={sizes}
-                className="object-cover"
-              />
-            ) : (
-              <div className="font-display absolute inset-0 flex items-end p-7 text-[clamp(64px,10vw,120px)] leading-[0.9] font-bold tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgb(240_235_216/0.14)]">
-                {p.title}
-              </div>
-            )}
+      <ViewTransition name={`project-${p.slug}`} share="morph" default="none">
+        <div className={cn("media clip", aspect)}>
+          <div className="zoom">
+            <div className="inner">
+              {p.image ? (
+                <Image
+                  src={p.image}
+                  alt={`${p.title}: ${p.short}`}
+                  fill
+                  sizes={sizes}
+                  className="object-cover"
+                />
+              ) : (
+                <div className="font-display absolute inset-0 flex items-end p-7 text-[clamp(64px,10vw,120px)] leading-[0.9] font-bold tracking-[-0.05em] text-transparent [-webkit-text-stroke:1px_rgb(240_235_216/0.14)]">
+                  {p.title}
+                </div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </ViewTransition>
       <div
         className="up mt-6 flex items-start justify-between gap-5"
         style={{ "--d": `${delay + 0.25}s` } as React.CSSProperties}

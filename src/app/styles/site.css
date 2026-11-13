@@ -1021,7 +1021,88 @@
     transform: translate(-50%, 0);
   }
 
+  /* ---------- page transitions (React <ViewTransition>, see (site)/template.tsx) ---------- */
+  ::view-transition {
+    pointer-events: none;
+  }
+  /* The header is the fixed reference point: it never animates. */
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 100;
+  }
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+  ::view-transition-old(.page) {
+    animation: 160ms ease-in both vt-fade reverse;
+  }
+  ::view-transition-new(.page) {
+    animation:
+      260ms ease-out 120ms both vt-fade,
+      460ms var(--ease-out) 80ms both vt-rise;
+  }
+  ::view-transition-old(.nav-forward) {
+    --vt-x: -60px;
+    animation:
+      150ms ease-in both vt-fade reverse,
+      400ms ease-in-out both vt-slide reverse;
+  }
+  ::view-transition-new(.nav-forward) {
+    --vt-x: 60px;
+    animation:
+      210ms ease-out 150ms both vt-fade,
+      400ms ease-in-out both vt-slide;
+  }
+  ::view-transition-old(.nav-back) {
+    --vt-x: 60px;
+    animation:
+      150ms ease-in both vt-fade reverse,
+      400ms ease-in-out both vt-slide reverse;
+  }
+  ::view-transition-new(.nav-back) {
+    --vt-x: -60px;
+    animation:
+      210ms ease-out 150ms both vt-fade,
+      400ms ease-in-out both vt-slide;
+  }
+  /* Project image morphs from its card into the case-study cover. */
+  ::view-transition-group(.morph) {
+    animation-duration: 520ms;
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-image-pair(.morph) {
+    animation-name: vt-blur;
+  }
+  @keyframes vt-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes vt-rise {
+    from {
+      translate: 0 24px;
+    }
+  }
+  @keyframes vt-slide {
+    from {
+      translate: var(--vt-x);
+    }
+  }
+  @keyframes vt-blur {
+    30% {
+      filter: blur(3px);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
     .js .ch,
     .js .up,
     .js .cell,

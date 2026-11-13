@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Download } from "lucide-react";
 import LetterRise from "@/components/site/LetterRise";
-import {
-  awards,
-  contact,
-  education,
-  experience,
-  skills,
-} from "@/content/profile";
+import { contact } from "@/content/profile";
+import { resumePages } from "@/content/resume-pages";
 
 export const metadata: Metadata = {
   title: "Résumé",
@@ -17,14 +13,10 @@ export const metadata: Metadata = {
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mt-6.5 mb-3 border-b border-[#dcd8cb] pb-1.5 font-mono text-[11px] font-medium tracking-[0.12em] text-[#3d7a36] uppercase">
-      {children}
-    </h2>
-  );
-}
+const sheet =
+  "w-full max-w-[880px] overflow-hidden rounded-md bg-white shadow-[0_60px_120px_-40px_rgb(0_0_0/0.95),0_0_0_1px_rgb(240_235_216/0.08)]";
 
+// Shows the actual résumé PDF as page images (regenerate with `pnpm resume:render`).
 export default function ResumePage() {
   return (
     <>
@@ -36,7 +28,7 @@ export default function ResumePage() {
         <div className="wrap relative flex flex-wrap items-end justify-between gap-10">
           <div>
             <p className="kicker hero-in mb-5" style={d(0.1)}>
-              Résumé
+              Résumé · {resumePages.length} pages
             </p>
             <LetterRise
               as="h1"
@@ -65,86 +57,31 @@ export default function ResumePage() {
       </section>
 
       <section
-        aria-label="Résumé"
+        aria-label="Résumé pages"
         className="pb-24 [perspective:1600px] md:pb-36"
       >
-        <div className="wrap">
-          <article className="paper-in mx-auto max-w-[880px] origin-top rounded-md bg-[#f6f4ec] px-6 pt-10 pb-12 text-[#15171c] shadow-[0_60px_120px_-40px_rgb(0_0_0/0.95),0_0_0_1px_rgb(240_235_216/0.08)] selection:bg-[#74c56b55] sm:px-16 sm:pt-14 sm:pb-16">
-            <header className="flex flex-wrap items-end justify-between gap-6 border-b-2 border-[#15171c] pb-4.5">
-              <div>
-                <p className="font-display text-[clamp(32px,5vw,44px)] leading-none font-[750] tracking-[-0.045em]">
-                  Mohammad Zgoul
-                </p>
-                <p className="mt-2 text-[15px] text-[#3a3c42]">
-                  Software Engineer · Mobile, Web &amp; AI
-                </p>
-              </div>
-              <p className="font-mono text-[11.5px] leading-[1.7] text-[#3a3c42] sm:text-right">
-                {contact.location}
-                <br />
-                {contact.email}
-                <br />
-                zg0ul.com · github.com/zg0ul
-              </p>
-            </header>
-
-            <Heading>Summary</Heading>
-            <p className="text-[13.5px] leading-relaxed text-[#3a3c42]">
-              Mechatronics engineer turned software engineer. Ships React Native
-              and Flutter apps end to end, with NestJS backends, and applies
-              computer vision where it earns its keep.
-            </p>
-
-            <Heading>Experience</Heading>
-            {experience.map((r) => (
-              <div key={r.company} className="mb-4.5">
-                <div className="flex flex-wrap justify-between gap-x-4">
-                  <p className="text-[15px] font-semibold">
-                    {r.title} · <span className="font-medium">{r.company}</span>
-                  </p>
-                  <p className="font-mono text-[11.5px] whitespace-nowrap text-[#6b6a63]">
-                    {r.period}
-                  </p>
-                </div>
-                <ul className="mt-1.5 list-disc pl-4 text-[13px] leading-[1.55] text-[#3a3c42]">
-                  {r.bullets.slice(0, 3).map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-
-            <div className="grid gap-x-8 sm:grid-cols-2">
-              <div>
-                <Heading>Education</Heading>
-                <p className="text-sm font-semibold">{education.degree}</p>
-                <p className="mt-1 text-[13px] text-[#3a3c42]">
-                  {education.school} · {education.period}
-                  <br />
-                  GPA {education.gpa} / 4, highest in class
-                </p>
-                <Heading>Awards</Heading>
-                <ul className="text-[13px] leading-[1.75] text-[#3a3c42]">
-                  {awards.map((a) => (
-                    <li key={a.title}>
-                      <b className="text-[#15171c]">{a.place}</b> {a.short}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <Heading>Skills</Heading>
-                <ul className="text-[13px] leading-[1.75] text-[#3a3c42]">
-                  {skills.map((s) => (
-                    <li key={s.group}>
-                      <b className="text-[#15171c]">{s.group}</b>{" "}
-                      {s.items.join(", ")}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div className="wrap flex flex-col items-center gap-8">
+          <p className="sr-only">
+            The pages below are images of the PDF. For a text version, use the
+            Download PDF button.
+          </p>
+          {resumePages.map((page, i) => (
+            // First sheet rises in with the page; later ones reveal on scroll.
+            <div
+              key={page.src}
+              className={`${i === 0 ? "paper-in origin-top" : "rv up"} ${sheet}`}
+            >
+              <Image
+                src={page.src}
+                width={page.width}
+                height={page.height}
+                alt={`Résumé of Mohammad Zgoul, page ${i + 1} of ${resumePages.length}`}
+                sizes="(min-width: 960px) 880px, 100vw"
+                priority={i === 0}
+                className="h-auto w-full"
+              />
             </div>
-          </article>
+          ))}
         </div>
       </section>
 
@@ -155,7 +92,7 @@ export default function ResumePage() {
         <a
           className="btn btn-p min-h-10 px-4.5 text-[13px]"
           href={contact.resumePdf}
-          download
+          download="Mohammad-Zgoul-Resume.pdf"
         >
           Download
         </a>

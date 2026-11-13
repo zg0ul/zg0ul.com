@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 // The site's only motion JS:
 // - reveals: adds `.in` to `.rv` elements as they scroll into view
@@ -10,6 +11,14 @@ import { useEffect, useRef } from "react";
 export default function MotionRuntime() {
   const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  // The element under the pointer changes on navigation without a pointermove,
+  // so drop any hover mode (e.g. the "VIEW" bubble from a clicked card).
+  useEffect(() => {
+    if (dot.current) dot.current.dataset.mode = "";
+    if (ring.current) ring.current.dataset.mode = "";
+  }, [pathname]);
 
   useEffect(() => {
     const io = new IntersectionObserver(
