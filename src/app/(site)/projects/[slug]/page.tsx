@@ -3,10 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { ArrowUpRight } from "lucide-react";
 import LetterRise from "@/components/site/LetterRise";
+import CaseStudy, { outline } from "@/components/site/CaseStudy";
 import ProjectTracker from "@/components/projects/ProjectTracker";
 import {
   getProject,
@@ -52,54 +51,6 @@ export async function generateMetadata({
       images: image,
     },
   };
-}
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[`*_~]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-|-$/g, "");
-
-const text = (children: React.ReactNode): string =>
-  Array.isArray(children)
-    ? children.map(text).join("")
-    : typeof children === "string"
-      ? children
-      : "";
-
-// Headings get ids for the section index. The page title is the only h1, and
-// markdown that starts at "###" is shifted up so headings never skip a level.
-const mdComponents = (shift: boolean): Components => {
-  const h = (Tag: "h2" | "h3" | "h4") =>
-    function Heading({ children }: { children?: React.ReactNode }) {
-      return <Tag id={slugify(text(children))}>{children}</Tag>;
-    };
-  return {
-    h1: h("h2"),
-    h2: h("h2"),
-    h3: h(shift ? "h2" : "h3"),
-    h4: h(shift ? "h3" : "h4"),
-    a: ({ href, children }) => (
-      <a
-        href={href}
-        {...(href?.startsWith("http")
-          ? { target: "_blank", rel: "noreferrer" }
-          : {})}
-      >
-        {children}
-      </a>
-    ),
-  };
-};
-
-/** Section index from the markdown: "##" headings, or "###" when there are none. */
-function outline(markdown: string) {
-  const h2 = [...markdown.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
-  const list = h2.length
-    ? h2
-    : [...markdown.matchAll(/^###\s+(.+)$/gm)].map((m) => m[1].trim());
-  return list.map((t) => ({ title: t.replace(/[`*_~]/g, ""), id: slugify(t) }));
 }
 
 const fmt = (d: string | null) =>
@@ -277,12 +228,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <div className="hidden lg:block" />
           )}
           <article className="case-prose rv up max-w-[760px] min-w-0">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={mdComponents(!/^##\s/m.test(body))}
-            >
-              {body}
-            </ReactMarkdown>
+            <CaseStudy markdown={body} />
           </article>
         </div>
       </section>

@@ -239,6 +239,7 @@ export default function EnhancedAnalyticsDashboard() {
     }, 60000); // Refresh every minute for 24h view
 
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchAnalytics reads the current period; refetch only when it changes
   }, [period]);
 
   const handlePeriodChange = (newPeriod: string) => {
@@ -367,7 +368,7 @@ export default function EnhancedAnalyticsDashboard() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-foreground text-3xl font-bold">
+          <h1 className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
             Enhanced Analytics Dashboard
           </h1>
           <p className="text-navy-300 mt-1 text-sm">

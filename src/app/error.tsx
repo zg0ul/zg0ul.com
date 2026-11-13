@@ -1,25 +1,34 @@
 "use client";
 
-import { MdError } from "react-icons/md";
-import React from "react";
+import Link from "next/link";
+import { RotateCcw } from "lucide-react";
 
-function NotFound() {
+export default function Error({ reset }: { reset: () => void }) {
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className="flex flex-col items-center text-center">
-        <div className="relative mb-6">
-          <MdError color="red" className="size-50" />
-        </div>
-        <h1 className="mb-5 text-4xl font-bold">Oops! Something went wrong</h1>
-        <button
-          onClick={() => window.location.reload()}
-          className="from-neon to-neon-4 hover:from-neon-4 hover:to-neon text-navy-900 text-neon-10 rounded-lg bg-gradient-to-r px-4 py-2 text-sm font-bold transition-all"
+    <main className="flex min-h-svh flex-col items-center justify-center px-4 text-center">
+      <p className="kicker mb-4">Something broke</p>
+      <h1 className="font-display text-[clamp(44px,7vw,88px)] leading-[0.92] font-[750] tracking-[-0.055em]">
+        That wasn&apos;t supposed to happen.
+      </h1>
+      <p className="text-dim mt-6 max-w-md text-lg">
+        Try again, and if it keeps happening, email me at{" "}
+        <a
+          className="text-neon underline underline-offset-4"
+          href="mailto:mohammad@zg0ul.com"
         >
-          Try Again
+          mohammad@zg0ul.com
+        </a>
+        .
+      </p>
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <button type="button" onClick={reset} className="btn btn-p">
+          <RotateCcw className="size-4" aria-hidden="true" />
+          Try again
         </button>
+        <Link className="btn btn-g" href="/">
+          Back home
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
-
-export default NotFound;

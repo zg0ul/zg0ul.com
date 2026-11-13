@@ -199,8 +199,8 @@ export default function ProjectEditor({
   };
 
   return (
-    <main className="topPageMargin bg-background min-h-screen">
-      <div className="container mx-auto max-w-5xl px-4 py-8">
+    <main className="min-h-screen">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         {/* Header */}
         <div className="mb-8">
           <div className="mb-6 flex items-center gap-4">
@@ -218,7 +218,7 @@ export default function ProjectEditor({
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h1 className="text-foreground text-3xl font-bold">
+              <h1 className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
                 {isEditing ? "Edit Project" : "Create New Project"}
               </h1>
               <p className="text-navy-200 mt-1">
@@ -245,7 +245,7 @@ export default function ProjectEditor({
               <Button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="from-neon to-neon-4 hover:from-neon-4 hover:to-neon text-navy-800 bg-gradient-to-r"
+                className="bg-neon hover:bg-neon/90 text-background"
               >
                 {isSaving ? (
                   <>

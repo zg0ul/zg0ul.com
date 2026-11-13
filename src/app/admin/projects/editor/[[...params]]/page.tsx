@@ -22,7 +22,7 @@ export default async function ProjectEditorPage({
   params: Params;
 }) {
   await checkAdminAuth();
-  
+
   const { params: paramArray } = await params;
   const projectId = paramArray?.[0];
   const isEditing = Boolean(projectId);

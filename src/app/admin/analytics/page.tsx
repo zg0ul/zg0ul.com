@@ -14,8 +14,8 @@ export default async function AnalyticsPage() {
   await checkAdminAuth();
 
   return (
-    <main className="topPageMargin bg-background min-h-screen">
-      <div className="container mx-auto px-4">
+    <main className="min-h-screen">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
           <div className="mb-6 flex items-center gap-4">
@@ -36,7 +36,9 @@ export default async function AnalyticsPage() {
               <BarChart3 className="text-neon h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-foreground text-3xl font-bold">Analytics</h1>
+              <h1 className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
+                Analytics
+              </h1>
               <p className="text-navy-200 mt-1">
                 Track visitor behavior and portfolio performance
               </p>

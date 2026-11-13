@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { Image, Film, Upload, Loader2 } from "lucide-react";
+import { Image as ImageIcon, Film, Upload, Loader2 } from "lucide-react";
 
 interface MediaUploadButtonProps {
   onUpload: (file: File) => Promise<void>;
@@ -74,7 +74,7 @@ export default function MediaUploadButton({
               }}
               className="hover:bg-navy-500 flex w-full items-center gap-2 rounded px-3 py-2 text-left"
             >
-              <Image className="h-4 w-4" />
+              <ImageIcon className="h-4 w-4" />
               <span>Upload image</span>
             </button>
             <button

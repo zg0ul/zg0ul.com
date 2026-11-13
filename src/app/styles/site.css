@@ -997,6 +997,100 @@
     border-top: 1px solid var(--color-line);
     margin: 2.5em 0;
   }
+  /* Case-study content blocks (components/site/CaseStudy.tsx) */
+  .case-prose .cs-block {
+    margin: 2em 0;
+  }
+  .case-prose .cs-block p,
+  .case-prose .cs-block ul,
+  .case-prose .cs-block ol {
+    margin: 0;
+  }
+  .case-prose ol.cs-block {
+    list-style: none;
+    padding: 0;
+  }
+  .case-prose .cs-block li {
+    margin: 0;
+  }
+  .case-prose .cs-block ul > li {
+    padding-left: 0;
+  }
+  .case-prose .cs-block ul > li::before {
+    content: none;
+  }
+  /* Blocks don't wait for scroll reveals (also renders in the admin preview). */
+  .case-prose .tchip {
+    opacity: 1;
+    transform: none;
+  }
+  .case-prose .cs-img,
+  .case-prose img.cs-img {
+    width: 100%;
+    margin: 0;
+    border-radius: 20px;
+    border: 1px solid var(--color-line);
+  }
+  .case-prose figure {
+    margin: 0;
+  }
+  .case-prose figcaption {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-faint);
+  }
+  .case-prose .cs-video {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid var(--color-line);
+    text-decoration: none;
+  }
+  .case-prose .cs-video img {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+  .case-prose .cs-video:hover img {
+    transform: scale(1.04);
+  }
+  .case-prose .cs-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    border-radius: 50%;
+    background: var(--color-neon);
+    clip-path: none;
+  }
+  .case-prose .cs-play::after {
+    content: "";
+    position: absolute;
+    left: 29px;
+    top: 24px;
+    border-style: solid;
+    border-width: 12px 0 12px 19px;
+    border-color: transparent transparent transparent var(--color-background);
+  }
+  .case-prose .cs-video-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 20px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+    color: var(--color-foreground);
+    font-size: 15px;
+    font-weight: 500;
+  }
   .case-prose blockquote {
     margin: 1.4em 0;
     padding-left: 20px;
