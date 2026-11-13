@@ -6,7 +6,7 @@ import Header from "@/sections/Navbar";
 import PortfolioFooter from "@/sections/footer";
 import { Toaster } from "sonner";
 import ClickSpark from "@/components/ui/click-spark";
-import { StarsBackground } from "@/components/ui/stars-background";
+import DeferredBackground from "@/components/ui/DeferredBackground";
 import MobileDock from "@/components/MobileDock";
 import AnalyticsTracker from "@/components/AnalyticsTracker"; // Add this import
 import { Roboto } from "next/font/google";
@@ -96,14 +96,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background scroll-smooth ${roboto.className} antialiased`}
+      className={`bg-background scroll-smooth ${roboto.variable} antialiased`}
       data-theme="dark"
       suppressHydrationWarning
     >
       <link rel="icon" href="/icon.png" sizes="any" />
       <body>
         <NextTopLoader
-          color="#86d562"
+          color="#74c56b"
           initialPosition={0.2}
           easing="ease"
           speed={300}
@@ -125,7 +125,7 @@ export default function RootLayout({
           </Suspense>
 
           <Header />
-          <StarsBackground />
+          <DeferredBackground />
           {/* Mobile Navigation Dock */}
           <MobileDock />
           <div className="relative overflow-x-clip">

@@ -1,7 +1,6 @@
 import SocialLinks from "@/components/SocialLinks";
 // import { ContainerTextFlip } from "@/components/ui/container-text-flip";
 import { ShootingStars } from "@/components/ui/shooting-stars";
-import SplitText from "@/components/ui/split-text-motion";
 import { AnimatedCareerContainer } from "@/components/ui/AnimatedCareerContainer";
 import React from "react";
 
@@ -20,21 +19,12 @@ function Hero() {
             {isOpenToWork && <OpenToWork />}
           </div> */}
           <h2 className="body-bold mb-8 text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
-            <span>
-              <SplitText
-                text="Hey!"
-                className="gradient-title text-neon"
-                delay={200}
-                animationFrom={{
-                  opacity: 0,
-                  transform: "translate3d(0,50px,0)",
-                }}
-                animationTo={{ opacity: 1, transform: "translate3d(0,0,0)" }}
-                easing="easeInOut"
-                threshold={0.1}
-              />
+            <span className="gradient-title text-neon animate-hero-in inline-block">
+              Hey!
+            </span>{" "}
+            <span className="gradient-title animate-hero-in inline-block [animation-delay:80ms]">
+              I&apos;m
             </span>
-            <span className="gradient-title">I&apos;m</span>
             <span className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl">
               Mohammad Zgoul
             </span>

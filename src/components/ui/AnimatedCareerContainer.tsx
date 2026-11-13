@@ -191,7 +191,7 @@ export function AnimatedCareerContainer({
           className={cn(
             "text-text-500 relative mt-1 inline-block rounded-lg pt-2 pb-3 text-center text-2xl font-bold md:text-5xl",
             "[background:linear-gradient(to_bottom,#0d1321,#152030)]",
-            "shadow-[inset_0_-1px_#86d562,inset_0_0_0_2px_hsla(101,58%,61%,1),_0_4px_8px_#86D56241]",
+            "shadow-[inset_0_-1px_#74c56b,inset_0_0_0_2px_hsla(112,43%,60%,1),_0_4px_8px_#74c56b41]",
             className,
           )}
         >
@@ -220,9 +220,9 @@ export function AnimatedCareerContainer({
         className={cn(
           "text-text-500 relative mt-1 inline-block cursor-pointer rounded-lg pt-2 pb-3 text-center text-2xl font-bold md:text-5xl",
           "[background:linear-gradient(to_bottom,#0d1321,#152030)]",
-          "shadow-[inset_0_-1px_#86d562,inset_0_0_0_2px_hsla(101,58%,61%,1),_0_4px_8px_#86D56241]",
+          "shadow-[inset_0_-1px_#74c56b,inset_0_0_0_2px_hsla(112,43%,60%,1),_0_4px_8px_#74c56b41]",
           "transition-all duration-300 will-change-transform",
-          "hover:shadow-[inset_0_-1px_#86d562,inset_0_0_0_2px_hsla(101,58%,61%,1),_0_8px_16px_#86D56261]",
+          "hover:shadow-[inset_0_-1px_#74c56b,inset_0_0_0_2px_hsla(112,43%,60%,1),_0_8px_16px_#74c56b61]",
           "active:scale-95",
           className,
         )}
@@ -241,7 +241,7 @@ export function AnimatedCareerContainer({
         <motion.div
           className={cn("inline-block px-6", textClassName)}
           animate={{
-            color: isExpanded ? "#86d562" : "#f3efe0",
+            color: isExpanded ? "#74c56b" : "#f3efe0",
           }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
         >
@@ -310,9 +310,9 @@ export function AnimatedCareerContainer({
                 "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
                 "text-text-500 rounded-lg px-2 py-1 text-center text-xs font-bold whitespace-nowrap md:px-4 md:py-2 md:text-sm lg:text-lg",
                 "[background:linear-gradient(to_bottom,#0d1321,#152030)]",
-                "shadow-[inset_0_-1px_#86d562,inset_0_0_0_1px_hsla(101,58%,61%,0.8),_0_4px_12px_#86D56231]",
+                "shadow-[inset_0_-1px_#74c56b,inset_0_0_0_1px_hsla(112,43%,60%,0.8),_0_4px_12px_#74c56b31]",
                 "cursor-pointer will-change-transform",
-                "hover:shadow-[inset_0_-1px_#86d562,inset_0_0_0_2px_hsla(101,58%,61%,1),_0_8px_16px_#86D56241]",
+                "hover:shadow-[inset_0_-1px_#74c56b,inset_0_0_0_2px_hsla(112,43%,60%,1),_0_8px_16px_#74c56b41]",
                 "before:absolute before:inset-0 before:rounded-lg before:transition-opacity before:duration-300",
                 `before:bg-gradient-to-br before:${specialty.color}`,
                 "before:opacity-0 hover:before:opacity-100",

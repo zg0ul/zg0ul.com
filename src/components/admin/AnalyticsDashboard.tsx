@@ -191,13 +191,13 @@ const PERIOD_OPTIONS = [
 ];
 
 const COLORS = [
-  "#86D562",
+  "#74c56b",
   "#B3E59C",
   "#CBEDBB",
   "#90A3BC",
   "#748CAB",
   "#4A5769",
-  "#86D562",
+  "#74c56b",
 ];
 
 export default function EnhancedAnalyticsDashboard() {
@@ -546,8 +546,8 @@ export default function EnhancedAnalyticsDashboard() {
                     type="monotone"
                     dataKey="views"
                     stackId="1"
-                    stroke="#86D562"
-                    fill="#86D562"
+                    stroke="#74c56b"
+                    fill="#74c56b"
                     fillOpacity={0.6}
                   />
                   <Area
@@ -582,7 +582,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="views" fill="#86D562" />
+                  <Bar dataKey="views" fill="#74c56b" />
                 </BarChart>
               </ResponsiveContainer>
             </AnimatedCard>
@@ -1267,7 +1267,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="sessions" fill="#86D562" />
+                  <Bar dataKey="sessions" fill="#74c56b" />
                 </BarChart>
               </ResponsiveContainer>
             </AnimatedCard>
@@ -1287,7 +1287,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="views" fill="#86D562" />
+                  <Bar dataKey="views" fill="#74c56b" />
                   <Bar dataKey="visitors" fill="#B3E59C" />
                 </BarChart>
               </ResponsiveContainer>

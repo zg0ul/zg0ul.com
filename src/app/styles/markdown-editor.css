@@ -45,7 +45,7 @@
 .wmde-markdown h4,
 .wmde-markdown h5,
 .wmde-markdown h6 {
-  color: #86d562 !important;
+  color: #74c56b !important;
   border-bottom-color: #1a293e !important;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .wmde-markdown a:hover {
-  color: #86d562 !important;
+  color: #74c56b !important;
 }
 
 .wmde-markdown blockquote {
@@ -106,7 +106,7 @@
 .w-md-editor-text-pre .token.title,
 .w-md-editor-text-pre .token.title.important,
 .w-md-editor-text-pre .token.title.class {
-  color: #86d562 !important;
+  color: #74c56b !important;
 }
 
 .w-md-editor-text-pre .token.code-block {
@@ -124,7 +124,7 @@
 }
 
 .w-md-editor-text-pre .token.list.punctuation {
-  color: #86d562 !important;
+  color: #74c56b !important;
 }
 
 .w-md-editor-text-pre .token.link {

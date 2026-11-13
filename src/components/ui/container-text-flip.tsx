@@ -63,7 +63,7 @@ export function ContainerTextFlip({
       className={cn(
         "text-text-500 relative mt-1 inline-block rounded-lg pt-2 pb-3 text-center text-2xl font-bold md:text-5xl",
         "[background:linear-gradient(to_bottom,#0d1321,#152030)]",
-        "shadow-[inset_0_-1px_#86d562,inset_0_0_0_2px_hsla(101,58%,61%,1),_0_4px_8px_#86D56241]",
+        "shadow-[inset_0_-1px_#74c56b,inset_0_0_0_2px_hsla(112,43%,60%,1),_0_4px_8px_#74c56b41]",
         "will-change-width will-change-transform",
         className,
       )}

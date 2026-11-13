@@ -5,7 +5,7 @@ import * as motion from "motion/react-client";
 
 const Zg0ulLogo = () => {
   const [isHovered, setIsHovered] = useState(false);
-  const fillColor = "#86D562";
+  const fillColor = "#74c56b";
 
   return (
     <motion.svg

@@ -41,7 +41,7 @@ export const BentoCard = ({
           left: `${mouse.elementX}px`,
           top: `${mouse.elementY}px`,
           background:
-            "linear-gradient(135deg, #86D562, #9cdd7e, #b3e59c, #cbedbb)",
+            "linear-gradient(135deg, #74c56b, #9cdd7e, #b3e59c, #cbedbb)",
         }}
       />
       <div className="bg-navy-800/80 absolute inset-px rounded-[19px]" />
