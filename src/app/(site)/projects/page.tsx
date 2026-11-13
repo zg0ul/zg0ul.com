@@ -47,7 +47,10 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section aria-label="Project list" className="pt-8 pb-24 md:pb-36">
+      <section aria-labelledby="pl-title" className="pt-8 pb-24 md:pb-36">
+        <h2 id="pl-title" className="sr-only">
+          All projects
+        </h2>
         <div
           className="wrap hero-in"
           style={{ "--d": "0.7s" } as React.CSSProperties}

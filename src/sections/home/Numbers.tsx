@@ -51,7 +51,8 @@ function RiseNum({
   start?: number;
 }) {
   return (
-    <p aria-label={label} className={className}>
+    <p className={className}>
+      <span className="sr-only">{label}</span>
       <span aria-hidden="true" className="w">
         {[...value].map((ch, i) => (
           <span

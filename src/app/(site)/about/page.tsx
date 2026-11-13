@@ -227,10 +227,8 @@ export default function AboutPage() {
               {education.school} · {education.period}
             </p>
             <div className="mb-7 flex items-end gap-4.5">
-              <p
-                aria-label={`${education.gpa} out of 4`}
-                className="font-display text-neon text-[120px] leading-[0.8] font-extrabold tracking-[-0.06em]"
-              >
+              <p className="font-display text-neon text-[120px] leading-[0.8] font-extrabold tracking-[-0.06em]">
+                <span className="sr-only">{`${education.gpa} out of 4`}</span>
                 <span aria-hidden="true" className="w">
                   {[...education.gpa].map((c, j) => (
                     <span

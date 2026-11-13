@@ -68,21 +68,29 @@ const text = (children: React.ReactNode): string =>
       ? children
       : "";
 
-// Headings get ids for the section index; the page title is the only h1.
-const md: Components = {
-  h1: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
-  h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
-  h3: ({ children }) => <h3 id={slugify(text(children))}>{children}</h3>,
-  a: ({ href, children }) => (
-    <a
-      href={href}
-      {...(href?.startsWith("http")
-        ? { target: "_blank", rel: "noreferrer" }
-        : {})}
-    >
-      {children}
-    </a>
-  ),
+// Headings get ids for the section index. The page title is the only h1, and
+// markdown that starts at "###" is shifted up so headings never skip a level.
+const mdComponents = (shift: boolean): Components => {
+  const h = (Tag: "h2" | "h3" | "h4") =>
+    function Heading({ children }: { children?: React.ReactNode }) {
+      return <Tag id={slugify(text(children))}>{children}</Tag>;
+    };
+  return {
+    h1: h("h2"),
+    h2: h("h2"),
+    h3: h(shift ? "h2" : "h3"),
+    h4: h(shift ? "h3" : "h4"),
+    a: ({ href, children }) => (
+      <a
+        href={href}
+        {...(href?.startsWith("http")
+          ? { target: "_blank", rel: "noreferrer" }
+          : {})}
+      >
+        {children}
+      </a>
+    ),
+  };
 };
 
 /** Section index from the markdown: "##" headings, or "###" when there are none. */
@@ -245,7 +253,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <section aria-label="Case study" className="pb-32">
         <div className="wrap grid gap-16 lg:grid-cols-[260px_minmax(0,1fr)]">
           {toc.length > 1 ? (
-            <aside className="hidden lg:block">
+            <div className="hidden lg:block">
               <nav aria-label="On this page" className="sticky top-28">
                 <p className="label mb-4">On this page</p>
                 <ol className="border-line border-l">
@@ -264,12 +272,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
                   ))}
                 </ol>
               </nav>
-            </aside>
+            </div>
           ) : (
             <div className="hidden lg:block" />
           )}
           <article className="case-prose rv up max-w-[760px] min-w-0">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={md}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={mdComponents(!/^##\s/m.test(body))}
+            >
               {body}
             </ReactMarkdown>
           </article>

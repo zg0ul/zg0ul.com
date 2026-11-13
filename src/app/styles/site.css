@@ -73,9 +73,19 @@
     animation: up-in 0.9s var(--ease-out) both;
     animation-delay: var(--d, 0s);
   }
+  /* Above-the-fold entrance: motion only, no fade. Elements painted at
+     opacity 0 never count as Largest Contentful Paint candidates. */
   .js .hero-in {
-    animation: up-in 0.9s var(--ease-out) both;
+    animation: hero-rise 0.9s var(--ease-out) both;
     animation-delay: calc(var(--base) + var(--d, 0s));
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(28px);
+    }
+    to {
+      transform: none;
+    }
   }
   @keyframes up-in {
     from {
@@ -999,9 +1009,9 @@
     animation: paper-in 1.2s var(--ease-out) both;
     animation-delay: calc(var(--base) + 0.8s);
   }
+  /* No fade here either: the first résumé page is the LCP image. */
   @keyframes paper-in {
     from {
-      opacity: 0;
       transform: translateY(80px) rotateX(18deg) scale(0.96);
     }
     to {

@@ -1,14 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@plugin "@tailwindcss/typography";
 
-@import "./styles/mdx.css";
-@import "./styles/animation.css";
 @import "./styles/site.css";
-/* @import "./styles/markdown-preview.css";
-@import "./styles/prism-theme.css";
-@import "./styles/scrollbar.css";
-@import "./styles/mdx-container.css"; */
 
 @theme {
   --radius: 0.625rem;
