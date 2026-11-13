@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PROJECTS_TAG } from "@/lib/projects";
 import {
   checkAdminAPIAuth,
   createUnauthorizedResponse,
@@ -82,7 +83,8 @@ export async function PUT(
       );
     }
 
-    // Public pages are cached (ISR): refresh them now so edits show immediately.
+    // Public pages and their Supabase data are cached: expire both so edits show immediately.
+    revalidateTag(PROJECTS_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json(data[0]);
   } catch (error: any) {
@@ -126,6 +128,7 @@ export async function DELETE(
       );
     }
 
+    revalidateTag(PROJECTS_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({
       success: true,

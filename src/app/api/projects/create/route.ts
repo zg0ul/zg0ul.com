@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PROJECTS_TAG } from "@/lib/projects";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CreateProjectPayload } from "@/lib/supabase/types";
 import {
@@ -50,7 +51,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Public pages are cached (ISR): refresh them now so the new project shows immediately.
+    // Public pages and their Supabase data are cached: expire both so the new project shows immediately.
+    revalidateTag(PROJECTS_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({
       success: true,

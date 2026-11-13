@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { getTechById } from "@/components/TechIcons";
 
+export const PROJECTS_TAG = "projects";
+
 // Public, read-only project data for the site. Uses the anon key (RLS allows
 // reads) and no cookies, so pages using it can be statically cached.
 
@@ -25,7 +27,19 @@ const publicClient = () =>
   createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      // Tag every query so admin writes can invalidate the data cache
+      // (revalidateTag(PROJECTS_TAG)); otherwise a rebuild or revalidation
+      // can reuse a cached response that's still within its 5-minute window.
+      global: {
+        fetch: (input, init) =>
+          fetch(input, {
+            ...init,
+            next: { tags: [PROJECTS_TAG], revalidate: 300 },
+          }),
+      },
+    },
   );
 
 export async function getProjects(): Promise<Project[]> {
