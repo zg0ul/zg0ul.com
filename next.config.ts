@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
     config.resolve.alias.canvas = false;
     return config;
   },
+  async redirects() {
+    // Awards moved into the About page.
+    return [
+      { source: "/awards", destination: "/about#awards", permanent: true },
+    ];
+  },
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [

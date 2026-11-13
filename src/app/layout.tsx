@@ -2,26 +2,30 @@ import type { Metadata } from "next";
 import "@/app/globals.css";
 
 import NextTopLoader from "nextjs-toploader";
-import Header from "@/sections/Navbar";
-import PortfolioFooter from "@/sections/footer";
 import { Toaster } from "sonner";
-import ClickSpark from "@/components/ui/click-spark";
-import DeferredBackground from "@/components/ui/DeferredBackground";
-import MobileDock from "@/components/MobileDock";
-import AnalyticsTracker from "@/components/AnalyticsTracker"; // Add this import
-import { Roboto } from "next/font/google";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 
-const roboto = Roboto({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-roboto",
+  variable: "--font-bricolage",
 });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
+
+// Runs before first paint: enables JS-only motion states, and plays the intro
+// splash once per session on the home page (never with reduced motion).
+const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem("zg-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro");sessionStorage.setItem("zg-intro","1");setTimeout(function(){d.classList.remove("intro")},5000)}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zg0ul.com"),
   title: {
     template: "%s | Mohammad Zgoul - Software Engineer",
-    default: "Mohammad Zgoul - Software Engineer & Flutter Developer",
+    default: "Mohammad Zgoul - Software Engineer",
   },
   description:
     "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development. Based in Amman, Jordan.",
@@ -96,10 +100,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background scroll-smooth ${roboto.variable} antialiased`}
+      className={`bg-background ${bricolage.variable} ${geist.variable} ${geistMono.variable} antialiased`}
       data-theme="dark"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <link rel="icon" href="/icon.png" sizes="any" />
       <body>
         <NextTopLoader
@@ -109,33 +116,14 @@ export default function RootLayout({
           speed={300}
           showSpinner={false}
           height={2}
-          shadow="0 0 20px #4a5769, 0 0 10px #687282"
+          shadow={false}
           zIndex={100}
         />
-        <ClickSpark
-          sparkColor="#b3e59c"
-          sparkSize={10}
-          sparkRadius={15}
-          sparkCount={8}
-          duration={400}
-        >
-          {/* Add Analytics Tracker */}
-          <Suspense fallback={null}>
-            <AnalyticsTracker />
-          </Suspense>
-
-          <Header />
-          <DeferredBackground />
-          {/* Mobile Navigation Dock */}
-          <MobileDock />
-          <div className="relative overflow-x-clip">
-            <div className="glow-primary" />
-            <div className="glow-secondary" />
-            {children}
-          </div>
-          <PortfolioFooter />
-          <Toaster position="top-right" richColors closeButton />
-        </ClickSpark>
+        <Suspense fallback={null}>
+          <AnalyticsTracker />
+        </Suspense>
+        {children}
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );

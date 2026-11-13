@@ -4,6 +4,7 @@
 
 @import "./styles/mdx.css";
 @import "./styles/animation.css";
+@import "./styles/site.css";
 /* @import "./styles/markdown-preview.css";
 @import "./styles/prism-theme.css";
 @import "./styles/scrollbar.css";
@@ -41,13 +42,26 @@
   --color-text-700: #aaa799;
 
   --color-neon: #74c56b;
+
+  /* Motion v2 surfaces + text */
+  --color-surface: #0e1015;
+  --color-surface-2: #111319;
+  --color-surface-3: #161922;
+  --color-body: #c9c5b5;
+  --color-dim: #9b988b;
+  --color-faint: #85837a;
+  --color-line: rgb(240 235 216 / 0.08);
+  --color-line-strong: rgb(240 235 216 / 0.16);
   --color-neon-4: #b3e59c;
   --color-neon-10: #3c602c;
 
   --color-destructive: oklch(0.704 0.191 22.216);
 
   /* Fonts */
-  --font-primary: var(--font-roboto), system-ui, sans-serif;
+  --font-primary: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Grid settings */
   --grid-size: 45px;
@@ -69,7 +83,7 @@
     @apply text-foreground bg-background scroll-smooth antialiased;
   }
   body {
-    @apply bg-background font-primary text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-hidden leading-6 break-words;
+    @apply bg-background font-primary text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-clip leading-6 break-words;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
