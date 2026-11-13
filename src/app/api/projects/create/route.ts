@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CreateProjectPayload } from "@/lib/supabase/types";
 import {
@@ -49,6 +50,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Public pages are cached (ISR): refresh them now so the new project shows immediately.
+    revalidatePath("/", "layout");
     return NextResponse.json({
       success: true,
       message: "Project created successfully",
