@@ -1,17 +1,60 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV !== "production";
+const supabaseHost = new URL(
+  process.env.NEXT_PUBLIC_SUPABASE_URL ??
+    "https://pmerpfdlvkhayhritnhy.supabase.co",
+).host;
+
+// 'unsafe-inline' scripts are needed for Next's inline bootstrap without
+// per-request nonces (nonces would force every page to render dynamically).
+// Everything else is locked to this origin plus Supabase storage.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: https://${supabaseHost} https://i.ytimg.com`,
+  `media-src 'self' https://${supabaseHost}`,
+  "font-src 'self' data:",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  "report-uri /api/security/csp-report",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   devIndicators: false,
-  turbopack: {
-    resolveAlias: {
-      canvas: { browser: "./empty-module.js" },
-    },
-  },
-  webpack: (config) => {
-    config.resolve.alias.canvas = false;
-    return config;
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
+        source: "/api/admin/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+    ];
   },
   async redirects() {
     // Awards moved into the About page.
@@ -20,13 +63,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    dangerouslyAllowSVG: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "**", // Wildcard to allow all hostnames
-      },
-    ],
+    // Only optimize images from our own Supabase storage. (SVGs in /public
+    // skip the optimizer automatically, so dangerouslyAllowSVG isn't needed.)
+    remotePatterns: [{ protocol: "https", hostname: supabaseHost }],
   },
 };
 

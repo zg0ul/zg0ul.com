@@ -1,29 +1,14 @@
-// src/lib/admin-api-auth.ts - API Route Admin Authentication
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { SESSION_COOKIE, verifySession } from "@/lib/admin/auth";
 
-export async function checkAdminAPIAuth() {
-  try {
-    const cookieStore = await cookies();
-    // Check both possible cookie names
-    const adminSession =
-      cookieStore.get("admin-session")?.value ||
-      cookieStore.get("admin-api-session")?.value;
-    const expectedToken = process.env.ADMIN_SESSION_TOKEN?.replace(/"/g, "");
-
-    if (!adminSession || !expectedToken || adminSession !== expectedToken) {
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    console.error("API Auth error:", error);
-    return false;
-  }
+// Guard for admin API routes. Besides a valid session it rejects cross-site
+// requests (Sec-Fetch-Site), on top of the SameSite=Strict cookie.
+export async function checkAdminAPIAuth(): Promise<boolean> {
+  const site = (await headers()).get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") return false;
+  return verifySession((await cookies()).get(SESSION_COOKIE)?.value);
 }
 
 export function createUnauthorizedResponse() {
-  return new Response(JSON.stringify({ error: "Unauthorized access" }), {
-    status: 401,
-    headers: { "Content-Type": "application/json" },
-  });
+  return Response.json({ error: "Unauthorized" }, { status: 401 });
 }
