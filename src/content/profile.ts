@@ -17,7 +17,13 @@ export interface Role {
   short: string;
   bullets: string[];
   stack: string[];
+  /** Short facts for the home work list's preview card (roles without a case page). */
+  highlights?: string[];
 }
+
+/** Anchor id of a role's row in the experience list (e.g. "/#xp-goldentik" opens it). */
+export const roleAnchor = (company: string) =>
+  "xp-" + company.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export const experience: Role[] = [
   {
@@ -36,6 +42,11 @@ export const experience: Role[] = [
       "Main author of the frontend team's engineering rules, PR template and review standard; added ~290 automated test files and reviewed 163 PRs from 5 engineers across 13 repos.",
     ],
     stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Vitest"],
+    highlights: [
+      "227 feature PRs merged across 13 services in 6 months",
+      "Next.js 16 / React frontends, NestJS / PostgreSQL backends",
+      "~290 automated test files added",
+    ],
   },
   {
     title: "Software Engineer",
@@ -52,6 +63,11 @@ export const experience: Role[] = [
       "Shipped a bilingual (Arabic/English) UI, push notifications, multi-account budgeting and an AI financial chat to ~286 users.",
     ],
     stack: ["Flutter", "Dart", "Riverpod", "NestJS", "React", "Firebase"],
+    highlights: [
+      "Sole mobile developer; rebuilt the Flutter app",
+      "54+ screens across 15 feature modules",
+      "169 REST endpoints in the NestJS backend",
+    ],
   },
   {
     title: "AI Engineer Intern",
@@ -227,36 +243,10 @@ export const skills = [
   },
 ];
 
-export const marqueeRows = [
-  [
-    "Flutter",
-    "Dart",
-    "Riverpod",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "NestJS",
-    "Supabase",
-    "PostgreSQL",
-    "Firebase",
-  ],
-  [
-    "Python",
-    "TensorFlow",
-    "OpenCV",
-    "YOLO",
-    "Gemini",
-    "PostGIS",
-    "ESP32",
-    "Arduino",
-    "Fusion 360",
-    "3D printing",
-    "Docker",
-    "Git",
-  ],
+/** Home "In numbers" row. Every figure comes from the experience and awards above. */
+export const numbers = [
+  { value: 227, label: "feature PRs merged in six months", source: "Goldentik" },
+  { value: 169, label: "REST endpoints for core fintech operations", source: "Maluk" },
+  { value: 54, suffix: "+", label: "screens shipped in the Flutter rebuild", source: "Maluk" },
+  { value: 3, suffix: "×", label: "competition podiums, including 2nd at IEEE R8, GITEX 2023", source: "Awards" },
 ];
-
-export const stats = {
-  goldentik: { value: "227", label: "feature PRs merged in 6 months" },
-  typing: { value: "70", unit: "wpm", label: "94% accuracy" },
-};

@@ -1,16 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
-import type { Role } from "@/content/profile";
+import { roleAnchor, type Role } from "@/content/profile";
 
 const cols = "md:grid-cols-[180px_1fr_1.25fr_44px]";
 
 // Experience list; each row expands to the full role details.
+// A link to "#xp-<company>" (e.g. from the work list) opens that row.
 export default function ExperienceRows({ roles }: { roles: Role[] }) {
   const [open, setOpen] = useState<number[]>([]);
+  const [flash, setFlash] = useState<number | null>(null);
   const toggle = (i: number) =>
     setOpen((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i]));
+
+  useEffect(() => {
+    const openFor = (hash: string) => {
+      const i = roles.findIndex((r) => `#${roleAnchor(r.company)}` === hash);
+      if (i < 0) return;
+      setOpen((o) => (o.includes(i) ? o : [...o, i]));
+      setFlash(i);
+      window.setTimeout(() => setFlash(null), 1600);
+    };
+    openFor(location.hash);
+    const onHash = () => openFor(location.hash);
+    // Clicking a link to the hash already in the URL fires no hashchange.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href*='#xp-']");
+      if (a) openFor(new URL((a as HTMLAnchorElement).href).hash);
+    };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, [roles]);
 
   return (
     <ol className="border-line border-b">
@@ -19,8 +44,10 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
         return (
           <li
             key={r.company}
+            id={roleAnchor(r.company)}
             className="xp rv up border-line border-t"
             data-open={isOpen || undefined}
+            data-flash={flash === i || undefined}
             style={{ "--d": `${i * 0.06}s` } as React.CSSProperties}
           >
             <button

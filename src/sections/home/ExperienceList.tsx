@@ -7,6 +7,7 @@ export default function ExperienceList() {
     <section
       id="experience"
       aria-labelledby="xp-title"
+      data-dither="0.5"
       className="pt-10 pb-24 md:pb-36"
     >
       <div className="wrap">

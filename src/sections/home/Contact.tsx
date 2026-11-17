@@ -7,12 +7,9 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="ct-title"
+      data-dither="1.2"
       className="relative scroll-mt-24 overflow-hidden pt-16 pb-20 md:pb-30"
     >
-      <div
-        className="halo -bottom-80 left-1/2 h-[600px] w-[min(900px,140vw)] -translate-x-1/2"
-        aria-hidden="true"
-      />
       <div className="wrap rv relative text-center">
         <p className="kicker up mb-5.5">04 — Contact</p>
         <LetterRise

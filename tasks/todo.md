@@ -206,14 +206,15 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 - [x] Cursor (fine pointer only): keep MotionRuntime's; refresh its mode on scroll and route change
 
 ## Phase 2: Home
-- [ ] Hero: LetterRise name, pill, lede, CTAs, portrait card (pointer tilt on desktop; phone layout designed and checked on device)
-- [ ] `WorkIndex` (shared with /projects): rows from Supabase (featured first) plus Goldentik/Maluk role rows that open their experience entry
+- [x] Hero: LetterRise name, pill, lede, CTAs, portrait card (pointer tilt on desktop; phone layout designed and checked on device)
+- [x] `WorkIndex` (shared with /projects): rows from Supabase (featured first) plus Goldentik/Maluk role rows that open their experience entry
   - desktop: cursor-following preview; image develops from dither to clean (canvas, same-origin `/_next/image` source)
   - phone: inline thumbnail per row; the row nearest the screen centre becomes active and its thumbnail develops; no hover dependency
   - title + image morph into the case page through the existing `ViewTransition` share
-- [ ] Experience rows restyled (keep current component and its keyboard behaviour)
-- [ ] Numbers: typographic count-up row replaces the bento (227 / 169 / 54+ / 3×)
-- [ ] Contact: big headline, email + copy, socials, and the existing contact form
+- [x] Experience rows restyled (keep current component and its keyboard behaviour)
+- [x] Numbers: typographic count-up row replaces the bento (227 / 169 / 54+ / 3×)
+- [x] Contact: big headline, email + copy, socials, and the existing contact form
+- Notes: desktop preview is unnamed for view transitions (a named preview collided with the case cover); the title morphs instead. Phone thumbnails: eager (1px on desktop), decoded before the dissolve; luminance contrast-stretched so dark UI covers keep their structure when dithered. `.halo` is display:none until each page's markup is removed.
 
 ## Phase 3: Projects + case studies
 - [ ] `/projects`: same `WorkIndex` with the existing category filters; phone filters scroll horizontally
