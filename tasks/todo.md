@@ -229,11 +229,21 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 - [x] Restyle to the v3 language (letter-rise heads, dither intensity, award photos); keep content. About headline/bio rewritten around software (degree no longer the theme; user to confirm copy). GitHub graph moved here as a pixel grid. All halo/chip/bob/scroll-cue markup and CSS removed.
 
 ## Phase 5: Verify
-- [ ] build, types, lint; axe on all public pages (phone + desktop)
-- [ ] Lighthouse mobile vs baseline; added initial JS budget ≤ 25 KB gzip; no long tasks while scrolling the index or story
+- [x] build, types, lint; axe on all public pages (phone + desktop)
+- [x] Lighthouse mobile vs baseline; added initial JS budget ≤ 25 KB gzip; no long tasks while scrolling the index or story
 - [ ] Real phone (user's device over LAN): menu, index activation, case open/back, story, form
-- [ ] Reduced motion (incl. toggling live), keyboard only, JS disabled, view transitions with Back/Forward, deep links
+- [x] Reduced motion (incl. toggling live), keyboard only, JS disabled, view transitions with Back/Forward, deep links
 - [ ] Admin: annotate block preview = public render; project save/delete still invalidates caches
+
+### Review (Phase 5, local production build)
+- build, `tsc`, eslint clean; `pnpm annotate:check` ok.
+- axe-core (WCAG 2.0-2.2 A/AA + best practice): 0 violations on /, /projects, a case page, /about, /resume, desktop and phone.
+- vs baseline (Pixel 7 emulation, 4x CPU, median of 3; `docs/redesign-research/after-v3.json`): initial JS +5 to +13 KB per page (budget 25), LCP 0.46-0.52 s (unchanged within noise), CLS <= 0.001, scroll long tasks <= 33 ms.
+- Keyboard: skip link, nav, CTAs, work rows in order; focusing a row shows its preview; Enter opens the case or the experience row.
+- No JS: all rows, names, numbers (final values), hero text and thumbnails visible.
+- Reduced motion toggled mid-visit: dither freezes and the custom cursor turns off (fixed in this phase).
+- Home -> case: title morphs on the production build (desktop and phone); Back restores scroll; Forward works; /#xp-maluk deep link opens the row.
+- Not verified: a physical phone (needs the user), admin editor click-to-place in a logged-in session (TOTP), the Searchable Images story with real saved content.
 
 ## Open questions (defaults in brackets)
 - Goldentik/Maluk as rows in the home work list [yes, as in the prototype]

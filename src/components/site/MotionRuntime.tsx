@@ -79,14 +79,16 @@ export default function MotionRuntime() {
   }, []);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fineMq = window.matchMedia("(pointer: fine)");
+    const calmMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const d = dot.current;
     const r = ring.current;
-    if (!fine || calm || !d || !r) return;
+    if (!d || !r) return;
 
+    // Follows the preference live: turning on reduced motion (or switching
+    // to touch) mid-visit brings the native cursor back.
     const root = document.documentElement;
-    root.classList.add("has-cursor");
+    const on = () => fineMq.matches && !calmMq.matches;
     let px = -1;
     let py = -1;
     const setMode = (target: Element | null) => {
@@ -98,10 +100,10 @@ export default function MotionRuntime() {
     };
     // Scrolling moves content under a still pointer: re-check what is under it.
     const onScroll = () => {
-      if (px >= 0) setMode(document.elementFromPoint(px, py));
+      if (on() && px >= 0) setMode(document.elementFromPoint(px, py));
     };
     const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+      if (!on() || e.pointerType !== "mouse") return;
       px = e.clientX;
       py = e.clientY;
       const t = `translate(${e.clientX}px, ${e.clientY}px)`;
@@ -119,11 +121,20 @@ export default function MotionRuntime() {
     const hide = () => {
       d.style.opacity = r.style.opacity = "0";
     };
+    const apply = () => {
+      root.classList.toggle("has-cursor", on());
+      if (!on()) hide();
+    };
+    apply();
+    fineMq.addEventListener("change", apply);
+    calmMq.addEventListener("change", apply);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     root.addEventListener("mouseleave", hide);
     return () => {
       root.classList.remove("has-cursor");
+      fineMq.removeEventListener("change", apply);
+      calmMq.removeEventListener("change", apply);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", onScroll);
       root.removeEventListener("mouseleave", hide);
