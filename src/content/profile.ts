@@ -21,22 +21,27 @@ export interface Role {
 
 export const experience: Role[] = [
   {
-    title: "Software Engineer",
+    title: "Full-Stack Engineer",
     company: "Goldentik",
-    period: "2026 — Now",
+    meta: "E-commerce SaaS",
+    period: "May 2026 — Now",
     short:
-      "React Native (Expo) apps in TypeScript, with Expo Router, React Query and Reanimated.",
+      "Full stack on a multi-tenant e-commerce platform: seller panel, storefronts, admin and the NestJS services behind them.",
     bullets: [
-      "Build React Native (Expo) apps in TypeScript with Expo Router, Zustand and React Query.",
-      "Forms with TanStack Form and Zod; motion with Reanimated and Moti.",
+      "Shipped 227 merged feature PRs across 13 services in 6 months, on Next.js 16 / React / TypeScript frontends and NestJS / PostgreSQL backends.",
+      "Built a deals and promotions engine end to end: shared models, seller and admin management, cart pricing with coupon exclusivity and usage limits, and five storefront templates, backed by integration tests.",
+      "Delivered a new Services store vertical (bookings, verified reviews, services storefronts) in one coordinated release across 9 repositories; pages render from JSON validated against a shared schema contract.",
+      "Built seller onboarding and Store Setup: instant store creation from a template, a test mode on real data, a publish gate, and a live preview of the owner's store secured by short-lived signed tokens.",
+      "Did a large share of the seller panel rebuild to Figma parity, and hardened multi-tenant authorization and account flows.",
+      "Main author of the frontend team's engineering rules, PR template and review standard; added ~290 automated test files and reviewed 163 PRs from 5 engineers across 13 repos.",
     ],
-    stack: ["React Native", "Expo", "TypeScript", "NestJS"],
+    stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Vitest"],
   },
   {
     title: "Software Engineer",
     company: "Maluk",
     meta: "Fintech",
-    period: "May 2025 — 2026",
+    period: "May 2025 — May 2026",
     short:
       "Sole mobile developer. Rebuilt the Flutter app and production moved to it. Wrote ~28% of the NestJS backend.",
     bullets: [
@@ -195,8 +200,6 @@ export const skills = [
       "Dart",
       "Riverpod",
       "BLoC",
-      "React Native",
-      "Expo",
       "Firebase",
     ],
   },
@@ -229,8 +232,6 @@ export const marqueeRows = [
     "Flutter",
     "Dart",
     "Riverpod",
-    "React Native",
-    "Expo",
     "React",
     "Next.js",
     "TypeScript",
@@ -256,6 +257,6 @@ export const marqueeRows = [
 ];
 
 export const stats = {
-  maluk: { value: "~286", label: "users on the app I built" },
+  goldentik: { value: "227", label: "feature PRs merged in 6 months" },
   typing: { value: "70", unit: "wpm", label: "94% accuracy" },
 };

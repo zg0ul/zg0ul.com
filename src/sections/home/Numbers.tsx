@@ -170,14 +170,14 @@ export default async function Numbers() {
           </div>
 
           <div className="bcard rv up lg:col-span-3" style={card(0.16)}>
-            <p className="label mb-10">Maluk</p>
+            <p className="label mb-10">Goldentik</p>
             <RiseNum
-              value={stats.maluk.value}
-              label={stats.maluk.value}
+              value={stats.goldentik.value}
+              label={stats.goldentik.value}
               className={big}
               start={0.34}
             />
-            <p className="text-dim mt-3.5 text-sm">{stats.maluk.label}</p>
+            <p className="text-dim mt-3.5 text-sm">{stats.goldentik.label}</p>
           </div>
 
           <div className="bcard rv up lg:col-span-3" style={card(0.2)}>

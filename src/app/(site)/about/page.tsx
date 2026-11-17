@@ -58,8 +58,8 @@ export default function AboutPage() {
               <p>
                 Since then I&apos;ve been the only mobile developer on a fintech
                 app, trained vision models on aerial imagery, and built tools
-                that turn plain questions into spatial queries. Today I build
-                React Native apps at{" "}
+                that turn plain questions into spatial queries. Today I work
+                across the stack of a multi-tenant e-commerce platform at{" "}
                 <span className="text-foreground">Goldentik</span>.
               </p>
               <p>

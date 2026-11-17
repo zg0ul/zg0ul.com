@@ -28,7 +28,7 @@ export default function HomeHero() {
               style={d(0.1)}
             >
               <span className="ping" aria-hidden="true" />
-              Building mobile apps at Goldentik
+              Full-stack engineer at Goldentik
             </p>
             <LetterRise
               as="h1"
@@ -83,7 +83,7 @@ export default function HomeHero() {
                 className="bg-neon size-2 rounded-[2px]"
                 aria-hidden="true"
               />
-              Flutter · React Native
+              Flutter · Next.js
             </span>
             <span className="chip bob top-[210px] -right-4 [animation-delay:-2s] sm:-right-[22px]">
               <span
