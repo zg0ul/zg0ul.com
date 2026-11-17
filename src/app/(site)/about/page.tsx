@@ -3,6 +3,8 @@ import Image from "next/image";
 import LetterRise from "@/components/site/LetterRise";
 import SectionHead from "@/components/site/SectionHead";
 import CtaBand from "@/components/site/CtaBand";
+import Tilt from "@/components/site/Tilt";
+import Contributions from "@/components/site/Contributions";
 import {
   awards,
   community,
@@ -15,7 +17,7 @@ import portrait from "../../../../public/assets/images/portrait.jpeg";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mechatronics engineer by degree, software engineer by trade. Experience, awards, education and the tools Mohammad Zgoul works with.",
+    "Mohammad Zgoul, software engineer in Amman: full-stack web, mobile apps and applied AI. Experience, awards, education and tools.",
 };
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
@@ -25,12 +27,9 @@ export default function AboutPage() {
     <>
       <section
         aria-labelledby="ab-title"
+        data-dither="1"
         className="relative pt-14 pb-20 md:pb-30"
       >
-        <div
-          className="halo -top-[200px] -right-20 size-[760px]"
-          aria-hidden="true"
-        />
         <div className="wrap relative grid items-center gap-16 lg:grid-cols-[1.35fr_1fr] lg:gap-18">
           <div>
             <p className="kicker hero-in mb-5" style={d(0.1)}>
@@ -40,8 +39,8 @@ export default function AboutPage() {
               as="h1"
               id="ab-title"
               hero
-              lines={["Mechatronics", "by degree,", "software", "by trade."]}
-              accentLines={[2, 3]}
+              lines={["From the", "database", "to the pixel."]}
+              accentLines={[2]}
               step={0.03}
               start={0.1}
               className="font-display text-[clamp(52px,7.5vw,104px)] leading-[0.9] font-[750] tracking-[-0.055em]"
@@ -51,53 +50,49 @@ export default function AboutPage() {
               style={d(1.1)}
             >
               <p>
-                I studied mechatronics at the Hashemite University, which meant
-                a bit of everything: mechanics, circuits, control and code. I
-                taught myself programming along the way and it stuck.
+                I&apos;m a software engineer in Amman. Today I work across the
+                stack of a multi-tenant e-commerce platform at{" "}
+                <span className="text-foreground">Goldentik</span>: Next.js and
+                React in front, NestJS and PostgreSQL behind.
               </p>
               <p>
-                Since then I&apos;ve been the only mobile developer on a fintech
-                app, trained vision models on aerial imagery, and built tools
-                that turn plain questions into spatial queries. Today I work
-                across the stack of a multi-tenant e-commerce platform at{" "}
-                <span className="text-foreground">Goldentik</span>.
+                Before that I was the only mobile developer on a fintech app,
+                trained vision models on aerial imagery, and built tools that
+                turn plain questions into spatial queries.
               </p>
               <p>
-                Outside work I tinker with self-hosting, automation, and
-                whatever side project is currently winning.
+                I taught myself programming during my degree at the Hashemite
+                University. Outside work I tinker with self-hosting, automation,
+                and whatever side project is currently winning.
               </p>
             </div>
           </div>
           <div
-            className="hero-in relative mx-auto h-[460px] w-full max-w-[420px] sm:h-[640px]"
+            className="hero-in w-[min(72vw,320px)] sm:w-[400px] lg:mx-auto lg:w-full lg:max-w-[420px]"
             style={d(0.5)}
           >
-            <div className="portrait border-line-strong absolute inset-0 overflow-hidden rounded-[32px] border shadow-[0_50px_90px_-40px_rgb(0_0_0/0.95)]">
-              <div data-par="0.1" className="absolute inset-0 scale-[1.12]">
+            <Tilt>
+              <div className="border-line-strong relative aspect-[4/5] overflow-hidden rounded-[28px] border shadow-[0_50px_90px_-40px_rgb(0_0_0/0.95)]">
                 <Image
                   src={portrait}
                   alt="Portrait of Mohammad Zgoul"
                   fill
                   priority
-                  sizes="420px"
+                  sizes="(min-width: 1024px) 420px, 72vw"
                   placeholder="blur"
                   className="object-cover"
                 />
+                <span className="pcap">
+                  <i aria-hidden="true" />
+                  Amman, Jordan · UTC+3
+                </span>
               </div>
-            </div>
-            <span className="chip bob bottom-20 -left-4 sm:-left-10">
-              <span className="ping" aria-hidden="true" />
-              Amman, Jordan
-            </span>
-            <span className="chip bob top-15 -right-3 [animation-delay:-2.5s] sm:-right-6">
-              <span className="text-neon font-mono">{education.gpa}</span>GPA,
-              top of class
-            </span>
+            </Tilt>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="hw-title" className="pb-24 md:pb-36">
+      <section aria-labelledby="hw-title" data-dither="0.55" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="01"
@@ -105,11 +100,11 @@ export default function AboutPage() {
             title="Three habits."
             id="hw-title"
           />
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid md:grid-cols-3">
             {principles.map((pr, i) => (
               <div
                 key={pr.title}
-                className="bcard rv up flex flex-col justify-between md:min-h-[300px]"
+                className="rv up border-line flex flex-col gap-10 border-t py-8 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0"
                 style={d(i * 0.1)}
               >
                 <p className="kicker">{String(i + 1).padStart(2, "0")}</p>
@@ -213,9 +208,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ed-title" className="pt-10 pb-24 md:pb-36">
-        <div className="wrap grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-          <div className="bcard rv up md:p-10">
+      <section aria-labelledby="ed-title" data-dither="0.5" className="pt-10 pb-24 md:pb-36">
+        <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+          <div className="rv up border-line border-t pt-8">
             <p className="kicker mb-5">03 — Education</p>
             <h2
               id="ed-title"
@@ -250,7 +245,7 @@ export default function AboutPage() {
               {education.summary}
             </p>
           </div>
-          <div className="bcard rv up md:p-10" style={d(0.1)}>
+          <div className="rv up border-line border-t pt-8" style={d(0.1)}>
             <p className="label mb-2">Community</p>
             <ol>
               {community.map((c) => (
@@ -267,10 +262,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sk-title" className="pb-24 md:pb-36">
+      <section aria-labelledby="gh-title" data-dither="0.6" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="04"
+            label="On GitHub"
+            title="Shipping, lately."
+            id="gh-title"
+          />
+          <Contributions />
+        </div>
+      </section>
+
+      <section aria-labelledby="sk-title" data-dither="0.5" className="pb-24 md:pb-36">
+        <div className="wrap">
+          <SectionHead
+            num="05"
             label="Toolbox"
             title="What I reach for."
             id="sk-title"

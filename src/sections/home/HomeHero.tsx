@@ -59,7 +59,7 @@ export default function HomeHero() {
         </div>
 
         <div className="hero-in w-[min(64vw,300px)] sm:w-[340px] lg:w-[min(30vw,380px)]" style={d(0.45)}>
-          <Tilt className="portrait-card">
+          <Tilt>
             <div className="border-line-strong relative aspect-[4/5] overflow-hidden rounded-[28px] border shadow-[0_50px_90px_-40px_rgb(0_0_0/0.95)]">
               <Image
                 src={portrait}

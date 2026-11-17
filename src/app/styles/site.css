@@ -453,44 +453,6 @@
   }
 
   /* ---------- hero bits ---------- */
-  /* retired: the dither field replaces the glow (markup removed page by page) */
-  .halo {
-    display: none;
-  }
-  .portrait {
-    transform: rotate(-3deg);
-    transition: transform 0.7s var(--ease-out);
-  }
-  .portrait:hover {
-    transform: rotate(0deg) scale(1.02);
-  }
-  .chip {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    padding-inline: 14px;
-    border-radius: 999px;
-    background: rgb(17 19 25 / 0.85);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgb(240 235 216 / 0.1);
-    font-size: 13px;
-    white-space: nowrap;
-    box-shadow: 0 16px 30px -16px rgb(0 0 0 / 0.9);
-  }
-  .bob {
-    animation: bob 5s ease-in-out infinite alternate;
-  }
-  @keyframes bob {
-    from {
-      transform: translateY(-6px);
-    }
-    to {
-      transform: translateY(6px);
-    }
-  }
   .ping {
     position: relative;
     display: inline-block;
@@ -962,31 +924,6 @@
   .mail:hover::after {
     transform: scaleX(1);
   }
-  .scrollcue i {
-    display: block;
-    width: 1px;
-    height: 44px;
-    background: linear-gradient(var(--color-neon), transparent);
-    transform-origin: top;
-    animation: cue 2s var(--ease-io) infinite;
-  }
-  @keyframes cue {
-    0% {
-      transform: scaleY(0);
-    }
-    50% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    50.1% {
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
-
   /* ---------- custom cursor (only after Cursor mounts on a fine pointer) ---------- */
   html.has-cursor,
   html.has-cursor * {
@@ -1718,9 +1655,7 @@
     html.mark-in .mark-draw {
       animation: none !important;
     }
-    .bob,
     .ping::after,
-    .scrollcue i,
     .xp[data-flash] {
       animation: none !important;
     }

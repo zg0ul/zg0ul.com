@@ -20,11 +20,11 @@ const sheet =
 export default function ResumePage() {
   return (
     <>
-      <section aria-labelledby="rs-title" className="relative pt-14 pb-18">
-        <div
-          className="halo -top-[420px] left-1/2 size-[760px] -translate-x-1/2"
-          aria-hidden="true"
-        />
+      <section
+        aria-labelledby="rs-title"
+        data-dither="1"
+        className="relative pt-14 pb-18"
+      >
         <div className="wrap relative flex flex-wrap items-end justify-between gap-10">
           <div>
             <p className="kicker hero-in mb-5" style={d(0.1)}>

@@ -226,7 +226,7 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 - [ ] Author one real example (Searchable Images) through the admin, not in code. Paste-ready text in `docs/redesign-research/searchable-images-annotate.md` (needs the user: admin login is TOTP; rendering checked on a temporary local route, removed)
 
 ## Phase 4: About + Résumé
-- [ ] Restyle to the v3 language (letter-rise heads, dither intensity, award photos); keep content
+- [x] Restyle to the v3 language (letter-rise heads, dither intensity, award photos); keep content. About headline/bio rewritten around software (degree no longer the theme; user to confirm copy). GitHub graph moved here as a pixel grid. All halo/chip/bob/scroll-cue markup and CSS removed.
 
 ## Phase 5: Verify
 - [ ] build, types, lint; axe on all public pages (phone + desktop)

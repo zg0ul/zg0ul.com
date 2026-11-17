@@ -6,12 +6,9 @@ export default function CtaBand() {
   return (
     <section
       aria-labelledby="cta-title"
+      data-dither="1.2"
       className="relative overflow-hidden pt-10 pb-20 md:pb-30"
     >
-      <div
-        className="halo -bottom-80 left-1/2 h-[560px] w-[min(900px,140vw)] -translate-x-1/2"
-        aria-hidden="true"
-      />
       <div className="wrap rv relative text-center">
         <LetterRise
           id="cta-title"

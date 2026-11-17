@@ -6,10 +6,6 @@ import ZMark from "@/components/site/ZMark";
 export default function NotFound() {
   return (
     <main className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-4 text-center">
-      <div
-        className="halo top-1/2 left-1/2 size-[640px] -translate-x-1/2 -translate-y-1/2"
-        aria-hidden="true"
-      />
       <Link
         href="/"
         aria-label="zg0ul, home"
