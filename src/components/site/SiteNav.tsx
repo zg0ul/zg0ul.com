@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import ZMark from "./ZMark";
+import { contact } from "@/content/profile";
 
 const links = [
   { href: "/", label: "Home" },
@@ -16,18 +17,39 @@ const links = [
 export default function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  // Return focus to the burger only when the menu was dismissed in place
+  // (Escape or the burger); a navigation moves focus on its own.
+  const refocus = useRef(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // While the mobile menu is open: lock page scroll, close on Escape.
+  // While the phone menu is open: lock page scroll, make the page behind it
+  // inert (so Tab stays in the header and menu), close on Escape.
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      if (refocus.current) burger.current?.focus();
+      refocus.current = false;
+      return;
+    }
     const root = document.documentElement;
+    const behind = [
+      document.getElementById("main"),
+      document.querySelector("body > footer, #main ~ footer"),
+    ].filter(Boolean) as HTMLElement[];
     root.setAttribute("data-menu", "");
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    sheet.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      refocus.current = true;
+      setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       root.removeAttribute("data-menu");
+      behind.forEach((el) => el.removeAttribute("inert"));
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
@@ -37,12 +59,6 @@ export default function SiteNav() {
 
   return (
     <>
-      <div
-        className="menu-backdrop md:hidden"
-        data-open={open || undefined}
-        aria-hidden="true"
-        onClick={() => setOpen(false)}
-      />
       <header
         className="site-nav hero-in"
         style={
@@ -53,17 +69,14 @@ export default function SiteNav() {
         }
       >
         <div className="wrap">
-          <div
-            className="bar rounded-[28px] px-2.5 md:rounded-full"
-            data-open={open || undefined}
-          >
+          <div className="bar rounded-full px-2.5" data-open={open || undefined}>
             <div className="flex h-15 items-center justify-between gap-4 pl-2">
               <Link
                 href="/"
                 aria-label="zg0ul, home"
                 className="text-neon inline-flex min-h-11 items-center gap-2.5"
               >
-                <ZMark className="h-[34px] w-10" />
+                <ZMark className="mark-draw h-[34px] w-10" />
                 <span className="text-foreground font-mono text-base font-medium">
                   zg0ul
                 </span>
@@ -95,51 +108,81 @@ export default function SiteNav() {
                   />
                 </Link>
                 <button
+                  ref={burger}
                   type="button"
                   className="burger md:hidden"
                   data-open={open || undefined}
                   aria-expanded={open}
                   aria-controls="mobile-menu"
                   aria-label={open ? "Close menu" : "Open menu"}
-                  onClick={() => setOpen((o) => !o)}
+                  onClick={() => {
+                    refocus.current = open;
+                    setOpen((o) => !o);
+                  }}
                 >
                   <i />
                   <i />
                 </button>
               </div>
             </div>
-
-            <div
-              id="mobile-menu"
-              className="menu-panel md:hidden"
-              data-open={open || undefined}
-              inert={!open}
-            >
-              <nav aria-label="Primary" className="min-h-0 overflow-hidden">
-                <ul className="border-line flex flex-col border-t px-2 pt-3 pb-5">
-                  {links.map((l, i) => (
-                    <li
-                      key={l.href}
-                      style={{ "--i": i } as React.CSSProperties}
-                    >
-                      <Link
-                        href={l.href}
-                        aria-current={isActive(l.href) ? "page" : undefined}
-                        className="font-display aria-[current=page]:text-neon flex min-h-13 items-center justify-between text-[32px] font-semibold tracking-[-0.03em]"
-                      >
-                        {l.label}
-                        <span className="text-faint font-mono text-xs font-normal tracking-normal">
-                          0{i + 1}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
           </div>
         </div>
       </header>
+
+      {/* Outside the header: the bar's backdrop-filter would otherwise become
+          the containing block of this fixed sheet. */}
+      <div
+        ref={sheet}
+        id="mobile-menu"
+        className="menu-sheet md:hidden"
+        data-open={open || undefined}
+        inert={!open}
+      >
+        <nav aria-label="Menu">
+          <ul>
+            {links.map((l, i) => (
+              <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
+                <Link
+                  href={l.href}
+                  className="mm-link"
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                >
+                  <span className="mm-label">
+                    {[...l.label].map((c, k) => (
+                      <span
+                        key={k}
+                        className="mm-ch"
+                        style={{ "--c": k } as React.CSSProperties}
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="mm-num" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mm-foot">
+          <p className="text-faint font-mono text-xs tracking-[0.07em] uppercase">
+            Say hello
+          </p>
+          <a className="mm-mail" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
+          <div className="flex flex-wrap gap-2">
+            <a className="btn btn-g btn-sm" href={contact.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="btn btn-g btn-sm" href={contact.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
     </>
   );
 }

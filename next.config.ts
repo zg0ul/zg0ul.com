@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   devIndicators: false,
+  // Dev only: hosts allowed to load dev assets, e.g. a phone on the LAN
+  // (DEV_ORIGINS=192.168.1.20 pnpm dev -H 0.0.0.0).
+  allowedDevOrigins: process.env.DEV_ORIGINS?.split(",").filter(Boolean),
   poweredByHeader: false,
   async headers() {
     return [

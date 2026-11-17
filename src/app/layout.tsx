@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-// Runs before first paint: enables JS-only motion states, and plays the intro
-// splash once per session on the home page (never with reduced motion).
-const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem("zg-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro");sessionStorage.setItem("zg-intro","1");setTimeout(function(){d.classList.remove("intro")},5000)}}catch(e){}})()`;
+// Runs before first paint: enables JS-only motion states, and lets the nav
+// mark draw itself once per session (never with reduced motion).
+const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("zg-mark")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mark-in");sessionStorage.setItem("zg-mark","1")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zg0ul.com"),

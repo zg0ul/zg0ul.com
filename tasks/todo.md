@@ -184,3 +184,56 @@ Calls (user can veto): no splash (`<Z>` draws in the nav) · bento → numbers r
 - Checked over local http in headless Chrome. Case open: hash set, scrollY 0, focus on the title. Back: view restored, scroll within 12px, one transition (removed the duplicate hashchange route). Maluk row opens its experience entry. Story scrubs through 3 beats. No console errors except a favicon 404 on the local server.
 - 390px: no horizontal overflow, static story, inline thumbnails. Reduced motion: no cursor, no scene, still background.
 - Not done: phone nav menu (links hidden under 640px), real case-study pages (case view is a summary that links to the live case), not tested on a physical device.
+
+---
+
+# Motion v3 build (branch `redesign-motion-v3`)
+
+Source of truth: the approved prototype (https://claude.ai/artifact/MrYvj1ox9ZUvrFFcJNRVWD, `docs/redesign-research/poc/homepage.html`).
+Rules: phone first (design the phone interaction before desktop); keep every route, the CMS, admin auth and cache invalidation; no hardcoded per-project sections; facts only from `profile.ts` and Supabase; reduced motion and no-JS keep all content; commit per phase, no push.
+
+## Phase 0: Baseline
+- [x] `pnpm build` + record home/projects/case initial JS (gzip) and Lighthouse mobile on local prod build
+- [x] LAN dev server (`next dev -H 0.0.0.0`) so the user can test on their phone each phase
+
+Baseline (local prod, Pixel 7 emulation, 4x CPU, median of 3): ~200 KB JS (encoded) per page, LCP ~0.45-0.53 s, CLS 0 (`docs/redesign-research/baseline-v2.json`).
+Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-ip>:3000.
+
+## Phase 1: Shell (every page)
+- [x] `DitherField` client island: fixed WebGL1 canvas, 1× pixel density, loaded after first paint, pauses when the tab is hidden; intensity read from `data-dither` on sections (no hardcoded selectors); reduced motion = one still frame; no WebGL = plain ground
+- [x] Remove full-screen Splash (halo/chips/marquee move to Phase 2 with the hero); `<Z>` draws in the nav once per session
+- [x] Phone menu: full-screen sheet, big letter-rise links, dither turned up behind; scroll lock, Escape, focus contained and returned
+- [x] Cursor (fine pointer only): keep MotionRuntime's; refresh its mode on scroll and route change
+
+## Phase 2: Home
+- [ ] Hero: LetterRise name, pill, lede, CTAs, portrait card (pointer tilt on desktop; phone layout designed and checked on device)
+- [ ] `WorkIndex` (shared with /projects): rows from Supabase (featured first) plus Goldentik/Maluk role rows that open their experience entry
+  - desktop: cursor-following preview; image develops from dither to clean (canvas, same-origin `/_next/image` source)
+  - phone: inline thumbnail per row; the row nearest the screen centre becomes active and its thumbnail develops; no hover dependency
+  - title + image morph into the case page through the existing `ViewTransition` share
+- [ ] Experience rows restyled (keep current component and its keyboard behaviour)
+- [ ] Numbers: typographic count-up row replaces the bento (227 / 169 / 54+ / 3×)
+- [ ] Contact: big headline, email + copy, socials, and the existing contact form
+
+## Phase 3: Projects + case studies
+- [ ] `/projects`: same `WorkIndex` with the existing category filters; phone filters scroll horizontally
+- [ ] `/projects/[slug]`: crumb, morphing title, meta row, cover, CaseStudy body, next-project row
+- [ ] `annotate` block in `CaseStudy.tsx`: `image:` line + `x,y | note` lines; server-rendered figure with numbered pins and an ordered list (works without JS)
+  - consecutive `annotate` blocks = one story; desktop (wide, tall, fine pointer, motion allowed) enhances to the sticky scrubbed scene; phone keeps figures, tapping a note highlights its pin
+  - validation: coordinates 0–100, image must be a Supabase storage URL; bad lines are skipped, never break the page
+- [ ] Admin: "Annotated image" in BlockPalette + click-on-image note placement in the editor; preview uses the same renderer
+- [ ] Author one real example (Searchable Images) through the admin, not in code
+
+## Phase 4: About + Résumé
+- [ ] Restyle to the v3 language (letter-rise heads, dither intensity, award photos); keep content
+
+## Phase 5: Verify
+- [ ] build, types, lint; axe on all public pages (phone + desktop)
+- [ ] Lighthouse mobile vs baseline; added initial JS budget ≤ 25 KB gzip; no long tasks while scrolling the index or story
+- [ ] Real phone (user's device over LAN): menu, index activation, case open/back, story, form
+- [ ] Reduced motion (incl. toggling live), keyboard only, JS disabled, view transitions with Back/Forward, deep links
+- [ ] Admin: annotate block preview = public render; project save/delete still invalidates caches
+
+## Open questions (defaults in brackets)
+- Goldentik/Maluk as rows in the home work list [yes, as in the prototype]
+- Keep the contact form below the email [yes]

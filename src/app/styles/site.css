@@ -1,6 +1,6 @@
 /* Motion v2: public-site components and motion.
    Hidden "before" states only apply under html.js, so content stays visible without JS.
-   --base is the hero start delay: long while the intro splash plays, short otherwise.
+   --base is the hero start delay.
    In @layer components so Tailwind utilities can override these classes. */
 
 @layer components {
@@ -16,9 +16,6 @@
   :focus-visible {
     outline: 2px solid var(--color-neon);
     outline-offset: 3px;
-  }
-  html.js.intro {
-    --base: 2.75s;
   }
 
   .wrap {
@@ -183,21 +180,6 @@
   html[data-menu] {
     overflow: hidden;
   }
-  .menu-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: rgb(5 6 8 / 0.6);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s var(--ease-out);
-  }
-  .menu-backdrop[data-open] {
-    opacity: 1;
-    pointer-events: auto;
-  }
   .burger {
     position: relative;
     display: inline-flex;
@@ -228,29 +210,104 @@
   .burger[data-open] i:last-child {
     transform: rotate(-45deg);
   }
-  .menu-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
+  /* phone menu: full-screen sheet over the dither (turned up while open) */
+  .menu-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: calc(env(safe-area-inset-top, 0px) + 112px)
+      max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px))
+      calc(env(safe-area-inset-bottom, 0px) + 28px)
+      max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px));
+    background: rgb(10 11 15 / 0.35);
+    overflow-y: auto;
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
     transition:
-      grid-template-rows 0.5s var(--ease-io),
-      opacity 0.3s ease;
+      clip-path 0.6s var(--ease-io),
+      visibility 0s linear 0.6s;
   }
-  .menu-panel[data-open] {
-    grid-template-rows: 1fr;
-    opacity: 1;
+  /* the page steps back while the menu is open, leaving the dither behind the links */
+  #main,
+  #main ~ footer {
+    transition: opacity 0.4s var(--ease-out);
   }
-  .menu-panel li {
+  html[data-menu] #main,
+  html[data-menu] #main ~ footer {
+    opacity: 0;
+  }
+  .menu-sheet[data-open] {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path 0.6s var(--ease-io),
+      visibility 0s;
+  }
+  .mm-link {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(46px, 14vw, 72px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--color-foreground);
+  }
+  .mm-link[aria-current="page"] {
+    color: var(--color-neon);
+  }
+  .mm-label {
+    display: inline-flex;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+  }
+  .mm-ch {
+    display: inline-block;
+    white-space: pre;
+  }
+  .menu-sheet[data-open] .mm-ch {
+    animation: mm-rise 0.75s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 70ms + var(--c) * 22ms + 180ms);
+  }
+  @keyframes mm-rise {
+    from {
+      transform: translateY(110%) rotate(6deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .mm-num {
+    margin-top: 0.5em;
+    font: 500 12px var(--font-mono);
+    letter-spacing: 0;
+    color: var(--color-faint);
+  }
+  .mm-foot {
+    display: grid;
+    gap: 12px;
     opacity: 0;
     transform: translateY(16px);
     transition:
       opacity 0.3s ease,
       transform 0.5s var(--ease-out);
   }
-  .menu-panel[data-open] li {
+  .menu-sheet[data-open] .mm-foot {
     opacity: 1;
     transform: none;
-    transition-delay: calc(var(--i) * 55ms + 120ms);
+    transition-delay: 0.5s;
+  }
+  .mm-mail {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-foreground);
   }
 
   .nl {
@@ -783,97 +840,38 @@
     transform: scale(0);
   }
 
-  /* ---------- intro splash (html.intro is set pre-paint, first visit per session) ---------- */
-  .splash {
-    display: none;
-  }
-  html.js.intro .splash {
+  /* ---------- dither background (components/site/DitherField) ---------- */
+  .dither {
     position: fixed;
     inset: 0;
-    z-index: 90;
-    background: var(--color-background);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 36px;
-    pointer-events: none;
-    clip-path: inset(0 0 0 0);
-    animation: splash-out 0.85s cubic-bezier(0.76, 0, 0.24, 1) 2.5s forwards;
-  }
-  @keyframes splash-out {
-    to {
-      clip-path: inset(0 0 100% 0);
-      visibility: hidden;
-    }
-  }
-  .splash .st {
-    fill: transparent;
-    stroke: var(--color-neon);
-    stroke-width: 5;
-    stroke-dasharray: 2400;
-    stroke-dashoffset: 2400;
-    animation:
-      draw 1.25s cubic-bezier(0.6, 0, 0.3, 1) 0.1s forwards,
-      fill-in 0.45s ease 1.1s forwards;
-  }
-  @keyframes draw {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes fill-in {
-    to {
-      fill: var(--color-neon);
-    }
-  }
-  .splash .mid {
-    animation: mid-out 0.4s var(--ease-io) 1.65s forwards;
-  }
-  @keyframes mid-out {
-    to {
-      opacity: 0;
-      transform: translateY(-24px);
-    }
-  }
-  .splash .lft {
-    animation: lft 0.65s var(--ease-io) 1.9s forwards;
-  }
-  @keyframes lft {
-    to {
-      transform: translateX(296px);
-    }
-  }
-  .splash .rgt {
-    animation: rgt 0.65s var(--ease-io) 1.9s forwards;
-  }
-  @keyframes rgt {
-    to {
-      transform: translateX(-292px);
-    }
-  }
-  .splash .sbar {
-    width: 220px;
-    height: 1px;
-    background: rgb(240 235 216 / 0.1);
-    overflow: hidden;
-  }
-  .splash .sbar i {
-    display: block;
+    z-index: -1;
+    width: 100%;
     height: 100%;
-    background: var(--color-neon);
-    transform-origin: left;
-    transform: scaleX(0);
-    animation: sbar 2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
-  }
-  @keyframes sbar {
-    to {
-      transform: scaleX(1);
-    }
-  }
-  .splash .sfade {
+    pointer-events: none;
+    image-rendering: pixelated;
     opacity: 0;
-    animation: up-in 0.7s ease 0.4s forwards;
+    transition: opacity 1.2s ease;
+  }
+  .dither[data-on] {
+    opacity: 1;
+  }
+  /* the canvas sits between <html>'s ground and the content */
+  body:has(> .dither),
+  body:has(.dither) {
+    background: transparent;
+  }
+
+  /* ---------- nav mark: draws itself once per session (html.mark-in set pre-paint) ---------- */
+  html.mark-in .mark-draw {
+    animation: mark-draw 0.9s var(--ease-io) 0.2s both;
+  }
+  @keyframes mark-draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
 
   /* ---------- prose for markdown case studies ---------- */
@@ -1225,8 +1223,14 @@
     .js .clip .zoom {
       animation: none !important;
     }
-    html.js.intro .splash {
-      display: none;
+    .menu-sheet,
+    .menu-sheet .mm-ch,
+    .mm-foot {
+      transition: none !important;
+      animation: none !important;
+    }
+    html.mark-in .mark-draw {
+      animation: none !important;
     }
     .mq,
     .halo,

@@ -87,17 +87,28 @@ export default function MotionRuntime() {
 
     const root = document.documentElement;
     root.classList.add("has-cursor");
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const t = `translate(${e.clientX}px, ${e.clientY}px)`;
-      d.style.transform = r.style.transform = t;
-      d.style.opacity = r.style.opacity = "1";
-      const target = e.target instanceof Element ? e.target : null;
+    let px = -1;
+    let py = -1;
+    const setMode = (target: Element | null) => {
       const hit = target?.closest(
         "[data-cur], a, button, input, textarea, select, label",
       );
       const mode = hit ? hit.getAttribute("data-cur") || "link" : "";
       d.dataset.mode = r.dataset.mode = mode;
+    };
+    // Scrolling moves content under a still pointer: re-check what is under it.
+    const onScroll = () => {
+      if (px >= 0) setMode(document.elementFromPoint(px, py));
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      px = e.clientX;
+      py = e.clientY;
+      const t = `translate(${e.clientX}px, ${e.clientY}px)`;
+      d.style.transform = r.style.transform = t;
+      d.style.opacity = r.style.opacity = "1";
+      const target = e.target instanceof Element ? e.target : null;
+      setMode(target);
       const card = target?.closest<HTMLElement>(".bcard");
       if (card) {
         const b = card.getBoundingClientRect();
@@ -109,10 +120,12 @@ export default function MotionRuntime() {
       d.style.opacity = r.style.opacity = "0";
     };
     window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     root.addEventListener("mouseleave", hide);
     return () => {
       root.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("scroll", onScroll);
       root.removeEventListener("mouseleave", hide);
     };
   }, []);

@@ -1,0 +1,37 @@
+{
+  "/": {
+    "fcp": 532,
+    "lcp": 532,
+    "cls": 0,
+    "longTaskMs": 46,
+    "jsKB": 201.1
+  },
+  "/projects": {
+    "fcp": 436,
+    "lcp": 436,
+    "cls": 0,
+    "longTaskMs": 3,
+    "jsKB": 205.6
+  },
+  "/projects/searchable-images": {
+    "fcp": 476,
+    "lcp": 476,
+    "cls": 0,
+    "longTaskMs": 5,
+    "jsKB": 201.1
+  },
+  "/about": {
+    "fcp": 472,
+    "lcp": 472,
+    "cls": 0,
+    "longTaskMs": 4,
+    "jsKB": 197.5
+  },
+  "/resume": {
+    "fcp": 452,
+    "lcp": 496,
+    "cls": 0,
+    "longTaskMs": 9,
+    "jsKB": 197.5
+  }
+}
