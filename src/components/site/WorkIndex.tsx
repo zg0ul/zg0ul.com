@@ -222,7 +222,8 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
   // Phone: thumbnails below the fold start dithered and resolve when their
   // row reaches the middle of the screen; that row is also marked active.
   useEffect(() => {
-    if (canPreview || !list.current) return;
+    // (hydration renders as touch first; skip if this is really a preview device)
+    if (canPreview || getPreview() || !list.current) return;
     const rowsEl = Array.from(list.current.querySelectorAll<HTMLElement>("[data-row]"));
     if (!reducedMotion()) {
       for (const r of rowsEl) {
@@ -295,8 +296,15 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
           const title = <span className="wname">{row.title}</span>;
           const thumb = row.image ? (
             <span className="wthumb" aria-hidden="true">
-              {/* eager: the dissolve needs the image ready; on desktop the 1px size makes it nearly free */}
-              <Image src={row.image} alt="" fill loading="eager" sizes="(min-width: 1024px) 1px, 92vw" className="object-cover" />
+              {/* Lazy: hidden where the cursor preview replaces thumbnails, so it never
+                  downloads there; the dissolve waits for decode() before uncovering. */}
+              <Image
+                src={row.image}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 80vw, 92vw"
+                className="object-cover"
+              />
               <canvas />
             </span>
           ) : null;
