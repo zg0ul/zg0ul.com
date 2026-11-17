@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zg0ul — cutaway proof of concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Motion v2 tokens, unchanged. No glow, no halo, no cards. */
+:root{
+  --ground:#0a0b0f; --surface:#111319; --ink:#f0ebd8; --ink-2:#c9c5b5; --ink-3:#8d8a7f;
+  --accent:#74c56b; --rule:#2a2c33;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-io:cubic-bezier(.7,0,.2,1);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Geist",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* nav: the <Z> mark draws once, ~800ms, while the page is already readable */
+nav{display:flex;align-items:center;justify-content:space-between;height:88px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 15px var(--mono)}
+.mark img{width:30px;height:30px;clip-path:inset(0 100% 0 0);animation:draw .8s var(--ease-io) .1s forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+nav ul{display:flex;gap:32px;list-style:none;padding:0;font-size:15px;color:var(--ink-2)}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--ink)}
+
+/* hero: one gesture = the name + its dimension line */
+.hero{padding:12vh 0 14vh}
+.hero h1{display:inline-block;font:700 clamp(56px,10.5vw,156px)/.92 var(--display);letter-spacing:-.035em}
+.hero h1 b{color:var(--accent);font-weight:700}
+.dim{position:relative;height:28px;margin-top:22px}
+.dim::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--accent);transform:scaleX(0);animation:grow .7s var(--ease) .35s forwards}
+.dim i{position:absolute;top:4px;bottom:4px;width:1px;background:var(--accent);opacity:0;animation:fade .2s linear .95s forwards}
+.dim i:first-child{left:0}.dim i:last-child{right:0}
+.dim span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ground);padding:0 14px;color:var(--accent);opacity:0;animation:fade .3s linear .8s forwards;white-space:nowrap}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+.lede{max-width:34ch;margin-top:40px;font-size:22px;line-height:1.5;color:var(--ink-2)}
+.lede strong{color:var(--ink);font-weight:500}
+.actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 16px var(--body);text-decoration:none;border:1px solid var(--rule);transition:border-color .2s var(--ease),background .2s var(--ease)}
+.btn.primary{background:var(--accent);color:#0a0b0f;border-color:var(--accent)}
+.btn:hover{border-color:var(--ink-3)}
+.now{margin-top:56px}
+
+/* work index: rows, not cards; the leader line is the hover/focus state */
+.index{padding:10vh 0}
+.index h2,.cut-intro h2{font:700 clamp(36px,5vw,64px)/1 var(--display);letter-spacing:-.025em;margin:14px 0 40px}
+.row{display:grid;grid-template-columns:56px auto 1fr auto;align-items:center;gap:24px;padding:26px 0;border-top:1px solid var(--rule);text-decoration:none}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .name{font:500 clamp(26px,3.2vw,44px)/1.1 var(--display);letter-spacing:-.02em;transition:transform .25s var(--ease)}
+.row .lead{height:1px;background:var(--rule);position:relative;overflow:hidden}
+.row .lead::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.row .what{text-align:right;color:var(--ink-2);font-size:16px}
+.row .what .mono{display:block;margin-top:4px}
+.row:hover .name,.row:focus-visible .name{transform:translateX(8px)}
+.row:hover .lead::after,.row:focus-visible .lead::after{transform:scaleX(1)}
+
+/* cutaway — static (default, phones, reduced motion): three numbered figures in flow */
+.cut-intro{padding-top:10vh}
+.beat{padding:6vh 0}
+.copy h3{font:700 clamp(28px,3.4vw,44px)/1.1 var(--display);letter-spacing:-.02em;margin:10px 0 12px}
+.copy p{max-width:46ch;color:var(--ink-2)}
+.fig{position:relative;margin-top:28px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.fig img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--accent);color:#0a0b0f;font:500 12px/26px var(--mono);text-align:center}
+.notes{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}
+.notes li{display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;color:var(--ink-2);font-size:16px}
+.notes li b{width:26px;height:26px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font:500 12px/24px var(--mono);text-align:center}
+.mask{display:none}
+.stage-svg{display:none}
+.ruler{display:none}
+.after{padding:6vh 0 16vh}
+.after a{color:var(--accent)}
+
+/* cutaway — enhanced: one sticky stage, scroll-scrubbed. JS adds .scene only when it fits. */
+.scene .beats-static{display:none}
+.scene .track{height:200svh;position:relative}
+.scene .stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+.scene .stage-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:72px;align-items:start}
+.scene .caption{grid-column:1/-1;position:relative;height:170px}
+.scene .caption .copy{position:absolute;inset:0;opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.scene .caption .copy.on{opacity:1;transform:none}
+.scene .fig{margin:0}
+.scene .fig .shot{transition:opacity .45s var(--ease)}
+.scene .fig .shot.search{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top left;background:#121212;opacity:0}
+.scene[data-beat="3"] .fig .shot.search{opacity:1}
+.scene .mask{display:block;position:absolute;top:0;bottom:0;right:0;width:33.4%;background:var(--surface);transform-origin:right;transform:scaleX(var(--m,1))}
+.scene .pin{opacity:0;transform:scale(.6);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.scene .pin.on{opacity:1;transform:none}
+.scene .side{position:relative;align-self:stretch}
+.scene .side .notes{position:absolute;inset:0;margin:0;display:block}
+.scene .side .notes li{position:absolute;left:0;right:0;transform:translateY(-50%);opacity:0;transition:opacity .3s var(--ease)}
+.scene .side .notes li.on{opacity:1}
+.scene .stage-svg{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.stage-svg path{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d,0))}
+.scene .ruler{display:block;position:absolute;right:-28px;top:0;bottom:0;width:10px;background:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 12px)}
+.scene .ruler i{position:absolute;left:-4px;width:18px;height:2px;background:var(--accent);top:calc(var(--p,0)*100%)}
+.skip{position:absolute;right:0;top:0}
+
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  nav ul{gap:18px;font-size:14px}
+  nav ul li:nth-child(3){display:none}
+  .hero{padding:8vh 0 10vh}
+  .lede{font-size:19px}
+  .row{grid-template-columns:auto 1fr;gap:6px 14px}
+  .row .num{grid-row:span 2}
+  .row .lead{display:none}
+  .row .what{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .mark img{clip-path:none}
+  .dim::before{transform:none}.dim i,.dim span{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="mark" href="#top"><img src="z-logo.png" alt="" width="30" height="30">zg0ul</a>
+    <ul><li><a href="#work">Work</a></li><li><a href="#">About</a></li><li><a href="#">Résumé</a></li><li><a href="#">Contact</a></li></ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Mohammad<br>Zgoul<b>.</b></h1>
+    <div class="dim" aria-hidden="true"><i></i><span class="mono">software engineer · amman</span><i></i></div>
+    <p class="lede">I build <strong>web platforms</strong>, <strong>mobile apps</strong> and <strong>computer-vision systems</strong>, with a mechatronics degree underneath.</p>
+    <div class="actions"><a class="btn primary" href="#work">View work →</a><a class="btn" href="#">Résumé (PDF)</a></div>
+    <p class="mono now">Now — Full-stack engineer at Goldentik</p>
+  </header>
+
+  <section class="index" id="work" aria-labelledby="work-h">
+    <p class="mono">01 — Selected work</p>
+    <h2 id="work-h">Things I've shipped</h2>
+    <a class="row" href="#"><span class="mono num">01</span><span class="name">Goldentik</span><span class="lead"></span><span class="what">Multi-tenant commerce platform<span class="mono">Next.js · NestJS · Postgres · 2026</span></span></a>
+    <a class="row" href="#"><span class="mono num">02</span><span class="name">Maluk</span><span class="lead"></span><span class="what">Fintech app, Flutter rebuild<span class="mono">Flutter · NestJS · 2025</span></span></a>
+    <a class="row" href="#cutaway"><span class="mono num">03</span><span class="name">Searchable Images</span><span class="lead"></span><span class="what">AI image tagging and search<span class="mono">Next.js · Supabase · Gemini · 2025</span></span></a>
+    <a class="row" href="#"><span class="mono num">04</span><span class="name">Wall-Crawler</span><span class="lead"></span><span class="what">Crack-detection climbing robot<span class="mono">Robotics · CV · Python</span></span></a>
+  </section>
+
+  <section id="cutaway" aria-labelledby="cut-h">
+    <div class="cut-intro">
+      <p class="mono">02 — How it works</p>
+      <h2 id="cut-h">Searchable Images, cut open</h2>
+    </div>
+
+    <!-- Static version: always in the HTML. Enhanced version reuses the same copy. -->
+    <div class="beats-static">
+      <article class="beat"><div class="copy"><p class="mono">01 / 03 · The task</p><h3>Find one photo without tagging any of them.</h3><p>Upload hundreds of images, then search by what is in them. Nobody types a label.</p></div>
+        <div class="fig"><img src="detail.webp" alt="Image detail view: a pool photo beside its generated description, tags, objects, scenes and colours" width="1024" height="849" loading="lazy"></div></article>
+      <article class="beat"><div class="copy"><p class="mono">02 / 03 · The system</p><h3>The model reads it once. Postgres does the rest.</h3></div>
+        <div class="fig"><img src="detail.webp" alt="" width="1024" height="849" loading="lazy">
+          <span class="pin" style="left:97%;top:19%">1</span><span class="pin" style="left:97%;top:40%">2</span><span class="pin" style="left:97%;top:71%">3</span></div>
+        <ol class="notes"><li><b>1</b>Gemini 2.5 Flash analyses each upload server-side and returns structured JSON.</li><li><b>2</b>Tags, objects, scenes and colours are stored as Postgres arrays, not junction tables.</li><li><b>3</b>A GIN index on every array keeps lookups fast across all four fields.</li></ol></article>
+      <article class="beat"><div class="copy"><p class="mono">03 / 03 · The result</p><h3>“animal” finds the cat and the dog.</h3></div>
+        <div class="fig"><img src="search.webp" alt="Search for 'animal' returning two results: a cat and a puppy" width="1051" height="537" loading="lazy">
+          <span class="pin" style="left:97%;top:20%">4</span><span class="pin" style="left:34%;top:53%">5</span></div>
+        <ol class="notes"><li><b>4</b>If analysis fails, the upload still succeeds, just without metadata.</li><li><b>5</b>The query matches generated metadata. Neither word was typed by a person.</li></ol></article>
+    </div>
+
+    <!-- Enhanced stage (built from the same content by JS) -->
+    <div class="track" hidden>
+      <div class="stage"><div class="stage-inner">
+        <div class="caption" aria-hidden="true"></div>
+        <div class="fig" style="position:relative">
+          <img class="shot detail" src="detail.webp" alt="" width="1024" height="849">
+          <img class="shot search" src="search.webp" alt="" width="1051" height="537">
+          <span class="mask"></span>
+          <span class="ruler"><i></i></span>
+        </div>
+        <div class="side"><ol class="notes" aria-hidden="true"></ol></div>
+        <svg class="stage-svg" aria-hidden="true"></svg>
+      </div></div>
+    </div>
+
+    <p class="after">Want the long version? <a href="https://zg0ul.com/projects/searchable-images">Read the case study →</a></p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('cutaway');
+  const mq = matchMedia('(min-width:1024px) and (min-height:700px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const track = root.querySelector('.track');
+  const stage = track.querySelector('.stage-inner');
+  const fig = stage.querySelector('.fig');
+  const svg = stage.querySelector('.stage-svg');
+  const notesEl = stage.querySelector('.side .notes');
+  const captionEl = stage.querySelector('.caption');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // One callout table; beat 2 = detail screen, beat 3 = search screen. Same copy as the static figures.
+  const statics = [...root.querySelectorAll('.beats-static .beat')];
+  const notes = [...root.querySelectorAll('.beats-static .notes li')].map(li => li.lastChild.textContent.trim());
+  const callouts = [
+    { beat: 2, x: .97, y: .19, at: [0.00, 0.30] },
+    { beat: 2, x: .97, y: .40, at: [0.30, 0.60] },
+    { beat: 2, x: .97, y: .71, at: [0.60, 0.90] },
+    { beat: 3, x: .975, y: .20, at: [0.05, 0.45] },
+    { beat: 3, x: .34, y: .53, at: [0.45, 0.85] },
+  ];
+  let built = false, pins = [], items = [], paths = [], caps = [];
+
+  function build() {
+    statics.forEach(b => { const c = b.querySelector('.copy').cloneNode(true); captionEl.append(c); caps.push(c); });
+    callouts.forEach((c, i) => {
+      const pin = document.createElement('span'); pin.className = 'pin'; pin.textContent = i + 1; fig.append(pin); pins.push(pin);
+      const li = document.createElement('li'); li.innerHTML = `<b>${i + 1}</b><span></span>`; li.lastChild.textContent = notes[i]; notesEl.append(li); items.push(li);
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('pathLength', '1'); svg.append(p); paths.push(p);
+    });
+    built = true;
+  }
+
+  // Geometry from live layout: anchor on the screenshot -> elbow -> label. Recomputed on resize.
+  function layout() {
+    const s = stage.getBoundingClientRect(), f = fig.getBoundingClientRect(), side = notesEl.getBoundingClientRect();
+    const groups = { 2: [0, 1, 2], 3: [3, 4] };
+    callouts.forEach((c, i) => {
+      // search screenshot is letterboxed at the top of the frame
+      const h = c.beat === 3 ? f.width * 537 / 1051 : f.height;
+      const ax = f.left + c.x * f.width, ay = f.top + c.y * h;
+      pins[i].style.left = (c.x * 100) + '%'; pins[i].style.top = (ay - f.top) + 'px';
+      const g = groups[c.beat], k = g.indexOf(i);
+      const ly = side.top + (side.height * (k + 1)) / (g.length + 1);
+      items[i].style.top = (ly - side.top) + 'px';
+      const lx = side.left - 16, ex = f.right + 28;
+      paths[i].setAttribute('d', `M${ax - s.left} ${ay - s.top} H${ex - s.left} L${lx - 12 - s.left} ${ly - s.top} H${lx - s.left}`);
+    });
+  }
+
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const r = track.getBoundingClientRect();
+    const p = clamp(-r.top / (r.height - innerHeight));
+    const beat = p < 1 / 3 ? 1 : p < 2 / 3 ? 2 : 3;
+    root.dataset.beat = beat;
+    fig.style.setProperty('--p', p);
+    caps.forEach((c, i) => c.classList.toggle('on', i === beat - 1));
+    // beat 2 opens the metadata panel, then draws its three callouts in order
+    const local = beat === 1 ? 0 : clamp((p - (beat === 2 ? 1 / 3 : 2 / 3)) * 3);
+    fig.style.setProperty('--m', beat === 1 ? 1 : beat === 2 ? 1 - clamp(local * 4) : 0);
+    callouts.forEach((c, i) => {
+      const d = c.beat !== beat ? 0 : clamp((local - c.at[0]) / (c.at[1] - c.at[0]));
+      paths[i].style.setProperty('--d', d);
+      pins[i].classList.toggle('on', d > 0);
+      items[i].classList.toggle('on', d > .85);
+    });
+  }
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+
+  function apply() {
+    const on = mq.matches;
+    root.classList.toggle('scene', on);
+    track.hidden = !on;
+    if (on) {
+      if (!built) build();
+      layout(); update();
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', layout);
+    } else {
+      removeEventListener('scroll', onScroll);
+      removeEventListener('resize', layout);
+      delete root.dataset.beat;
+    }
+  }
+  mq.addEventListener('change', apply);
+  // fonts change the label metrics; measure after they settle
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(apply);
+})();
+</script>
+</body>
+</html>

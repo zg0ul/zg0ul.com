@@ -1,0 +1,65 @@
+# Lessons
+
+## 2026-11-13 — Redesign directions missed the brief
+
+**What happened:** Turned "I prefer mobile engineering the most" into the whole visual concept (phone frames, home-screen launcher, "every app is mine"). User rejected it as too mobile-focused and the copy as needy/possessive.
+
+**Rules:**
+- A stated preference is not a brand concept. The user asked for "does a lot, has ideas, jack of all trades"; mobile is one line in the bio, not the page's theme.
+- Don't generate more variants when the user is unsure. Ask what they pictured first, then mock.
+- Copy: no chest-thumping or ownership claims ("I built all of them", "mine"). Let the work speak; keep the tone understated.
+
+## 2026-11-13 — "Refined" redesign read as basic
+
+**What happened:** After the mobile miss, overcorrected into a clean, safe redesign (stripped all decoration, no motion). User liked it but said it felt basic next to personality-driven portfolios on X (animations, gimmicks, fun interactions).
+
+**Rules:**
+- For a personal portfolio, "refined" still needs 2–3 signature interactions. Removing gimmicks requires replacing them with better ones, not nothing.
+- Tie the gimmicks to who the person is (CV work → vision-mode hero; 70 wpm → typing race), so the personality stays on-brief.
+- When the user can't picture it ("can we experiment?"), ship small playable prototypes side by side and let them pick, rather than asking more abstract questions.
+
+## 2026-11-13 — Interactive gimmicks also missed
+
+**What happened:** Built 4 playable gimmicks (vision HUD, type race, ⌘K eggs, hover list). User rejected all: too nerdy/gimmicky, wrong kind of motion. What they meant by "animations/fun" = rich animated bento + scroll storytelling (smooth, visual), not mini-games or tech jokes.
+
+**Rules:**
+- "Personality/animations" from a non-designer usually means visual motion polish (scroll reveals, pinned sections, animated bento, springy hovers), not interactive toys. Ask which before building.
+- After two misses, stop mocking: get real reference sites first (user's or found), have the user react to those, then design.
+- Avoid inside-jokes and dev-humor easter eggs unless the user asks for them.
+
+## 2026-11-13 — Found references also rejected
+
+**What happened:** Curated 6 well-known portfolios (Snellenberg, Larose, JS Mastery bento, Magic UI, Emil, Rauno). User: "i don't like any". Fourth miss in a row; every round was my taste guessing at theirs.
+
+**Rules:**
+- Picked references are still guesses. The only reliable signal is the user's own examples: the actual X posts/sites that triggered the request. Ask for those before anything else.
+- When a user rejects everything, ask for one concrete artifact they *do* like (link, screenshot, even a non-portfolio site/app), not more abstract preference questions.
+- Confirmed: the user's own reference (coworker's assoli.site) unlocked it. What they meant by "personality" = a cohesive identity (one accent, a display font, an intro moment, a custom cursor, one consistent motion language), not gimmicks. Borrow the recipe, not the look, especially when the reference is a coworker's site.
+
+## 2026-11-13: Static screenshots missed interaction bugs
+
+**What happened:** Verified the redesign with full-page screenshots only. User found: pages landed mid-scroll after client navigation (Next + `scroll-behavior: smooth` without `data-scroll-behavior="smooth"`), and the mobile menu opened instantly with no animation while the page still scrolled behind it.
+
+**Rules:**
+- Verify interactions, not just renders: client-side navigation from a scrolled position (assert scrollY = 0), open/close every menu/sheet, scroll-lock, Escape, focus.
+- Any `scroll-behavior: smooth` on `<html>` in Next.js needs `data-scroll-behavior="smooth"`.
+- Mobile overlays: animate open/close, lock background scroll, opaque panel, `inert` when closed.
+- Check overriding selectors' specificity (e.g. `html[data-x] .a .b` beats `.a .b[data-y]`).
+
+## 2026-11-14: Caching without invalidation
+
+**What happened:** Switched public pages to ISR (revalidate 300) for speed but left admin writes without `revalidatePath`, offering it as "optional". User edited a case study and the public page kept serving the build-time version (`x-nextjs-cache: HIT`), which looked like the renderer was broken.
+
+**Rules:**
+- Any time content becomes cached, wire invalidation into every write path in the same change. Never ship "fast but stale" as the default.
+- When "preview looks right, live page doesn't", check cache headers (`x-nextjs-cache`, `Cache-Control`) before suspecting rendering.
+- Follow-up: `revalidatePath` didn't clear Next's data cache for the build. A rebuild within the 5-minute window reused the cached Supabase response. Tag third-party-client fetches (custom `global.fetch` with `next.tags`) and call `revalidateTag(tag, { expire: 0 })` on writes. When debugging stale pages, inspect `.next/cache/fetch-cache` (bodies are base64).
+
+## 2026-11-17: Built the concept on the degree, and stripped out ambient motion
+
+**What happened:** Built the redesign motif (engineering-drawing callouts, dimension lines) on the user's mechatronics degree. User: mechatronics is irrelevant, only what they studied; they are a software engineer. Also the proposal dropped ambient motion (halo, marquee), but the user wants animated backgrounds that make the site feel alive.
+
+**Rules:**
+- Identity = software engineer. The degree is a résumé fact, never a theme, motif or visual metaphor (same mistake as the 13 Nov "mobile" miss: one bio line turned into the concept).
+- "No gradient blobs" bans that specific cliché, not ambient motion. Replace a banned effect with a better living one; don't remove liveliness.
+- Before building a concept on a personal fact, ask whether the user identifies with it.
