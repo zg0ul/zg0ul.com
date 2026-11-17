@@ -72,3 +72,12 @@
 - Before automating a browser against a local server, check where its data writes go. Local env here = production Supabase.
 - Block side-effect endpoints in every test context: `context.route('**/api/analytics/**', r => r.fulfill({ status: 204 }))`. Never submit the contact form in tests.
 - If pollution already happened: tell the user, give an exact cleanup query, and don't run deletes on production myself.
+
+## 2026-11-17: Prototype felt like one page; a section only worked for one project
+
+**What happened:** The approved Motion v3 prototype collapsed the site into one page and hardcoded a "How it's built" story for Searchable Images. User: wants real pages, phone matters as much as desktop or more, and anything per-project must work for every project they upload.
+
+**Rules:**
+- A prototype that changes structure must say which real routes each part maps to; don't let a single-file demo imply a one-page site.
+- Never ship a section that only works for one hand-picked item when the content comes from a CMS. Make it a content block the owner authors (here: the ```annotate block), or leave it out.
+- Design the phone interaction first for every hover effect (here: scroll-centre activation instead of cursor previews), and test phones in WebKit, not only Chrome emulation.
