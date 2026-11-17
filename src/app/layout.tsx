@@ -28,15 +28,14 @@ export const metadata: Metadata = {
     default: "Mohammad Zgoul - Software Engineer",
   },
   description:
-    "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development. Based in Amman, Jordan.",
+    "Software engineer in Amman building web platforms, mobile apps and AI-powered tools, from the database to the pixel.",
   keywords: [
     "Mohammad Zgoul",
     "zg0ul",
     "Software Engineer",
-    "Flutter Developer",
     "Full Stack Developer",
+    "Flutter Developer",
     "AI Engineer",
-    "Mechatronics",
     "Next.js",
     "React",
     "Amman Jordan",
@@ -53,9 +52,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://zg0ul.com",
     siteName: "Mohammad Zgoul - Software Engineer",
-    title: "Mohammad Zgoul - Software Engineer & Flutter Developer",
+    title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development.",
+      "Software engineer building web platforms, mobile apps and AI-powered tools.",
     images: [
       {
         url: "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
@@ -70,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development.",
+      "Software engineer building web platforms, mobile apps and AI-powered tools.",
     creator: "@zg0ul",
     images: [
       "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
