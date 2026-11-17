@@ -230,7 +230,7 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 
 ## Phase 5: Verify
 - [x] build, types, lint; axe on all public pages (phone + desktop)
-- [x] Lighthouse mobile vs baseline; added initial JS budget ≤ 25 KB gzip; no long tasks while scrolling the index or story
+- [x] Mobile performance vs baseline (own Playwright script with CPU/network throttling, not Lighthouse); added initial JS budget ≤ 25 KB gzip; no long tasks while scrolling the index or story
 - [ ] Real phone (user's device over LAN): menu, index activation, case open/back, story, form
 - [x] Reduced motion (incl. toggling live), keyboard only, JS disabled, view transitions with Back/Forward, deep links
 - [ ] Admin: annotate block preview = public render; project save/delete still invalidates caches
