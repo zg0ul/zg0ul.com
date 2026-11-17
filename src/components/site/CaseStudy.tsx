@@ -5,6 +5,8 @@ import ReactMarkdown, {
   type ExtraProps,
 } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import AnnotateStory from "./AnnotateStory";
+import { groupAnnotations, parseAnnotate } from "@/lib/annotate";
 
 // hast node types, taken from react-markdown so no extra type package is needed.
 type Element = NonNullable<ExtraProps["node"]>;
@@ -242,7 +244,10 @@ const youTubeId = (href?: string) =>
     /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/,
   )?.[1];
 
-function components(shiftHeadings: boolean): Components {
+function components(
+  shiftHeadings: boolean,
+  onPlace?: (raw: number, x: number, y: number) => void,
+): Components {
   const heading = (Tag: "h2" | "h3" | "h4") =>
     function Heading({ children }: { children?: React.ReactNode }) {
       return <Tag id={slugify(reactText(children))}>{children}</Tag>;
@@ -320,17 +325,31 @@ function components(shiftHeadings: boolean): Components {
         "language-",
         "",
       );
+      if (lang === "annotate") {
+        const steps = parseAnnotate(textOf(code));
+        return steps.length ? <AnnotateStory steps={steps} onPlace={onPlace} /> : null;
+      }
       const Block = BLOCKS[lang];
       return Block ? <Block src={textOf(code)} /> : <pre>{children}</pre>;
     },
   };
 }
 
-export default function CaseStudy({ markdown }: { markdown: string }) {
+export default function CaseStudy({
+  markdown,
+  onPlace,
+}: {
+  markdown: string;
+  /** Editor preview: click an annotated image to add a note there. */
+  onPlace?: (raw: number, x: number, y: number) => void;
+}) {
   const shift = !/^##\s/m.test(markdown.replace(/```[\s\S]*?```/g, ""));
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components(shift)}>
-      {markdown}
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={components(shift, onPlace)}
+    >
+      {groupAnnotations(markdown)}
     </ReactMarkdown>
   );
 }

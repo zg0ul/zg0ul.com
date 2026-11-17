@@ -63,3 +63,12 @@
 - Identity = software engineer. The degree is a résumé fact, never a theme, motif or visual metaphor (same mistake as the 13 Nov "mobile" miss: one bio line turned into the concept).
 - "No gradient blobs" bans that specific cliché, not ambient motion. Replace a banned effect with a better living one; don't remove liveliness.
 - Before building a concept on a personal fact, ask whether the user identifies with it.
+
+## 2026-11-17: Automated browser tests wrote to production analytics
+
+**What happened:** Ran Playwright against the local dev/prod servers to verify the redesign. `.env.local` points at the production Supabase project, so every headless visit posted `/api/analytics/*` and inserted real `page_views`/events rows (~200+ before I noticed in the server log).
+
+**Rules:**
+- Before automating a browser against a local server, check where its data writes go. Local env here = production Supabase.
+- Block side-effect endpoints in every test context: `context.route('**/api/analytics/**', r => r.fulfill({ status: 204 }))`. Never submit the contact form in tests.
+- If pollution already happened: tell the user, give an exact cleanup query, and don't run deletes on production myself.

@@ -217,13 +217,13 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 - Notes: desktop preview is unnamed for view transitions (a named preview collided with the case cover); the title morphs instead. Phone thumbnails: eager (1px on desktop), decoded before the dissolve; luminance contrast-stretched so dark UI covers keep their structure when dithered. `.halo` is display:none until each page's markup is removed.
 
 ## Phase 3: Projects + case studies
-- [ ] `/projects`: same `WorkIndex` with the existing category filters; phone filters scroll horizontally
-- [ ] `/projects/[slug]`: crumb, morphing title, meta row, cover, CaseStudy body, next-project row
-- [ ] `annotate` block in `CaseStudy.tsx`: `image:` line + `x,y | note` lines; server-rendered figure with numbered pins and an ordered list (works without JS)
+- [x] `/projects`: same `WorkIndex` with the existing category filters; phone filters scroll horizontally
+- [x] `/projects/[slug]`: crumb, morphing title, meta row, cover, CaseStudy body, next-project row
+- [x] `annotate` block in `CaseStudy.tsx`: `image:` line + `x,y | note` lines; server-rendered figure with numbered pins and an ordered list (works without JS)
   - consecutive `annotate` blocks = one story; desktop (wide, tall, fine pointer, motion allowed) enhances to the sticky scrubbed scene; phone keeps figures, tapping a note highlights its pin
   - validation: coordinates 0–100, image must be a Supabase storage URL; bad lines are skipped, never break the page
-- [ ] Admin: "Annotated image" in BlockPalette + click-on-image note placement in the editor; preview uses the same renderer
-- [ ] Author one real example (Searchable Images) through the admin, not in code
+- [x] Admin: "Annotated image" in BlockPalette + click-on-image note placement in the editor; preview uses the same renderer
+- [ ] Author one real example (Searchable Images) through the admin, not in code. Paste-ready text in `docs/redesign-research/searchable-images-annotate.md` (needs the user: admin login is TOTP; rendering checked on a temporary local route, removed)
 
 ## Phase 4: About + Résumé
 - [ ] Restyle to the v3 language (letter-rise heads, dither intensity, award photos); keep content

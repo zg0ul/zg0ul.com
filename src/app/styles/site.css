@@ -1096,6 +1096,249 @@
     }
   }
 
+  /* ---------- annotate blocks (components/site/AnnotateStory) ---------- */
+  .anno {
+    display: grid;
+    gap: 56px;
+  }
+  .anno-step {
+    margin: 0;
+  }
+  .anno-copy {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .anno-count {
+    font: 500 12px var(--font-mono);
+    letter-spacing: 0.07em;
+    color: var(--color-faint);
+  }
+  .anno-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-foreground);
+    text-wrap: balance;
+  }
+  .anno-text {
+    max-width: 52ch;
+    color: var(--color-body);
+  }
+  .anno-fig {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+  }
+  .anno-fig img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+  .anno-fig[data-place] {
+    cursor: crosshair;
+  }
+  .anno-pin {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    background: var(--color-neon);
+    color: var(--color-background);
+    font: 500 12px/28px var(--font-mono);
+    text-align: center;
+    box-shadow: 0 0 0 4px rgb(10 11 15 / 0.6);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .anno-pin[data-hl] {
+    transform: scale(1.35);
+  }
+  .anno-notes,
+  .anno-side {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .anno-notes li,
+  .anno-side li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-body);
+  }
+  .anno-notes li {
+    cursor: pointer;
+  }
+  .anno-notes b,
+  .anno-side b {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--color-neon);
+    color: var(--color-neon);
+    font: 500 12px/26px var(--font-mono);
+    text-align: center;
+  }
+  .anno-notes li[data-hl] {
+    color: var(--color-foreground);
+  }
+  .anno-notes li[data-hl] b {
+    background: var(--color-neon);
+    color: var(--color-background);
+  }
+  /* desktop scene: sticky stage, scrubbed by scroll */
+  .anno-track {
+    position: relative;
+    /* desktop only: break out of the reading column to the page's full width
+       (case page grid: 260px contents column + 64px gap before the article) */
+    width: min(1152px, calc(100vw - 2 * clamp(16px, 4vw, 48px)));
+    margin-left: -324px;
+  }
+  /* the contents sidebar steps aside while a scene fills the screen */
+  .cs-toc {
+    transition: opacity 0.3s var(--ease-out);
+  }
+  body:has(.anno-track[data-active]) .cs-toc {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .anno-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: 96px;
+    display: grid;
+    align-content: center;
+  }
+  .anno-stage-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(240px, 1fr);
+    column-gap: 72px;
+    align-items: start;
+  }
+  .anno-caption {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 132px;
+  }
+  .anno-caption .anno-copy {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    align-content: start;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.4s var(--ease-out),
+      transform 0.4s var(--ease-out);
+  }
+  .anno-caption .anno-copy[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+  .anno-frame {
+    position: relative;
+    width: min(760px, calc((100svh - 330px) * 1.5));
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+  }
+  .anno-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+  }
+  .anno-frame img[data-on] {
+    opacity: 1;
+  }
+  .anno-frame .anno-pin {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.25s var(--ease-out),
+      transform 0.3s var(--ease-out);
+  }
+  .anno-frame .anno-pin[data-on] {
+    opacity: 1;
+    transform: none;
+  }
+  .anno-side {
+    position: relative;
+    align-self: stretch;
+    margin: 0;
+    display: block;
+  }
+  .anno-side li {
+    position: absolute;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out);
+  }
+  .anno-side li[data-on] {
+    opacity: 1;
+  }
+  .anno-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .anno-lines path {
+    fill: none;
+    stroke: var(--color-neon);
+    stroke-width: 1.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--d, 0));
+  }
+  .anno-ruler {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    display: flex;
+    gap: 6px;
+    padding: 9px 10px;
+    border-radius: 999px;
+    background: rgb(10 11 15 / 0.75);
+  }
+  .anno-ruler i {
+    position: relative;
+    width: 48px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-line-strong);
+  }
+  .anno-ruler i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-neon);
+    transform-origin: left;
+    transform: scaleX(var(--f, 0));
+  }
+
   /* ---------- prose for markdown case studies ---------- */
   .case-prose {
     font-size: 18px;
@@ -1259,6 +1502,27 @@
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-faint);
+  }
+  /* annotate blocks inside prose: undo the article's image/list/caption styles */
+  .case-prose .anno-fig img,
+  .case-prose .anno-frame img {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .case-prose .anno-track {
+    margin: 3em 0 3em -324px;
+  }
+  .case-prose ol.anno-notes,
+  .case-prose ol.anno-side {
+    list-style: none;
+    padding: 0;
+  }
+  .case-prose figcaption.anno-copy {
+    margin: 0 0 20px;
+    font-family: var(--font-sans);
+    font-size: inherit;
+    color: inherit;
   }
   .case-prose .cs-video {
     position: relative;

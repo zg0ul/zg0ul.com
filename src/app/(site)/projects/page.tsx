@@ -16,11 +16,11 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <section aria-labelledby="pj-title" className="relative pt-16 pb-6">
-        <div
-          className="halo -top-[340px] -right-40 size-[760px]"
-          aria-hidden="true"
-        />
+      <section
+        aria-labelledby="pj-title"
+        data-dither="1"
+        className="relative pt-16 pb-6"
+      >
         <div className="wrap relative">
           <p
             className="kicker hero-in mb-5"
@@ -47,7 +47,11 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section aria-labelledby="pl-title" className="pt-8 pb-24 md:pb-36">
+      <section
+        aria-labelledby="pl-title"
+        data-dither="0.6"
+        className="pt-8 pb-24 md:pb-36"
+      >
         <h2 id="pl-title" className="sr-only">
           All projects
         </h2>

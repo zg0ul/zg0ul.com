@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ArrowUpRight } from "lucide-react";
-import LetterRise from "@/components/site/LetterRise";
 import CaseStudy, { outline } from "@/components/site/CaseStudy";
 import ProjectTracker from "@/components/projects/ProjectTracker";
 import {
@@ -83,11 +82,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
     <>
       <ProjectTracker project={{ slug: p.slug, title: p.title }} />
 
-      <section aria-labelledby="cs-title" className="relative pt-12 pb-14">
-        <div
-          className="halo -top-[360px] -left-[200px] size-[760px]"
-          aria-hidden="true"
-        />
+      <section
+        aria-labelledby="cs-title"
+        data-dither="0.8"
+        className="relative pt-12 pb-14"
+      >
         <div className="wrap relative">
           <nav
             aria-label="Breadcrumb"
@@ -107,15 +106,21 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <p className="kicker hero-in mb-5" style={d(0.08)}>
             {[...groups, projectYear(p)].join(" · ")}
           </p>
-          <LetterRise
-            as="h1"
-            id="cs-title"
-            hero
-            lines={p.title.endsWith(".") ? p.title : `${p.title}.`}
-            step={0.035}
-            start={0.1}
-            className="font-display text-[clamp(56px,10vw,150px)] leading-[0.86] font-[750] tracking-[-0.055em]"
-          />
+          {/* Morph target for the work list's row title: no letter-by-letter
+              entrance here, the title flies in from the list instead. */}
+          <ViewTransition
+            name={`project-title-${p.slug}`}
+            share="morph"
+            default="none"
+          >
+            <h1
+              id="cs-title"
+              className="font-display w-fit text-[clamp(52px,10vw,150px)] leading-[0.88] font-[750] tracking-[-0.055em]"
+            >
+              {p.title}
+              {!p.title.endsWith(".") && <span className="text-neon">.</span>}
+            </h1>
+          </ViewTransition>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
             <p
               className="hero-in text-dim max-w-[620px] text-[clamp(18px,1.6vw,21px)] leading-normal"
@@ -201,11 +206,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section aria-label="Case study" className="pb-32">
+      <section aria-label="Case study" data-dither="0.45" className="pb-32">
         <div className="wrap grid gap-16 lg:grid-cols-[260px_minmax(0,1fr)]">
           {toc.length > 1 ? (
             <div className="hidden lg:block">
-              <nav aria-label="On this page" className="sticky top-28">
+              <nav aria-label="On this page" className="cs-toc sticky top-28">
                 <p className="label mb-4">On this page</p>
                 <ol className="border-line border-l">
                   {toc.map((h, i) => (
@@ -227,9 +232,34 @@ export default async function ProjectPage({ params }: { params: Params }) {
           ) : (
             <div className="hidden lg:block" />
           )}
-          <article className="case-prose rv up max-w-[760px] min-w-0">
-            <CaseStudy markdown={body} />
-          </article>
+          <div className="min-w-0">
+            {toc.length > 1 && (
+              <details className="cs-toc-m border-line mb-10 rounded-2xl border lg:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 font-mono text-xs tracking-[0.07em] text-faint uppercase">
+                  On this page
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <ol className="border-line border-t px-5 py-3">
+                  {toc.map((h, i) => (
+                    <li key={h.id}>
+                      <a
+                        href={`#${h.id}`}
+                        className="text-body flex min-h-11 items-center gap-3 text-[15px]"
+                      >
+                        <span className="text-faint font-mono text-xs">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {h.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+            <article className="case-prose rv up max-w-[760px] min-w-0">
+              <CaseStudy markdown={body} />
+            </article>
+          </div>
         </div>
       </section>
 
@@ -252,25 +282,21 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </p>
               </div>
               {next.featured_image && (
-                <ViewTransition
-                  name={`project-${next.slug}`}
-                  share="morph"
-                  default="none"
-                >
-                  <div className="media clip aspect-[16/9]" style={d(0.15)}>
-                    <div className="zoom">
-                      <div className="inner">
-                        <Image
-                          src={next.featured_image}
-                          alt=""
-                          fill
-                          sizes="520px"
-                          className="object-cover"
-                        />
-                      </div>
+                // Unnamed for view transitions: this page's cover already
+                // carries a project-* name, and two would collide.
+                <div className="media clip aspect-[16/9]" style={d(0.15)}>
+                  <div className="zoom">
+                    <div className="inner">
+                      <Image
+                        src={next.featured_image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 520px, 92vw"
+                        className="object-cover"
+                      />
                     </div>
                   </div>
-                </ViewTransition>
+                </div>
               )}
             </Link>
           </div>

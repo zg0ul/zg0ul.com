@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import CaseStudy from "@/components/site/CaseStudy";
 import EditorToolbar from "./EditorToolbar";
 import BlockPalette from "./BlockPalette";
+import { addAnnotationNote } from "@/lib/annotate";
 
 // Helper function to extract YouTube video ID
 const extractYouTubeID = (url: string): string | null => {
@@ -584,7 +585,11 @@ export default function GitHubStyleMarkdownEditor({
             }}
           >
             <div className="case-prose">
-              <CaseStudy markdown={value} />
+              {/* clicking an annotated image adds "x,y | Note" to that block */}
+              <CaseStudy
+                markdown={value}
+                onPlace={(raw, x, y) => onChange(addAnnotationNote(value, raw, x, y))}
+              />
             </div>
           </div>
         )}

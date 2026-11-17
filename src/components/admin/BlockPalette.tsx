@@ -33,6 +33,12 @@ const BLOCKS: { label: string; hint: string; template: string }[] = [
       "```cards\nFrontend\n- Next.js App Router\n- Tailwind\n\nBackend\n- Supabase Postgres\n- Row Level Security\n```",
   },
   {
+    label: "Annotated image",
+    hint: "Screenshot with numbered notes: image: URL, optional title:/text:, then x,y | note (x,y in % of the image). Click the image in Preview to add a note there. Several blocks in a row become a scroll story.",
+    template:
+      "```annotate\nimage: https://…\ntitle: What this screen shows\ntext: One sentence of context.\n50,50 | First note\n```",
+  },
+  {
     label: "Gallery",
     hint: "Image grid. One per line: image URL | caption",
     template:
@@ -72,7 +78,7 @@ export default function BlockPalette({
             {BLOCKS.map((b) => (
               <li key={b.label}>
                 <span className="text-neon font-mono">
-                  {b.label.toLowerCase()}
+                  {b.template.slice(3, b.template.indexOf("\n"))}
                 </span>
                 : {b.hint}
               </li>
