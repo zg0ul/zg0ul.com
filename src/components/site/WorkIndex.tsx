@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight } from "lucide-react";
 
 export interface WorkRow {
@@ -348,7 +349,9 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
         })}
       </ul>
 
-      {canPreview && (
+      {/* Portalled: an ancestor with a transform (e.g. a finished entrance
+          animation) would otherwise trap this fixed element off-screen. */}
+      {canPreview && createPortal(
         <div ref={preview} className="wpreview" data-on={active ? "" : undefined} aria-hidden="true">
           {active?.role ? (
             <div className="wcard">
@@ -363,15 +366,24 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
               </ul>
             </div>
           ) : active?.image ? (
-            // No view-transition name here: on desktop the title carries the
-            // morph into the case page; a named preview would collide with the cover.
-            <span className="wpimg">
-              {/* eslint-disable-next-line @next/next/no-img-element -- same-origin optimizer URL, swapped per row */}
-              <img key={active.key} src={optimized(active.image, 640)} alt="" />
-              <canvas ref={previewCanvas} />
-            </span>
+            // Named for the hovered project only, so clicking grows the preview
+            // into the case page's cover. Phone thumbnails are unnamed here
+            // (canPreview), so the name is unique on the page.
+            <ViewTransition
+              key={active.key}
+              name={active.slug ? `project-${active.slug}` : undefined}
+              share="morph"
+              default="none"
+            >
+              <span className="wpimg">
+                {/* eslint-disable-next-line @next/next/no-img-element -- same-origin optimizer URL, swapped per row */}
+                <img src={optimized(active.image, 640)} alt="" />
+                <canvas ref={previewCanvas} />
+              </span>
+            </ViewTransition>
           ) : null}
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

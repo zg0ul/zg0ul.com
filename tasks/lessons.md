@@ -81,3 +81,12 @@
 - A prototype that changes structure must say which real routes each part maps to; don't let a single-file demo imply a one-page site.
 - Never ship a section that only works for one hand-picked item when the content comes from a CMS. Make it a content block the owner authors (here: the ```annotate block), or leave it out.
 - Design the phone interaction first for every hover effect (here: scroll-centre activation instead of cursor previews), and test phones in WebKit, not only Chrome emulation.
+
+## 2026-11-18: Desktop preview on /projects was off-screen; tests only covered home
+
+**What happened:** The cursor preview is `position: fixed`, but on /projects it sat inside `.hero-in`, whose finished animation keeps `transform: matrix(1,0,0,1,0,0)`. That made the wrapper the containing block, so the preview rendered ~1100px down, off-screen: no images and no cover morph on that page. My checks hovered the home list and measured the phone list, so they never saw it. The user reported it as "there are no images".
+
+**Rules:**
+- Portal fixed-position overlays (previews, tooltips, sheets) to `document.body`; any ancestor transform, filter or `will-change` traps them.
+- Verify a shared component on every route that uses it, with motion on, not only on the first page.
+- When a report can't be reproduced, test the other routes and widths before calling it unreproducible.
