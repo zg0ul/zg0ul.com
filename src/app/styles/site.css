@@ -629,6 +629,57 @@
       color: var(--color-background);
     }
   }
+  /* gallery (/projects): the image stays on every row; on desktop rows
+     alternate image right / left */
+  @media (min-width: 1024px) {
+    .windex[data-variant="gallery"] .wrow {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas:
+        "num thumb"
+        "name thumb"
+        "meta thumb"
+        "arrow thumb";
+      column-gap: clamp(40px, 5vw, 80px);
+      row-gap: 14px;
+      align-items: start;
+      padding-block: 56px;
+    }
+    .windex[data-variant="gallery"] > li:nth-child(even) > .wrow {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      grid-template-areas:
+        "thumb num"
+        "thumb name"
+        "thumb meta"
+        "thumb arrow";
+    }
+    .windex[data-variant="gallery"] .wnum {
+      grid-area: num;
+    }
+    .windex[data-variant="gallery"] .wname {
+      grid-area: name;
+      font-size: clamp(44px, 4.6vw, 72px);
+    }
+    .windex[data-variant="gallery"] .wmeta {
+      grid-area: meta;
+      text-align: left;
+    }
+    .windex[data-variant="gallery"] .warrow {
+      grid-area: arrow;
+    }
+    .windex[data-variant="gallery"] .wthumb {
+      grid-area: thumb;
+      display: block;
+      margin-top: 0;
+      border-radius: 20px;
+    }
+    .windex[data-variant="gallery"] .wthumb img {
+      transition: transform 0.9s var(--ease-out);
+    }
+    .windex[data-variant="gallery"] .wrow:hover .wthumb img {
+      transform: scale(1.035);
+    }
+  }
   .wpreview {
     position: fixed;
     left: 0;
@@ -1661,7 +1712,8 @@
     }
     .tilt,
     .wrow,
-    .wname {
+    .wname,
+    .wthumb img {
       transition: none !important;
       transform: none !important;
     }

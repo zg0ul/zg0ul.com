@@ -53,6 +53,7 @@ export default function ProjectBrowser({
       <div className="mt-12">
         <WorkIndex
           key={filter}
+          variant="gallery"
           rows={shown.map((p) => ({
             key: p.slug,
             title: p.title,

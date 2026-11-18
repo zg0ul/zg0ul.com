@@ -169,8 +169,19 @@ const subscribePreview = (cb: () => void) => {
 const getPreview = () => matchMedia(PREVIEW_MQ).matches;
 const getServerPreview = () => false;
 
-export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
-  const canPreview = useSyncExternalStore(subscribePreview, getPreview, getServerPreview);
+export default function WorkIndex({
+  rows,
+  variant = "index",
+}: {
+  rows: WorkRow[];
+  /** index: names, with a cursor preview on desktop (home).
+   *  gallery: every row shows its image at every size (/projects). */
+  variant?: "index" | "gallery";
+}) {
+  const previewDevice = useSyncExternalStore(subscribePreview, getPreview, getServerPreview);
+  // The gallery never uses the cursor preview: it runs the scroll-centre
+  // activation everywhere, so its thumbnails always carry the cover morph.
+  const canPreview = variant === "index" && previewDevice;
   const [active, setActive] = useState<WorkRow | null>(null);
   const preview = useRef<HTMLDivElement>(null);
   const previewCanvas = useRef<HTMLCanvasElement>(null);
@@ -224,7 +235,7 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
   // row reaches the middle of the screen; that row is also marked active.
   useEffect(() => {
     // (hydration renders as touch first; skip if this is really a preview device)
-    if (canPreview || getPreview() || !list.current) return;
+    if (canPreview || (variant === "index" && getPreview()) || !list.current) return;
     const rowsEl = Array.from(list.current.querySelectorAll<HTMLElement>("[data-row]"));
     if (!reducedMotion()) {
       for (const r of rowsEl) {
@@ -267,7 +278,7 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
       removeEventListener("resize", onScroll);
       current?.removeAttribute("data-active");
     };
-  }, [canPreview]);
+  }, [canPreview, variant]);
 
   const show = (row: WorkRow, at?: { x: number; y: number }) => {
     if (!canPreview) return;
@@ -292,7 +303,7 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
 
   return (
     <>
-      <ul ref={list} className="windex" onPointerLeave={hide}>
+      <ul ref={list} className="windex" data-variant={variant} onPointerLeave={hide}>
         {rows.map((row, i) => {
           const title = <span className="wname">{row.title}</span>;
           const thumb = row.image ? (
@@ -303,7 +314,11 @@ export default function WorkIndex({ rows }: { rows: WorkRow[] }) {
                 src={row.image}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 80vw, 92vw"
+                sizes={
+                  variant === "gallery"
+                    ? "(min-width: 1024px) 700px, 92vw"
+                    : "(min-width: 1024px) 80vw, 92vw"
+                }
                 className="object-cover"
               />
               <canvas />
