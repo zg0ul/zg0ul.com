@@ -167,7 +167,7 @@ export default function SiteNav() {
           </ul>
         </nav>
         <div className="mm-foot">
-          <p className="text-faint font-mono text-xs tracking-[0.07em] uppercase">
+          <p className="text-dim font-mono text-xs tracking-[0.07em] uppercase">
             Say hello
           </p>
           <a className="mm-mail" href={`mailto:${contact.email}`}>

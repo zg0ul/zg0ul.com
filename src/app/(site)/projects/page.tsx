@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
             className="font-display text-[clamp(76px,15vw,220px)] leading-[0.82] font-[750] tracking-[-0.06em]"
           />
           <p
-            className="hero-in text-dim mt-11 max-w-[520px] text-[19px] leading-relaxed"
+            className="hero-in text-body mt-11 max-w-[520px] text-[19px] leading-relaxed"
             style={{ "--d": "0.55s" } as React.CSSProperties}
           >
             Mobile apps, web platforms, AI tools and hardware: personal builds,

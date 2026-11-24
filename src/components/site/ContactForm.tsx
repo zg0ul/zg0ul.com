@@ -52,7 +52,7 @@ function recentSubmissions(now: number): number[] {
 }
 
 const field =
-  "w-full rounded-2xl border bg-surface-2 px-5 py-4 text-base text-foreground placeholder:text-faint transition-colors outline-none focus:border-neon";
+  "w-full rounded-2xl border bg-surface-2 px-5 py-4 text-base text-foreground placeholder:text-dim transition-colors outline-none focus:border-neon";
 
 export default function ContactForm({ email }: { email: string }) {
   const [form, setForm] = useState<FormData>({
@@ -216,7 +216,7 @@ export default function ContactForm({ email }: { email: string }) {
             className="mt-2 flex justify-between gap-4 text-sm"
           >
             <span className="text-red-300">{errors.message}</span>
-            <span className="text-faint font-mono text-xs">
+            <span className="text-dim font-mono text-xs">
               {form.message.length}/{MAX_MESSAGE_LENGTH}
             </span>
           </div>

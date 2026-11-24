@@ -45,7 +45,7 @@ export default function ProjectBrowser({
             )}
           >
             {g}
-            <sup className="font-mono text-[10px] opacity-65">{count(g)}</sup>
+            <sup className="font-mono text-xs">{count(g)}</sup>
           </button>
         ))}
       </div>

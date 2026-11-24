@@ -112,7 +112,7 @@ export default function AboutPage() {
                   <h3 className="font-display mb-3 text-4xl leading-none font-bold tracking-[-0.04em]">
                     {pr.title}
                   </h3>
-                  <p className="text-dim text-base leading-normal">{pr.body}</p>
+                  <p className="text-body text-base leading-normal">{pr.body}</p>
                 </div>
               </div>
             ))}
@@ -162,10 +162,10 @@ export default function AboutPage() {
                     <span className="sr-only">{a.place} place, </span>
                     {a.title}
                   </h3>
-                  <p className="text-faint mb-4.5 font-mono text-[13px]">
+                  <p className="text-dim mb-4.5 font-mono text-[13px]">
                     {a.where}
                   </p>
-                  <p className="text-dim max-w-[480px] text-[17px] leading-relaxed">
+                  <p className="text-body max-w-[480px] text-[17px] leading-relaxed">
                     {a.description}
                   </p>
                 </div>
@@ -218,7 +218,7 @@ export default function AboutPage() {
             >
               {education.degree}
             </h2>
-            <p className="text-faint mb-9 font-mono text-[13px]">
+            <p className="text-dim mb-9 font-mono text-[13px]">
               {education.school} · {education.period}
             </p>
             <div className="mb-7 flex items-end gap-4.5">
@@ -241,7 +241,7 @@ export default function AboutPage() {
                 <span className="text-dim">{education.note}</span>
               </p>
             </div>
-            <p className="text-dim text-base leading-relaxed">
+            <p className="text-body text-base leading-relaxed">
               {education.summary}
             </p>
           </div>
@@ -250,11 +250,11 @@ export default function AboutPage() {
             <ol>
               {community.map((c) => (
                 <li key={c.role} className="border-line border-t py-4.5">
-                  <p className="text-faint mb-1.5 font-mono text-xs">
+                  <p className="text-dim mb-1.5 font-mono text-[13px]">
                     {c.period}
                   </p>
                   <p className="mb-1 text-[17px] font-medium">{c.role}</p>
-                  <p className="text-dim text-[15px]">{c.detail}</p>
+                  <p className="text-body text-[15px]">{c.detail}</p>
                 </li>
               ))}
             </ol>

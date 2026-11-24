@@ -44,7 +44,7 @@ export default async function Contributions() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <p className="font-display text-[clamp(40px,6vw,64px)] leading-none font-bold tracking-[-0.045em]">
           {gh.total.toLocaleString("en-US")}{" "}
-          <span className="text-dim font-sans text-base font-normal tracking-normal">
+          <span className="text-body font-sans text-base font-normal tracking-normal">
             contributions in the past year
           </span>
         </p>

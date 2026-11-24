@@ -21,7 +21,7 @@ export default function NotFound() {
         step={0.035}
         className="font-display relative text-[clamp(48px,9vw,112px)] leading-[0.9] font-[750] tracking-[-0.055em]"
       />
-      <p className="text-dim relative mt-6 max-w-md text-lg">
+      <p className="text-body relative mt-6 max-w-md text-lg">
         This page doesn&apos;t exist, or it moved.
       </p>
       <div className="relative mt-10 flex flex-wrap justify-center gap-3">

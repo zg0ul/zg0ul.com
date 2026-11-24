@@ -288,7 +288,7 @@
     margin-top: 0.5em;
     font: 500 12px var(--font-mono);
     letter-spacing: 0;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   .mm-foot {
     display: grid;
@@ -449,7 +449,7 @@
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
 
   /* ---------- hero bits ---------- */
@@ -521,7 +521,7 @@
   .wnum {
     padding-top: 0.55em;
     font: 500 12px var(--font-mono);
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   .wname {
     font-family: var(--font-display);
@@ -726,7 +726,7 @@
     font: 500 12px var(--font-mono);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   .wcard ul {
     display: grid;
@@ -783,10 +783,10 @@
     color: var(--color-body);
   }
   .num-src {
-    font: 500 11px var(--font-mono);
+    font: 500 12px var(--font-mono);
     letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   @media (min-width: 1024px) {
     .nums {
@@ -1100,7 +1100,7 @@
   .anno-count {
     font: 500 12px var(--font-mono);
     letter-spacing: 0.07em;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   .anno-title {
     font-family: var(--font-display);
@@ -1331,7 +1331,7 @@
   .case-prose {
     font-size: 18px;
     line-height: 1.7;
-    color: var(--color-dim);
+    color: var(--color-body);
   }
   .case-prose h2,
   .case-prose h3 {
@@ -1440,7 +1440,7 @@
     font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-faint);
+    color: var(--color-dim);
     font-weight: 500;
   }
   .case-prose hr {
@@ -1489,7 +1489,7 @@
     margin-top: 10px;
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--color-faint);
+    color: var(--color-dim);
   }
   /* annotate blocks inside prose: undo the article's image/list/caption styles */
   .case-prose .anno-fig img,

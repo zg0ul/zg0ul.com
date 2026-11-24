@@ -95,7 +95,7 @@ function Stats({ src }: { src: string }) {
             {value}
           </p>
           {label && (
-            <p className="text-dim mt-2 text-sm leading-snug">{label}</p>
+            <p className="text-body mt-2 text-sm leading-snug">{label}</p>
           )}
         </div>
       ))}
@@ -117,7 +117,7 @@ function Steps({ src }: { src: string }) {
               {title}
             </span>
             {body && (
-              <span className="text-dim mt-2 block text-[15px] leading-relaxed">
+              <span className="text-body mt-2 block text-[15px] leading-relaxed">
                 <Inline>{body}</Inline>
               </span>
             )}

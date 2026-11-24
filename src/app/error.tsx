@@ -10,7 +10,7 @@ export default function Error({ reset }: { reset: () => void }) {
       <h1 className="font-display text-[clamp(44px,7vw,88px)] leading-[0.92] font-[750] tracking-[-0.055em]">
         That wasn&apos;t supposed to happen.
       </h1>
-      <p className="text-dim mt-6 max-w-md text-lg">
+      <p className="text-body mt-6 max-w-md text-lg">
         Try again, and if it keeps happening, email me at{" "}
         <a
           className="text-neon underline underline-offset-4"

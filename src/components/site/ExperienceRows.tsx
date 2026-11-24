@@ -58,7 +58,7 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
               className={`grid w-full gap-x-8 gap-y-2 px-2 py-7 text-left md:items-baseline md:px-6 ${cols}`}
             >
               <span
-                className={`font-mono text-sm ${i === 0 ? "text-neon" : "text-faint"}`}
+                className={`font-mono text-[15px] ${i === 0 ? "text-neon" : "text-dim"}`}
               >
                 {r.period}
               </span>
@@ -66,7 +66,7 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
                 <span className="co font-display block text-[clamp(24px,2.4vw,30px)] font-semibold tracking-[-0.03em]">
                   {r.company}
                 </span>
-                <span className="text-dim mt-1 block text-[15px]">
+                <span className="text-body mt-1 block text-[15px]">
                   {r.title}
                   {r.meta && ` · ${r.meta}`}
                 </span>

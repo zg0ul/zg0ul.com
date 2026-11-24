@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <div className="wrap relative">
           <nav
             aria-label="Breadcrumb"
-            className="hero-in text-faint mb-7 font-mono text-[13px]"
+            className="hero-in text-dim mb-7 font-mono text-sm"
             style={d(0)}
           >
             <Link
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </ViewTransition>
           <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
             <p
-              className="hero-in text-dim max-w-[620px] text-[clamp(18px,1.6vw,21px)] leading-normal"
+              className="hero-in text-body max-w-[620px] text-[clamp(18px,1.6vw,21px)] leading-normal"
               style={d(0.6)}
             >
               {p.short_description}
@@ -217,9 +217,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="text-dim hover:text-foreground hover:border-neon -ml-px flex gap-3 border-l border-transparent py-2 pl-4 text-sm transition-colors"
+                        className="text-body hover:text-foreground hover:border-neon -ml-px flex gap-3 border-l border-transparent py-2 pl-4 text-sm transition-colors"
                       >
-                        <span className="text-faint font-mono text-xs">
+                        <span className="text-dim font-mono text-xs">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {h.title}
@@ -235,7 +235,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <div className="min-w-0">
             {toc.length > 1 && (
               <details className="cs-toc-m border-line mb-10 rounded-2xl border lg:hidden">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 font-mono text-xs tracking-[0.07em] text-faint uppercase">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 font-mono text-[13px] tracking-[0.07em] text-body uppercase">
                   On this page
                   <span aria-hidden="true">+</span>
                 </summary>
@@ -246,7 +246,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                         href={`#${h.id}`}
                         className="text-body flex min-h-11 items-center gap-3 text-[15px]"
                       >
-                        <span className="text-faint font-mono text-xs">
+                        <span className="text-dim font-mono text-xs">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {h.title}
@@ -277,7 +277,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <p className="ctitle font-display text-[clamp(48px,7vw,96px)] leading-[0.9] font-[750] tracking-[-0.055em]">
                   {next.title}
                 </p>
-                <p className="text-dim mt-4.5 text-[17px]">
+                <p className="text-body mt-4.5 text-[17px]">
                   {next.short_description}
                 </p>
               </div>

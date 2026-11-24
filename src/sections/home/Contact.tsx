@@ -21,7 +21,7 @@ export default function Contact() {
           className="font-display text-[clamp(52px,9vw,132px)] leading-[0.9] font-[750] tracking-[-0.055em]"
         />
         <p
-          className="up text-dim mx-auto mt-8 max-w-xl text-lg"
+          className="up text-body mx-auto mt-8 max-w-xl text-lg"
           style={{ "--d": "0.4s" } as React.CSSProperties}
         >
           Tell me what you want to build and when you need it.
