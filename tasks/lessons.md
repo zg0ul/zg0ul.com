@@ -90,3 +90,21 @@
 - Portal fixed-position overlays (previews, tooltips, sheets) to `document.body`; any ancestor transform, filter or `will-change` traps them.
 - Verify a shared component on every route that uses it, with motion on, not only on the first page.
 - When a report can't be reproduced, test the other routes and widths before calling it unreproducible.
+
+## 2026-11-23: Studied a reference's tokens instead of its motion
+
+**What happened:** User shared joinariapp.com as the bar for "nice and unique". I read only its computed CSS (type scale, colors, easing names) and shipped a token-consolidation pass. User: the point was the animations and behavior (header compacting on scroll, how things arrive), and I hadn't actually looked at them.
+
+**Rules:**
+- When a reference is about feel, study behavior first: read its JS/CSS for scroll states, intros, reveals, nav and menu transitions, pointer effects. Static tokens are the last thing to copy, not the first.
+- If screenshots fail, download the site's scripts and stylesheets and read the motion code; don't fall back to computed styles alone.
+- Explain a reference as a recipe (what idea every animation borrows from) before proposing work on the user's site.
+
+## 2026-11-24: Delegated design work shipped regressions; I presented it without a before/after look
+
+**What happened:** Codex agents built the Aria-style motion and readability pass. Lint, build and axe all passed, and I reviewed only their own screenshots of the new branch. User: "it got worse." A side-by-side with `dev` showed why: the dither was erased under every text block (on phones the hero went flat black), the hero name shrank, the hero lede lost its width cap and emphasis contrast, and the pill nav got narrower than the one `dev` already had.
+
+**Rules:**
+- No Codex (or other delegates) for anything judged by eye: visual design, motion, typography, readability. Do it myself.
+- Before presenting a visual change, screenshot the previous version and the new one at the same scroll positions (desktop and phone) and compare them myself. "Passes lint/axe" says nothing about whether it looks better.
+- A fix for one complaint (contrast) must not delete the identity (the living dither). Reduce, don't remove; check the whole page, not the sampled area.
