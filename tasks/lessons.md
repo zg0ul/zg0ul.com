@@ -176,3 +176,7 @@ getBoundingClientRect forced it synchronously. Lenis makes this worse, since it 
 **Rules:**
 - Stop a prod server by port (`lsof -t -iTCP:PORT -sTCP:LISTEN`), rebuild, then start; confirm no 4xx/5xx on chunks before measuring.
 - Local `next start` sends HSTS + `upgrade-insecure-requests`; WebKit then forces https on localhost. Use 127.0.0.1 and strip those headers in the test harness.
+
+## Check the PR is still open before pushing to its branch (2026-12-04)
+- Pushed the OG-image commit to `design/resolve` hours after PR #3 had merged; it never reached `main` and I reported it as "in the PR".
+- Rule: before pushing follow-up work to a PR branch, run `gh pr view <n> --json state`. If merged, branch fresh from `origin/main`, cherry-pick, open a new PR.
