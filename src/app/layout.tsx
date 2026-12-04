@@ -63,15 +63,6 @@ export const metadata: Metadata = {
     title: "Mohammad Zgoul - Software Engineer",
     description:
       "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
-    images: [
-      {
-        url: "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
-        width: 960,
-        height: 540,
-        alt: "Mohammad Zgoul - Software Engineer Portfolio",
-        type: "image/png",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -79,9 +70,6 @@ export const metadata: Metadata = {
     description:
       "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     creator: "@zg0ul",
-    images: [
-      "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
-    ], // Use absolute URL
   },
   robots: {
     index: true,

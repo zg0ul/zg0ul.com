@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/og/meta";
 import Image from "next/image";
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
@@ -16,10 +17,13 @@ import {
 } from "@/content/profile";
 import portrait from "../../../../public/assets/images/portrait.jpeg";
 
+const description =
+  "Mohammad Zgoul, software engineer in Amman: full-stack web, mobile apps and applied AI. Experience, awards, education and tools.";
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Mohammad Zgoul, software engineer in Amman: full-stack web, mobile apps and applied AI. Experience, awards, education and tools.",
+  description,
+  ...pageSocial("About", description, "/about"),
 };
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
