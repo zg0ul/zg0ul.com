@@ -349,3 +349,29 @@ Results (2026-12-04, prod build, Playwright Chromium 159 + WebKit 27.2, headless
     Measured (tone switches only, 6 each): WebKit slow frames >20ms: full token fade 80, dip 8, no transition 8. Chromium ~0 all.
   - Design system exported to docs/design-system/ (README.md + tokens.json) as source of truth; AGENTS.md points to it.
   - Content: hero/meta positioning, Maluk AI coach + fine-tuning + IAP, GITEX (1st Jordan round, 2nd finals), skills regrouped (no BLoC, no AWS).
+
+# Upgrade: Node 24 everywhere + dependencies (2026-12-04)
+
+Why: prod builds on Node 20 (Coolify Nixpacks, NIXPACKS_NODE_VERSION=20) while local is Node 24;
+supabase-js deprecates Node <=20. Secrets were passed as build args (baked into image layers).
+Decision (user): Node 24 via the repo Dockerfile; minors in one batch, majors one at a time.
+
+## Phase 0: runtime alignment
+- [x] package.json `engines.node` 24.x, `packageManager` pnpm pin (corepack in Docker uses it)
+- [x] Dockerfile: node:24-alpine, drop dummy secret ENVs, keep NEXT_PUBLIC_* build args
+- [x] Verify: built with NO secrets + no .env (dockerignored); ran with runtime env: /, /about, /projects,
+      /projects/wallcrawler, /resume, robots, sitemap, /api/health, /api/projects all 200; /_next/image -> webp
+      (sharp OK on musl despite pnpm 10 skipping its install script). Node v24.23.0, image 371MB.
+- [ ] Coolify (user): build pack -> Dockerfile, port 3000, delete NIXPACKS_NODE_VERSION,
+      untick "Available at Buildtime" on the 5 secrets; healthcheck /api/health
+
+## Phase 1: in-range bumps (`pnpm update`)
+- [ ] next 16.5, react 19.3, supabase-js, tailwind, etc. Verify: tsc, lint, build
+
+## Phase 2: majors, one commit each, verify after each
+- [ ] eslint-config-next 16 (match next; native flat config, drop FlatCompat)
+- [ ] @types/node 24 (match runtime, not latest)
+- [ ] @supabase/ssr 0.12, resend 6, recharts 3 (one file each)
+- [ ] lucide-react 1.x (31 files; check removed/renamed icons)
+- [ ] motion 15, sharp 0.35, prettier-plugin-tailwindcss 0.8
+- [ ] Hold unless supported: eslint 10, typescript 7 (check Next 16 support first)
