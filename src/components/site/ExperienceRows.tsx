@@ -58,7 +58,7 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
               className={`grid w-full gap-x-8 gap-y-2 px-2 py-7 text-left md:items-baseline md:px-6 ${cols}`}
             >
               <span
-                className={`font-mono text-[15px] ${i === 0 ? "text-neon" : "text-dim"}`}
+                className={`text-[15px] tabular-nums ${i === 0 ? "text-neon" : "text-dim"}`}
               >
                 {r.period}
               </span>

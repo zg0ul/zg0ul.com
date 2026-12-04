@@ -6,6 +6,7 @@ import ReactMarkdown, {
 } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import AnnotateStory from "./AnnotateStory";
+import DitherReveal from "./DitherReveal";
 import { groupAnnotations, parseAnnotate } from "@/lib/annotate";
 
 // hast node types, taken from react-markdown so no extra type package is needed.
@@ -91,7 +92,7 @@ function Stats({ src }: { src: string }) {
     <div className="cs-block grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
       {items.map(([value, label], i) => (
         <div key={i} className="bcard p-5">
-          <p className="font-display text-neon text-[clamp(36px,5vw,52px)] leading-none font-[750] tracking-[-0.05em]">
+          <p className="font-display text-neon text-[clamp(36px,5vw,52px)] leading-none font-[750] tracking-[-0.04em]">
             {value}
           </p>
           {label && (
@@ -109,7 +110,7 @@ function Steps({ src }: { src: string }) {
     <ol className="cs-block grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
       {items.map(([title, body], i) => (
         <li key={i} className="bcard flex flex-col gap-6 p-6">
-          <span className="font-display text-neon text-5xl leading-none font-[750] tracking-[-0.06em]">
+          <span className="font-display text-neon text-5xl leading-none font-[750] tracking-[-0.045em]">
             {String(i + 1).padStart(2, "0")}
           </span>
           <span>
@@ -220,7 +221,9 @@ function Gallery({ src }: { src: string }) {
           key={i}
           className={items.length === 3 && i === 0 ? "sm:col-span-2" : ""}
         >
-          <img src={url} alt={caption} loading="lazy" className="cs-img" />
+          <DitherReveal src={url} layout="flow">
+            <img src={url} alt={caption} loading="lazy" className="cs-img" />
+          </DitherReveal>
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       ))}
@@ -274,12 +277,11 @@ function components(
     },
     img: ({ src, alt, title }) => (
       <figure className="cs-block">
-        <img
-          src={typeof src === "string" ? src : undefined}
-          alt={alt ?? ""}
-          loading="lazy"
-          className="cs-img"
-        />
+        {typeof src === "string" ? (
+          <DitherReveal src={src} layout="flow">
+            <img src={src} alt={alt ?? ""} loading="lazy" className="cs-img" />
+          </DitherReveal>
+        ) : null}
         {(title || alt) && <figcaption>{title || alt}</figcaption>}
       </figure>
     ),

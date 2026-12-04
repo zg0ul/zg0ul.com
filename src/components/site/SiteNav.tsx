@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import ZMark from "./ZMark";
+import { Wordmark } from "./ZMark";
 import { contact } from "@/content/profile";
 
 const links = [
@@ -74,11 +74,10 @@ export default function SiteNav() {
               <Link
                 href="/"
                 aria-label="zg0ul, home"
-                className="text-neon inline-flex min-h-11 items-center gap-2.5"
+                className="nav-logo text-neon inline-flex min-h-11 items-center"
               >
-                <ZMark className="mark-draw h-[34px] w-10" />
-                <span className="text-foreground font-mono text-base font-medium">
-                  zg0ul
+                <span className="nav-wm">
+                  <Wordmark className="mark-draw h-[30px] w-auto" />
                 </span>
               </Link>
 
@@ -125,6 +124,7 @@ export default function SiteNav() {
                 </button>
               </div>
             </div>
+            <i className="nav-prog" aria-hidden="true" />
           </div>
         </div>
       </header>
@@ -167,7 +167,7 @@ export default function SiteNav() {
           </ul>
         </nav>
         <div className="mm-foot">
-          <p className="text-dim font-mono text-xs tracking-[0.07em] uppercase">
+          <p className="text-dim text-[13px] tracking-[0.07em] uppercase">
             Say hello
           </p>
           <a className="mm-mail" href={`mailto:${contact.email}`}>

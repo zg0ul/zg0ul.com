@@ -48,22 +48,33 @@ export default function MotionRuntime() {
     let raf = 0;
     const update = () => {
       raf = 0;
+      // Read everything first, then write: a write before a read forces a
+      // synchronous restyle of whatever the write invalidated.
       const y = window.scrollY;
       const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--p", String(max > 0 ? y / max : 0));
-      root.toggleAttribute("data-scrolled", y > 30);
-      root.toggleAttribute("data-deep", y > 420);
       const mid = window.innerHeight / 2;
-      document.querySelectorAll<HTMLElement>("[data-par]").forEach((el) => {
+      const par = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-par]"),
+      ).map((el) => {
         const r = (el.parentElement ?? el).getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        if (r.bottom < 0 || r.top > window.innerHeight) return null;
         // Elements are scaled ~1.12, so cap the shift at 5% of their height (no gaps).
-        const max = r.height * 0.05;
+        const cap = r.height * 0.05;
         const raw =
           (r.top + r.height / 2 - mid) * parseFloat(el.dataset.par ?? "0");
-        const off = Math.max(-max, Math.min(max, raw));
-        el.style.transform = `translate3d(0, ${(-off).toFixed(1)}px, 0)`;
+        return [el, Math.max(-cap, Math.min(cap, raw))] as const;
       });
+      // --p lives on the two progress bars only: on <html> it would restyle the
+      // whole document every scroll frame.
+      const prog = String(max > 0 ? y / max : 0);
+      document
+        .querySelectorAll<HTMLElement>(".scroll-prog, .nav-prog")
+        .forEach((el) => el.style.setProperty("--p", prog));
+      root.toggleAttribute("data-scrolled", y > 30);
+      root.toggleAttribute("data-deep", y > 420);
+      for (const item of par)
+        if (item)
+          item[0].style.transform = `translate3d(0, ${(-item[1]).toFixed(1)}px, 0)`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -99,8 +110,14 @@ export default function MotionRuntime() {
       d.dataset.mode = r.dataset.mode = mode;
     };
     // Scrolling moves content under a still pointer: re-check what is under it.
+    // once per frame at most: elementFromPoint forces layout and hit-testing
+    let pending = 0;
     const onScroll = () => {
-      if (on() && px >= 0) setMode(document.elementFromPoint(px, py));
+      if (pending || !on() || px < 0) return;
+      pending = requestAnimationFrame(() => {
+        pending = 0;
+        setMode(document.elementFromPoint(px, py));
+      });
     };
     const move = (e: PointerEvent) => {
       if (!on() || e.pointerType !== "mouse") return;
@@ -137,6 +154,7 @@ export default function MotionRuntime() {
       calmMq.removeEventListener("change", apply);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(pending);
       root.removeEventListener("mouseleave", hide);
     };
   }, []);

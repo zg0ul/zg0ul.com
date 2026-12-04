@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LetterRise from "@/components/site/LetterRise";
+import ResolveHeading from "@/components/site/ResolveHeading";
 import ProjectBrowser from "@/components/site/ProjectBrowser";
 import { getProjects, toCard } from "@/lib/projects";
 
@@ -28,15 +29,17 @@ export default async function ProjectsPage() {
           >
             Work · {projects.length} projects
           </p>
-          <LetterRise
-            as="h1"
-            id="pj-title"
-            hero
-            lines="Projects."
-            step={0.045}
-            start={0.1}
-            className="font-display text-[clamp(76px,15vw,220px)] leading-[0.82] font-[750] tracking-[-0.06em]"
-          />
+          <ResolveHeading>
+            <LetterRise
+              as="h1"
+              id="pj-title"
+              hero
+              lines="Projects."
+              step={0.045}
+              start={0.1}
+              className="font-display text-[clamp(76px,15vw,220px)] leading-[0.82] font-[750] tracking-[-0.045em]"
+            />
+          </ResolveHeading>
           <p
             className="hero-in text-body mt-11 max-w-[520px] text-[19px] leading-relaxed"
             style={{ "--d": "0.55s" } as React.CSSProperties}
@@ -49,16 +52,14 @@ export default async function ProjectsPage() {
 
       <section
         aria-labelledby="pl-title"
-        data-dither="0.6"
+        data-dither="0.3"
         className="pt-8 pb-24 md:pb-36"
       >
         <h2 id="pl-title" className="sr-only">
           All projects
         </h2>
-        <div
-          className="wrap hero-in"
-          style={{ "--d": "0.7s" } as React.CSSProperties}
-        >
+        {/* no transform wrapper here: the stage inside pins with position: sticky */}
+        <div className="hero-in-fade">
           <ProjectBrowser projects={projects} />
         </div>
       </section>

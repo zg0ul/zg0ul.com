@@ -216,7 +216,7 @@ export default function ContactForm({ email }: { email: string }) {
             className="mt-2 flex justify-between gap-4 text-sm"
           >
             <span className="text-red-300">{errors.message}</span>
-            <span className="text-dim font-mono text-xs">
+            <span className="text-dim text-[13px]">
               {form.message.length}/{MAX_MESSAGE_LENGTH}
             </span>
           </div>

@@ -35,7 +35,7 @@ export default function SectionHead({
           as="h2"
           id={id}
           lines={title}
-          className="font-display text-[clamp(48px,7.5vw,96px)] leading-[0.92] font-bold tracking-[-0.05em]"
+          className="font-display text-[clamp(48px,7.5vw,96px)] leading-[0.92] font-bold tracking-[-0.04em]"
         />
       </div>
       {aside && (

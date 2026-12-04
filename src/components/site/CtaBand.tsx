@@ -15,7 +15,7 @@ export default function CtaBand() {
           lines={["Got something", "in mind?"]}
           accentLines={[1]}
           step={0.03}
-          className="font-display text-[clamp(48px,8vw,104px)] leading-[0.92] font-[750] tracking-[-0.055em]"
+          className="font-display text-[clamp(48px,8vw,104px)] leading-[0.92] font-[750] tracking-[-0.04em]"
         />
         <p
           className="up mt-9"

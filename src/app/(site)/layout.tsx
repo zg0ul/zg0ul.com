@@ -2,6 +2,7 @@ import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import DitherField from "@/components/site/DitherField";
 import MotionRuntime from "@/components/site/MotionRuntime";
+import SmoothScroll from "@/components/site/SmoothScroll";
 
 export default function SiteLayout({
   children,
@@ -23,6 +24,7 @@ export default function SiteLayout({
       </main>
       <SiteFooter />
       <MotionRuntime />
+      <SmoothScroll />
     </>
   );
 }

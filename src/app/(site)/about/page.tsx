@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import LetterRise from "@/components/site/LetterRise";
+import ResolveHeading from "@/components/site/ResolveHeading";
 import SectionHead from "@/components/site/SectionHead";
 import CtaBand from "@/components/site/CtaBand";
 import Tilt from "@/components/site/Tilt";
 import Contributions from "@/components/site/Contributions";
+import DitherReveal from "@/components/site/DitherReveal";
 import {
   awards,
   community,
@@ -35,16 +37,18 @@ export default function AboutPage() {
             <p className="kicker hero-in mb-5" style={d(0.1)}>
               About
             </p>
-            <LetterRise
-              as="h1"
-              id="ab-title"
-              hero
-              lines={["From the", "database", "to the pixel."]}
-              accentLines={[2]}
-              step={0.03}
-              start={0.1}
-              className="font-display text-[clamp(52px,7.5vw,104px)] leading-[0.9] font-[750] tracking-[-0.055em]"
-            />
+            <ResolveHeading>
+              <LetterRise
+                as="h1"
+                id="ab-title"
+                hero
+                lines={["From the", "database", "to the pixel."]}
+                accentLines={[2]}
+                step={0.03}
+                start={0.1}
+                className="font-display text-[clamp(52px,7.5vw,104px)] leading-[0.9] font-[750] tracking-[-0.04em]"
+              />
+            </ResolveHeading>
             <div
               className="hero-in text-dim mt-10 flex max-w-[600px] flex-col gap-4.5 text-lg leading-relaxed"
               style={d(1.1)}
@@ -92,7 +96,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="hw-title" data-dither="0.55" className="pb-24 md:pb-36">
+      <section aria-labelledby="hw-title" data-dither="0.2" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="01"
@@ -120,6 +124,8 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* awards and education turn the page light */}
+      <div data-tone="light" className="tone-light">
       <section
         id="awards"
         aria-labelledby="aw-title"
@@ -144,7 +150,7 @@ export default function AboutPage() {
                 >
                   <p
                     aria-hidden="true"
-                    className="font-display text-neon text-[clamp(96px,12vw,140px)] leading-[0.8] font-extrabold tracking-[-0.07em]"
+                    className="font-display text-neon text-[clamp(96px,12vw,140px)] leading-[0.8] font-extrabold tracking-[-0.05em]"
                   >
                     <span className="w">
                       {[...a.place].map((c, j) => (
@@ -162,7 +168,7 @@ export default function AboutPage() {
                     <span className="sr-only">{a.place} place, </span>
                     {a.title}
                   </h3>
-                  <p className="text-dim mb-4.5 font-mono text-[13px]">
+                  <p className="text-dim mb-4.5 text-[13px]">
                     {a.where}
                   </p>
                   <p className="text-body max-w-[480px] text-[17px] leading-relaxed">
@@ -173,13 +179,15 @@ export default function AboutPage() {
                   <div className="media clip aspect-[4/3]">
                     <div className="zoom">
                       <div className="inner">
-                        <Image
-                          src={a.image.src}
-                          alt={a.image.alt}
-                          fill
-                          sizes="(min-width: 1024px) 600px, 100vw"
-                          className="object-cover"
-                        />
+                        <DitherReveal src={a.image.src}>
+                          <Image
+                            src={a.image.src}
+                            alt={a.image.alt}
+                            fill
+                            sizes="(min-width: 1024px) 600px, 100vw"
+                            className="object-cover"
+                          />
+                        </DitherReveal>
                       </div>
                     </div>
                   </div>
@@ -208,8 +216,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ed-title" data-dither="0.5" className="pt-10 pb-24 md:pb-36">
-        <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <section aria-labelledby="ed-title" data-dither="0.15" className="pt-10 pb-24 md:pb-36">
+        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="rv up border-line border-t pt-8">
             <p className="kicker mb-5">03 — Education</p>
             <h2
@@ -218,11 +226,11 @@ export default function AboutPage() {
             >
               {education.degree}
             </h2>
-            <p className="text-dim mb-9 font-mono text-[13px]">
+            <p className="text-dim mb-9 text-[13px]">
               {education.school} · {education.period}
             </p>
             <div className="mb-7 flex items-end gap-4.5">
-              <p className="font-display text-neon text-[120px] leading-[0.8] font-extrabold tracking-[-0.06em]">
+              <p className="font-display text-neon flex-none text-[clamp(80px,24vw,120px)] leading-[0.8] font-bold tracking-[-0.045em]">
                 <span className="sr-only">{`${education.gpa} out of 4`}</span>
                 <span aria-hidden="true" className="w">
                   {[...education.gpa].map((c, j) => (
@@ -236,7 +244,7 @@ export default function AboutPage() {
                   ))}
                 </span>
               </p>
-              <p className="text-body mb-1.5 text-base">
+              <p className="text-body mb-1.5 min-w-0 text-base">
                 / 4<br />
                 <span className="text-dim">{education.note}</span>
               </p>
@@ -250,7 +258,7 @@ export default function AboutPage() {
             <ol>
               {community.map((c) => (
                 <li key={c.role} className="border-line border-t py-4.5">
-                  <p className="text-dim mb-1.5 font-mono text-[13px]">
+                  <p className="text-dim mb-1.5 text-[13px]">
                     {c.period}
                   </p>
                   <p className="mb-1 text-[17px] font-medium">{c.role}</p>
@@ -262,7 +270,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="gh-title" data-dither="0.6" className="pb-24 md:pb-36">
+      </div>
+
+      <section aria-labelledby="gh-title" data-dither="0.2" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="04"
@@ -274,7 +284,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="sk-title" data-dither="0.5" className="pb-24 md:pb-36">
+      <section aria-labelledby="sk-title" data-dither="0.2" className="pb-24 md:pb-36">
         <div className="wrap">
           <SectionHead
             num="05"

@@ -87,11 +87,13 @@
   @keyframes up-in {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(36px);
+      filter: blur(8px);
     }
     to {
       opacity: 1;
       transform: none;
+      filter: blur(0);
     }
   }
   .js .clip {
@@ -148,34 +150,116 @@
   }
 
   /* ---------- nav ---------- */
+  /* Nav: a full-width, see-through bar at the top of the page; once the page
+     scrolls it draws in to a compact pill with a scroll-progress hairline. */
   .site-nav {
     position: sticky;
     top: 0;
     z-index: 40;
     padding-block: 18px;
-    transition: padding 0.4s var(--ease-out);
+    transition: padding 0.7s var(--ease-out);
   }
   .site-nav .bar {
+    --ease-nav: cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    max-width: 100%;
+    margin-inline: auto;
     border: 1px solid transparent;
     transition:
-      background 0.4s,
-      border-color 0.4s,
-      box-shadow 0.4s;
+      max-width 0.7s var(--ease-nav),
+      background-color 0.5s var(--ease-nav),
+      border-color 0.5s,
+      box-shadow 0.7s var(--ease-nav);
+  }
+  /* nav logo: the full <zg0ul> wordmark collapses to <Z> on hover/focus and,
+     on desktop, in the compact nav. Width 30px * 1080/375 = 86px full,
+     30px * 490/375 = 40px collapsed (the wrapper clips the empty tail). */
+  .nav-wm {
+    display: inline-flex;
+    width: 86px;
+    overflow: hidden;
+    transition: width 0.45s var(--ease-nav, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .wm {
+    flex: none;
+    width: 86px;
+  }
+  .wm-rest {
+    transition: opacity 0.2s var(--ease-out);
+  }
+  .wm-rb {
+    transition: transform 0.3s var(--ease-io);
+  }
+  .nav-logo:hover .wm-rest,
+  .nav-logo:focus-visible .wm-rest {
+    opacity: 0;
+  }
+  .nav-logo:hover .wm-rb,
+  .nav-logo:focus-visible .wm-rb {
+    transform: translateX(-588px);
+  }
+  /* under 360px the full wordmark + CTA + burger overflow the bar: show <Z> */
+  @media (max-width: 359.98px) {
+    .nav-wm {
+      width: 40px;
+    }
+    .wm-rest {
+      opacity: 0;
+    }
+    .wm-rb {
+      transform: translateX(-588px);
+    }
+  }
+  .nav-prog {
+    position: absolute;
+    right: 28px;
+    bottom: -1px;
+    left: 28px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  .nav-prog::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--color-neon));
+    content: "";
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
   }
   html[data-scrolled] .site-nav {
     padding-block: 12px;
   }
   html[data-scrolled] .site-nav .bar,
   .site-nav .bar[data-open] {
-    background: rgb(14 16 21 / 0.78);
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-color: var(--color-line);
-    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.8);
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.55);
+  }
+  @media (min-width: 768px) {
+    html[data-scrolled] .site-nav .bar:not([data-open]) {
+      max-width: 640px;
+    }
+    html[data-scrolled] .nav-wm {
+      width: 40px;
+    }
+    html[data-scrolled] .wm-rest {
+      opacity: 0;
+    }
+    html[data-scrolled] .wm-rb {
+      transform: translateX(-588px);
+    }
+    html[data-scrolled] .nav-prog {
+      opacity: 1;
+    }
   }
   /* Beats the html[data-scrolled] rule above so the open menu is opaque. */
   html .site-nav .bar[data-open] {
-    background: rgb(14 16 21 / 0.97);
+    background-color: color-mix(in srgb, var(--color-surface) 97%, transparent);
   }
   html[data-menu] {
     overflow: hidden;
@@ -257,7 +341,7 @@
     font-size: clamp(46px, 14vw, 72px);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     color: var(--color-foreground);
   }
   .mm-link[aria-current="page"] {
@@ -286,7 +370,7 @@
   }
   .mm-num {
     margin-top: 0.5em;
-    font: 500 12px var(--font-mono);
+    font: 500 13px var(--font-sans);
     letter-spacing: 0;
     color: var(--color-dim);
   }
@@ -404,7 +488,7 @@
     height: 28px;
     padding-inline: 12px;
     border-radius: 999px;
-    border: 1px solid rgb(240 235 216 / 0.1);
+    border: 1px solid var(--color-line-strong);
     font-size: 12px;
     color: var(--color-dim);
   }
@@ -415,7 +499,7 @@
     height: 48px;
     padding-inline: 22px;
     border-radius: 999px;
-    border: 1px solid rgb(240 235 216 / 0.09);
+    border: 1px solid var(--color-line);
     background: var(--color-surface);
     font-size: 16px;
     color: var(--color-body);
@@ -440,13 +524,13 @@
     border: 1px solid color-mix(in srgb, var(--tc) 30%, transparent);
   }
   .kicker {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--color-neon);
   }
   .label {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-dim);
@@ -495,254 +579,12 @@
     background: rgb(10 11 15 / 0.72);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    font: 500 12px var(--font-mono);
+    font: 500 13px var(--font-sans);
     color: var(--color-body);
   }
   .pcap i {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background: var(--color-neon);
-  }
-
-  /* ---------- work index (components/site/WorkIndex) ---------- */
-  .windex {
-    border-bottom: 1px solid var(--color-line);
-  }
-  .wrow {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    column-gap: 14px;
-    row-gap: 6px;
-    padding-block: 24px;
-    border-top: 1px solid var(--color-line);
-    transition: opacity 0.45s var(--ease-out);
-  }
-  .wnum {
-    padding-top: 0.55em;
-    font: 500 12px var(--font-mono);
-    color: var(--color-dim);
-  }
-  .wname {
-    font-family: var(--font-display);
-    font-size: clamp(30px, 8.5vw, 60px);
-    font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    transition:
-      transform 0.5s var(--ease-out),
-      color 0.3s;
-  }
-  .wmeta {
-    grid-column: 2;
-    font-size: 15px;
-    color: var(--color-dim);
-  }
-  .warrow {
-    display: none;
-  }
-  .wthumb {
-    position: relative;
-    display: block;
-    grid-column: 2;
-    margin-top: 12px;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 14px;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
-  }
-  .wthumb canvas,
-  .wpimg canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    image-rendering: pixelated;
-  }
-  /* the preview canvas covers a freshly swapped image until the dither is drawn */
-  .wpimg canvas[data-state=""] {
-    background: var(--color-surface-3);
-  }
-  .wthumb canvas {
-    display: none;
-  }
-  .wthumb canvas[data-state="arm"],
-  .wthumb canvas[data-state="on"] {
-    display: block;
-  }
-  /* touch: the row at the middle of the screen leads, the rest step back */
-  .windex:has(> [data-active]) > li:not([data-active]) .wrow {
-    opacity: 0.45;
-  }
-  .windex > [data-active] .wname {
-    color: var(--color-neon);
-  }
-  @media (min-width: 768px) {
-    .wrow {
-      grid-template-columns: 56px minmax(0, 1fr) auto 48px;
-      column-gap: 24px;
-      align-items: center;
-      padding-block: 28px;
-    }
-    .wnum {
-      padding-top: 0;
-    }
-    .wmeta {
-      grid-column: auto;
-      text-align: right;
-    }
-    .warrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px solid var(--color-line-strong);
-      transition:
-        transform 0.5s var(--ease-out),
-        background 0.3s,
-        border-color 0.3s,
-        color 0.3s;
-    }
-    .wthumb {
-      grid-column: 2 / -1;
-    }
-  }
-  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-    .wthumb {
-      display: none;
-    }
-    .windex:hover .wrow:not(:hover) {
-      opacity: 0.32;
-    }
-    .wrow:hover .wname,
-    .wrow:focus-visible .wname {
-      transform: translateX(14px);
-    }
-    .wrow:hover .warrow,
-    .wrow:focus-visible .warrow {
-      transform: rotate(45deg);
-      background: var(--color-neon);
-      border-color: var(--color-neon);
-      color: var(--color-background);
-    }
-  }
-  /* gallery (/projects): the image stays on every row; on desktop rows
-     alternate image right / left */
-  @media (min-width: 1024px) {
-    .windex[data-variant="gallery"] .wrow {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: auto auto 1fr auto;
-      grid-template-areas:
-        "num thumb"
-        "name thumb"
-        "meta thumb"
-        "arrow thumb";
-      column-gap: clamp(40px, 5vw, 80px);
-      row-gap: 14px;
-      align-items: start;
-      padding-block: 56px;
-    }
-    .windex[data-variant="gallery"] > li:nth-child(even) > .wrow {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      grid-template-areas:
-        "thumb num"
-        "thumb name"
-        "thumb meta"
-        "thumb arrow";
-    }
-    .windex[data-variant="gallery"] .wnum {
-      grid-area: num;
-    }
-    .windex[data-variant="gallery"] .wname {
-      grid-area: name;
-      font-size: clamp(44px, 4.6vw, 72px);
-    }
-    .windex[data-variant="gallery"] .wmeta {
-      grid-area: meta;
-      text-align: left;
-    }
-    .windex[data-variant="gallery"] .warrow {
-      grid-area: arrow;
-    }
-    .windex[data-variant="gallery"] .wthumb {
-      grid-area: thumb;
-      display: block;
-      margin-top: 0;
-      border-radius: 20px;
-    }
-    .windex[data-variant="gallery"] .wthumb img {
-      transition: transform 0.9s var(--ease-out);
-    }
-    .windex[data-variant="gallery"] .wrow:hover .wthumb img {
-      transform: scale(1.035);
-    }
-  }
-  .wpreview {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 30;
-    width: 420px;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 16px;
-    pointer-events: none;
-    background: var(--color-surface-3);
-    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.9);
-    opacity: 0;
-    transition: opacity 0.3s var(--ease-out);
-  }
-  .wpreview[data-on] {
-    opacity: 1;
-  }
-  .wpimg,
-  .wpimg img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .wpimg canvas[data-state="done"] {
-    display: none;
-  }
-  .wcard {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 26px 28px;
-    background: linear-gradient(var(--color-surface-3), var(--color-surface-2));
-  }
-  .wcard-title {
-    font: 700 34px/1 var(--font-display);
-    letter-spacing: -0.03em;
-  }
-  .wcard-role {
-    margin-top: 8px;
-    font: 500 12px var(--font-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-dim);
-  }
-  .wcard ul {
-    display: grid;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--color-body);
-  }
-  .wcard li {
-    display: grid;
-    grid-template-columns: 14px 1fr;
-  }
-  .wcard li::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    margin-top: 8px;
     border-radius: 50%;
     background: var(--color-neon);
   }
@@ -769,7 +611,7 @@
   }
   .num-big {
     font: 700 clamp(48px, 13vw, 104px) / 1 var(--font-display);
-    letter-spacing: -0.045em;
+    letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
   }
   .num-big em {
@@ -783,7 +625,7 @@
     color: var(--color-body);
   }
   .num-src {
-    font: 500 12px var(--font-mono);
+    font: 500 13px var(--font-sans);
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--color-dim);
@@ -898,14 +740,14 @@
     transition: transform 0.45s var(--ease-io);
   }
   .xp:hover {
-    background: rgb(240 235 216 / 0.025);
+    background: color-mix(in srgb, var(--color-foreground) 3%, transparent);
   }
   .xp:hover::before {
     transform: scaleY(1);
     transform-origin: top;
   }
   .xp[data-open] {
-    background: rgb(240 235 216 / 0.025);
+    background: color-mix(in srgb, var(--color-foreground) 3%, transparent);
   }
   .xp[data-open]::before {
     transform: scaleY(1);
@@ -970,7 +812,7 @@
     background: var(--color-neon);
     transform: scaleX(0.18);
     transform-origin: left;
-    transition: transform 0.7s var(--ease-io);
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .mail:hover::after {
     transform: scaleX(1);
@@ -1025,7 +867,7 @@
       border-color 0.3s;
   }
   .cring i b {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 5px;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -1098,7 +940,7 @@
     margin-bottom: 20px;
   }
   .anno-count {
-    font: 500 12px var(--font-mono);
+    font: 500 13px var(--font-sans);
     letter-spacing: 0.07em;
     color: var(--color-dim);
   }
@@ -1139,7 +981,7 @@
     border-radius: 50%;
     background: var(--color-neon);
     color: var(--color-background);
-    font: 500 12px/28px var(--font-mono);
+    font: 500 13px/28px var(--font-sans);
     text-align: center;
     box-shadow: 0 0 0 4px rgb(10 11 15 / 0.6);
     transition: transform 0.3s var(--ease-out);
@@ -1174,7 +1016,7 @@
     border-radius: 50%;
     border: 1px solid var(--color-neon);
     color: var(--color-neon);
-    font: 500 12px/26px var(--font-mono);
+    font: 500 13px/26px var(--font-sans);
     text-align: center;
   }
   .anno-notes li[data-hl] {
@@ -1329,6 +1171,8 @@
 
   /* ---------- prose for markdown case studies ---------- */
   .case-prose {
+    font-family: var(--font-reading);
+    font-weight: 400;
     font-size: 18px;
     line-height: 1.7;
     color: var(--color-body);
@@ -1337,7 +1181,7 @@
   .case-prose h3 {
     font-family: var(--font-display);
     color: var(--color-foreground);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     line-height: 1.05;
     font-weight: 700;
     scroll-margin-top: 120px;
@@ -1391,7 +1235,7 @@
   }
   .case-prose ol > li::marker {
     color: var(--color-neon);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.85em;
   }
   .case-prose img {
@@ -1426,7 +1270,7 @@
   .case-prose table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: 16px;
     margin: 1.4em 0;
   }
   .case-prose th,
@@ -1436,8 +1280,8 @@
     border-bottom: 1px solid var(--color-line);
   }
   .case-prose th {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-dim);
@@ -1487,7 +1331,7 @@
   }
   .case-prose figcaption {
     margin-top: 10px;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 12px;
     color: var(--color-dim);
   }
@@ -1706,19 +1550,775 @@
     html.mark-in .mark-draw {
       animation: none !important;
     }
+    .nav-wm,
+    .wm-rest,
+    .wm-rb {
+      transition: none !important;
+    }
     .ping::after,
     .xp[data-flash] {
       animation: none !important;
     }
-    .tilt,
-    .wrow,
-    .wname,
-    .wthumb img {
+    .tilt {
       transition: none !important;
       transform: none !important;
     }
     [data-par] {
       transform: none !important;
+    }
+  }
+}
+
+/* ---------- home work stage (Resolve) ----------
+   Unpinned (no JS, reduced motion): a stacked list. Pinned: one panel per
+   screen; [data-active] swaps play on CSS timers, never scrubbed by scroll. */
+@layer components {
+  .wstage-in {
+    display: grid;
+    gap: clamp(56px, 10vh, 120px);
+  }
+  .wpanel {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+  }
+  .wp-text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .wp-meta {
+    font: 500 13px/1.4 var(--font-sans);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-dim);
+  }
+  .wp-meta b {
+    font-weight: 500;
+    color: var(--color-neon);
+  }
+  .wp-title {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 5.6vw, 92px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--color-foreground);
+  }
+  .wst-name {
+    display: inline-block;
+  }
+  .wp-blurb {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    max-width: 38ch;
+    font-size: clamp(16px, 1.25vw, 19px);
+    line-height: 1.55;
+    color: var(--color-body);
+  }
+  .wp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wp-tags li {
+    padding: 5px 11px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--color-body);
+  }
+  .wp-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-neon);
+  }
+  .wp-link svg {
+    transition: transform 0.35s var(--ease-out);
+  }
+  .wp-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .wp-visual {
+    display: block;
+    min-width: 0;
+  }
+  .wp-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: 0 50px 90px -50px rgb(0 0 0 / 0.9);
+  }
+  .wp-cover canvas {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .wp-cover canvas[data-state="arm"],
+  .wp-cover canvas[data-state="on"] {
+    display: block;
+  }
+  .wstage-head {
+    margin-bottom: clamp(40px, 6vh, 56px);
+  }
+
+  /* pinned stage: the section head rides along at the top, panels fill the rest */
+  .wstage[data-pinned] .wstage-frame {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding-top: clamp(88px, 12vh, 112px);
+  }
+  .wstage[data-pinned] .wstage-head {
+    margin-bottom: 0;
+  }
+  .wstage[data-pinned] .wstage-head h2 {
+    font-size: clamp(40px, 5.4vw, 76px);
+  }
+  .wstage[data-pinned] {
+    height: calc(var(--n) * 100svh);
+  }
+  .wstage[data-pinned] .wstage-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .wstage[data-pinned] .wstage-in {
+    position: relative;
+    display: block;
+    min-height: 0;
+    flex: 1;
+  }
+  .wstage[data-pinned] .wpanel {
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    padding-block: clamp(16px, 3vh, 40px) clamp(64px, 10vh, 96px);
+    /* not visibility:hidden: inactive panels stay focusable, so Tab reaches
+       every project and WorkStage's onFocus scrolls its slot onto the stage */
+    pointer-events: none;
+  }
+  .wstage[data-pinned] .wpanel[data-active] {
+    pointer-events: auto;
+  }
+  .wstage[data-pinned] .wp-text > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.3s var(--ease-out);
+  }
+  .wstage[data-pinned] [data-active] .wp-text > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.7s var(--ease-out),
+      transform 0.8s var(--ease-out);
+    transition-delay: calc(var(--k, 0) * 70ms + 140ms);
+  }
+  .wp-text > :nth-child(2) { --k: 1; }
+  .wp-text > :nth-child(3) { --k: 2; }
+  .wp-text > :nth-child(4) { --k: 3; }
+  .wp-text > :nth-child(5) { --k: 4; }
+  .wstage[data-pinned] .wp-visual {
+    opacity: 0;
+    transform: scale(0.965);
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.4s var(--ease-out);
+  }
+  .wstage[data-pinned] [data-active] .wp-visual {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--ease-out) 0.08s,
+      transform 0.9s var(--ease-out) 0.08s;
+  }
+
+  .wstage-rail {
+    position: absolute;
+    right: 0;
+    bottom: clamp(20px, 4vh, 36px);
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 500 13px var(--font-sans);
+    color: var(--color-dim);
+  }
+  .wstage-rail > span:first-child {
+    color: var(--color-neon);
+  }
+  .wst-ticks {
+    display: flex;
+    max-width: 420px;
+    flex: 1;
+    gap: 6px;
+    margin-left: 8px;
+  }
+  .wst-ticks i {
+    position: relative;
+    height: 2px;
+    flex: 1;
+    overflow: hidden;
+    background: var(--color-line-strong);
+  }
+  .wst-ticks i::after {
+    position: absolute;
+    inset: 0;
+    background: var(--color-neon);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .wst-ticks i[data-s="done"]::after {
+    transform: none;
+  }
+  .wst-ticks i[data-s="now"]::after {
+    transform: scaleX(var(--fill, 0));
+  }
+
+  @media (max-width: 1023px) {
+    .wpanel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .wp-visual {
+      order: -1;
+    }
+    .wp-text {
+      gap: 12px;
+    }
+    .wp-title {
+      font-size: clamp(40px, 11vw, 64px);
+    }
+    .wp-blurb {
+      font-size: 16px;
+    }
+  }
+  /* phones, pinned: head on one row, shorter copy, so a panel fits one screen */
+  @media (max-width: 767px) {
+    .wstage[data-pinned] .wstage-head {
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .wstage[data-pinned] .wstage-head h2 {
+      font-size: clamp(30px, 8.6vw, 40px);
+    }
+    .wstage[data-pinned] .wstage-head .btn {
+      min-height: 44px;
+      padding-inline: 16px;
+      font-size: 14px;
+    }
+    .wstage[data-pinned] .wp-title {
+      font-size: clamp(32px, 9vw, 44px);
+    }
+    .wstage[data-pinned] .wp-blurb {
+      -webkit-line-clamp: 2;
+    }
+    .wstage[data-pinned] .wp-text {
+      gap: 10px;
+    }
+  }
+  @media (max-width: 767px) and (max-height: 740px) {
+    .wstage[data-pinned] .wp-tags {
+      display: none;
+    }
+    .wstage[data-pinned] .wp-cover {
+      aspect-ratio: 2 / 1;
+    }
+    .wstage[data-pinned] .wpanel {
+      gap: 14px;
+      padding-top: 12px;
+    }
+  }
+}
+
+/* ---------- home hello (Resolve) ---------- */
+@layer components {
+  .hello {
+    padding-block: clamp(56px, 10vh, 120px) clamp(72px, 12vh, 140px);
+  }
+  .hello-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 80px);
+  }
+  .hello-pf {
+    position: relative;
+    max-width: 460px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.95);
+  }
+  .dreveal {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .dreveal canvas {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .dreveal canvas[data-state="arm"],
+  .dreveal canvas[data-state="on"] {
+    display: block;
+  }
+  .dreveal canvas[data-state="arm"] {
+    background: var(--color-surface-2);
+  }
+  .dreveal-flow {
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+    border-radius: 20px;
+  }
+  .hello-txt {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hello-h {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 108px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .hello-body {
+    max-width: 36ch;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.55;
+    color: var(--color-body);
+  }
+  .pscenes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 560px;
+    margin-top: 8px;
+  }
+  .pscenes li {
+    padding: 12px 12px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+  }
+  .pscenes canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  .pscenes span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  @media (max-width: 1023px) {
+    .hello-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hello-pf {
+      width: min(100%, 420px);
+    }
+  }
+  @media (max-width: 520px) {
+    .pscenes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .pscenes li {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px 8px 8px;
+    }
+    .pscenes span {
+      margin: 0;
+      font-size: 16px;
+    }
+  }
+}
+
+/* ---------- tone: the whole page turns light while a [data-tone="light"]
+   section holds the viewport centre (DitherField sets html[data-tone]).
+   Registered colour tokens let every consumer transition at once, the same
+   speed in both directions. ---------- */
+@property --color-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a0b0f;
+}
+@property --color-foreground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f4f5f2;
+}
+@property --color-body {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c6c9c3;
+}
+@property --color-dim {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9fa29c;
+}
+@property --color-faint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f928c;
+}
+@property --color-line {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(244 245 242 / 0.08);
+}
+@property --color-line-strong {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(244 245 242 / 0.16);
+}
+@property --color-neon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #74c56b;
+}
+@property --color-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0e1015;
+}
+@property --color-surface-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #111319;
+}
+@property --color-surface-3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #161922;
+}
+/* Tone switch, 0.6s, a fade through the ground:
+   - the DitherField canvas fades the page ground over the full 0.6s;
+   - page content dips to 10% opacity and back (GPU-composited, no restyle);
+   - every colour token swaps once at 0.3s, while the content is nearly hidden.
+   Why not interpolate the tokens: a fade of both text and ground crosses at
+   grey-on-grey (~rgb(130)) mid-way, and interpolating inherited tokens on
+   <html> restyles the whole page every frame. In WebKit that made ~20% of the
+   switch's frames slow (measured 2026-12-04); opacity costs nothing extra.
+   data-toning alternates a/b (DitherField) so a reversal restarts the dip. */
+html {
+  transition: --color-background 0s 0.3s,
+    --color-surface 0s 0.3s,
+    --color-surface-2 0s 0.3s,
+    --color-surface-3 0s 0.3s,
+    --color-line 0s 0.3s,
+    --color-line-strong 0s 0.3s,
+    --color-foreground 0s 0.3s,
+    --color-body 0s 0.3s,
+    --color-dim 0s 0.3s,
+    --color-faint 0s 0.3s,
+    --color-neon 0s 0.3s;
+}
+@keyframes tone-dip-a {
+  50% {
+    opacity: 0.1;
+  }
+}
+@keyframes tone-dip-b {
+  50% {
+    opacity: 0.1;
+  }
+}
+html[data-toning="a"] :is(#main, #main ~ footer, .site-nav) {
+  animation: tone-dip-a 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html[data-toning="b"] :is(#main, #main ~ footer, .site-nav) {
+  animation: tone-dip-b 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+  html[data-toning] :is(#main, #main ~ footer, .site-nav) {
+    animation: none;
+  }
+}
+/* Lenis animates the scroll itself; CSS smooth scrolling would fight it */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+@layer components {
+  html[data-tone="light"] {
+    --color-background: #fafafa;
+    --color-foreground: #111311;
+    --color-body: #363a35;
+    --color-dim: #4b4f4a;
+    --color-faint: #5c605b;
+    --color-line: rgb(17 19 17 / 0.1);
+    --color-line-strong: rgb(17 19 17 / 0.2);
+    --color-neon: #2c6e27; /* 5.9:1 on the white; the bright green fails here */
+    --color-surface: #ffffff;
+    --color-surface-2: #f2f3f1;
+    --color-surface-3: #e9eae7;
+  }
+  html[data-tone="light"] ::selection {
+    background: #2c6e27;
+    color: #fafafa;
+  }
+  .tone-light {
+    padding-bottom: clamp(16px, 4vh, 48px);
+  }
+
+  /* ---------- toolbox drum ---------- */
+  .drum-pin {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 32px;
+    padding-block: clamp(64px, 10vh, 120px);
+  }
+  .drum-in {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .drum-w {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-foreground);
+  }
+  .drum-h {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(40px, 4.6vw, 68px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .drum-p {
+    max-width: 32ch;
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-body);
+  }
+  /* phones, tablets, reduced motion: the tools are a list of pills (the same
+     .tag look as the About skills), not a wall of headline-size words */
+  .drum-wrap:not([data-on]) .drum-in {
+    gap: 8px;
+  }
+  .drum-wrap:not([data-on]) .drum-w {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding-inline: 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--color-body);
+  }
+  .drum-wrap[data-on] {
+    height: 230svh;
+  }
+  .drum-wrap[data-on] .drum-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 0;
+  }
+  .drum-wrap[data-on] .drum {
+    position: relative;
+    height: min(460px, 62svh);
+    perspective: 1400px;
+    perspective-origin: 0 50%;
+    -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  }
+  .drum-wrap[data-on] .drum-in {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--d, 0) * 1deg));
+  }
+  .drum-wrap[data-on] .drum-w {
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    height: 76px;
+    margin-top: -38px;
+    font-size: clamp(40px, 5.2vw, 72px);
+    line-height: 76px;
+    white-space: nowrap;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: rotateX(calc(var(--i) * -22deg)) translateZ(196px);
+  }
+  @media (max-width: 1023px) {
+    .drum-pin {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: center;
+    }
+    .drum-side {
+      order: -1;
+    }
+    /* stacked: the wheel sits under the heading, shorter and smaller */
+    .drum-wrap[data-on] .drum-pin {
+      gap: 8px;
+    }
+    .drum-wrap[data-on] .drum {
+      height: min(380px, 46svh);
+    }
+    .drum-wrap[data-on] .drum-w {
+      font-size: clamp(34px, 9vw, 64px);
+    }
+  }
+}
+
+/* ---------- resolve heading: letters condense out of the dither ---------- */
+@layer components {
+  .resolve {
+    position: relative;
+  }
+  .resolve > canvas {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .resolve[data-state="on"] > canvas {
+    display: block;
+  }
+  /* letters sit still (no rise) so the canvas can read their real positions */
+  .js .resolve[data-state] .ch {
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+  /* !important: LetterRise sets a per-letter animation-delay inline, which
+     would otherwise fire this safety reveal early, letter by letter */
+  .js .resolve[data-state="pending"] .ch {
+    opacity: 0;
+    animation: resolve-fallback 0.3s 2.5s forwards !important;
+  }
+  .js .resolve[data-state="armed"] .ch,
+  .js .resolve[data-state="on"] .ch {
+    opacity: 0;
+  }
+  .js .resolve[data-state="idle"] .ch,
+  .js .resolve[data-state="done"] .ch {
+    opacity: 1;
+  }
+  @keyframes resolve-fallback {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer components {
+  /* entrance without a lingering transform (pinned children need a clean ancestor) */
+  .js .hero-in-fade {
+    animation: hero-fade 0.8s var(--ease-out) calc(var(--base) + 0.6s) both;
+  }
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero-in-fade {
+      animation: none;
+    }
+  }
+}
+
+/* ---------- hero exit: as the page scrolls past it, the hero drifts up slower
+   than the page and fades (transform and opacity only, so it stays on the compositor). Continuous and scroll-linked (no half
+   state to get stuck in); browsers without scroll timelines just scroll. ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-exit {
+      animation: hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-exit {
+  to {
+    opacity: 0.15;
+    transform: translateY(22%) scale(0.97);
+  }
+}
+
+/* ---------- GitHub contributions: a year as a pixel grid ---------- */
+@layer components {
+  .gh-panel {
+    max-width: calc(var(--weeks, 53) * 17px + 34px);
+    padding: clamp(12px, 2.4vw, 16px);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+  .gh-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks, 53), minmax(0, 1fr));
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    gap: clamp(1.5px, 0.3vw, 3px);
+  }
+  .gh-grid > span {
+    aspect-ratio: 1;
+    border-radius: 1px;
+  }
+  @media (max-width: 639px) {
+    .gh-grid {
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .gh-grid > [data-old] {
+      display: none;
     }
   }
 }

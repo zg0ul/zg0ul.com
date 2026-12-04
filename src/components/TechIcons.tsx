@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SiExpo, SiJest, SiReact, SiSqlite } from "react-icons/si";
 import { Technology } from "@/types/technology";
 
 // Using SVG components in public folder instead of importing them as React components
@@ -164,6 +165,23 @@ export const TECHNOLOGIES: Technology[] = [
     name: "Dart",
     icon: () => <PublicSVGIcon iconName="dart" />,
   },
+  // React Native specific
+  {
+    id: "react-native",
+    name: "React Native",
+    icon: () => <SiReact className="h-5 w-5 text-sky-400" />,
+  },
+  {
+    id: "expo",
+    name: "Expo",
+    icon: () => <SiExpo className="h-5 w-5 text-black dark:text-white" />,
+  },
+  {
+    id: "eas",
+    name: "EAS",
+    // ponytail: no EAS brand icon in simple-icons; it's an Expo service.
+    icon: () => <SiExpo className="h-5 w-5 text-black dark:text-white" />,
+  },
   // AI and cloud
   {
     id: "openai",
@@ -211,6 +229,17 @@ export const TECHNOLOGIES: Technology[] = [
     id: "postgresql",
     name: "PostgreSQL",
     icon: () => <PublicSVGIcon iconName="postgresql" />,
+  },
+  {
+    id: "sqlite",
+    name: "SQLite",
+    icon: () => <SiSqlite className="h-5 w-5 text-sky-600" />,
+  },
+  // testing
+  {
+    id: "jest",
+    name: "Jest",
+    icon: () => <SiJest className="h-5 w-5 text-red-700" />,
   },
   // others
   {

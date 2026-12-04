@@ -37,7 +37,7 @@ export default function ResumePage() {
               lines="Résumé."
               step={0.05}
               start={0.1}
-              className="font-display text-[clamp(76px,15vw,220px)] leading-[0.82] font-[750] tracking-[-0.06em]"
+              className="font-display text-[clamp(76px,15vw,220px)] leading-[0.82] font-[750] tracking-[-0.045em]"
             />
           </div>
           <div className="hero-in flex flex-wrap gap-3 pb-3" style={d(0.6)}>
@@ -86,7 +86,7 @@ export default function ResumePage() {
       </section>
 
       <div className="dl-pill border-line flex items-center gap-5 rounded-full border bg-[rgb(14_16_21/0.85)] py-2 pr-2 pl-5.5 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.9)] backdrop-blur-[14px]">
-        <span className="text-dim hidden font-mono text-xs sm:inline">
+        <span className="text-dim hidden text-[13px] sm:inline">
           Mohammad-Zgoul-Resume.pdf
         </span>
         <a

@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import LetterRise from "@/components/site/LetterRise";
 import ZMark from "@/components/site/ZMark";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -19,7 +22,7 @@ export default function NotFound() {
         hero
         lines="Lost the thread."
         step={0.035}
-        className="font-display relative text-[clamp(48px,9vw,112px)] leading-[0.9] font-[750] tracking-[-0.055em]"
+        className="font-display relative text-[clamp(48px,9vw,112px)] leading-[0.9] font-[750] tracking-[-0.04em]"
       />
       <p className="text-body relative mt-6 max-w-md text-lg">
         This page doesn&apos;t exist, or it moved.

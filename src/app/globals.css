@@ -29,11 +29,11 @@
   --color-blue-400: #90a3bc;
   --color-blue-500: #748cab;
 
-  --color-text-300: #f5f2e5;
-  --color-text-400: #f3efe0;
-  --color-foreground: #f0ebd8;
-  --color-text-600: #dad6c5;
-  --color-text-700: #aaa799;
+  --color-text-300: #f7f8f5;
+  --color-text-400: #f5f6f3;
+  --color-foreground: #f4f5f2;
+  --color-text-600: #d8dad5;
+  --color-text-700: #a6a9a3;
 
   --color-neon: #74c56b;
 
@@ -41,21 +41,23 @@
   --color-surface: #0e1015;
   --color-surface-2: #111319;
   --color-surface-3: #161922;
-  --color-body: #c9c5b5;
-  --color-dim: #a09d90;
-  --color-faint: #939084;
-  --color-line: rgb(240 235 216 / 0.08);
-  --color-line-strong: rgb(240 235 216 / 0.16);
+  --color-body: #c6c9c3;
+  --color-dim: #9fa29c;
+  --color-faint: #8f928c;
+  --color-line: rgb(244 245 242 / 0.08);
+  --color-line-strong: rgb(244 245 242 / 0.16);
   --color-neon-4: #b3e59c;
   --color-neon-10: #3c602c;
 
   --color-destructive: oklch(0.704 0.191 22.216);
 
   /* Fonts */
-  --font-primary: var(--font-geist), system-ui, sans-serif;
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-geist), system-ui, sans-serif;
+  --font-primary: var(--font-chakra), system-ui, sans-serif;
+  --font-sans: var(--font-chakra), system-ui, sans-serif;
+  --font-display: var(--font-chakra), system-ui, sans-serif;
+  /* Long-form reading (case-study prose) */
+  --font-reading: var(--font-bai), system-ui, sans-serif;
+  /* Code only; labels and metadata use the brand face */
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Grid settings */
@@ -78,7 +80,7 @@
     @apply text-foreground bg-background scroll-smooth antialiased;
   }
   body {
-    @apply bg-background font-primary text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-clip leading-6 break-words;
+    @apply bg-background font-primary font-medium text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-clip leading-6 break-words;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }

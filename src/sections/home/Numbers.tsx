@@ -7,7 +7,7 @@ export default function Numbers() {
   return (
     <section
       aria-labelledby="nm-title"
-      data-dither="0.7"
+      data-dither="0.4"
       className="pt-10 pb-24 md:pb-36"
     >
       <div className="wrap">

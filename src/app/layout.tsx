@@ -4,14 +4,22 @@ import "@/app/globals.css";
 import NextTopLoader from "nextjs-toploader";
 import { Toaster } from "sonner";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Bai_Jamjuree, Chakra_Petch, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 
-const bricolage = Bricolage_Grotesque({
+// Chakra Petch is the brand face (display, UI, labels); Bai Jamjuree, its
+// sibling from the same foundry, sets long case-study prose. Neither is variable.
+const chakra = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-chakra",
 });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const bai = Bai_Jamjuree({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-bai",
+});
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -28,7 +36,7 @@ export const metadata: Metadata = {
     default: "Mohammad Zgoul - Software Engineer",
   },
   description:
-    "Software engineer in Amman building web platforms, mobile apps and AI-powered tools, from the database to the pixel.",
+    "Full-stack engineer in Amman building web platforms, mobile apps and the AI inside them, from the database to the pixel.",
   keywords: [
     "Mohammad Zgoul",
     "zg0ul",
@@ -54,7 +62,7 @@ export const metadata: Metadata = {
     siteName: "Mohammad Zgoul - Software Engineer",
     title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Software engineer building web platforms, mobile apps and AI-powered tools.",
+      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     images: [
       {
         url: "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
@@ -69,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Software engineer building web platforms, mobile apps and AI-powered tools.",
+      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     creator: "@zg0ul",
     images: [
       "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
@@ -99,7 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background ${bricolage.variable} ${geist.variable} ${geistMono.variable} antialiased`}
+      className={`bg-background ${chakra.variable} ${bai.variable} ${geistMono.variable} antialiased`}
       data-theme="dark"
       // Lets Next disable smooth scrolling during route changes (else pages land mid-scroll).
       data-scroll-behavior="smooth"

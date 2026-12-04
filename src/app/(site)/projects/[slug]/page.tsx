@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
         <div className="wrap relative">
           <nav
             aria-label="Breadcrumb"
-            className="hero-in text-dim mb-7 font-mono text-sm"
+            className="hero-in text-dim mb-7 text-sm"
             style={d(0)}
           >
             <Link
@@ -115,7 +115,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           >
             <h1
               id="cs-title"
-              className="font-display w-fit text-[clamp(52px,10vw,150px)] leading-[0.88] font-[750] tracking-[-0.055em]"
+              className="font-display w-fit text-[clamp(52px,10vw,150px)] leading-[0.88] font-[750] tracking-[-0.04em]"
             >
               {p.title}
               {!p.title.endsWith(".") && <span className="text-neon">.</span>}
@@ -206,8 +206,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
         </section>
       )}
 
-      <section aria-label="Case study" data-dither="0.45" className="pb-32">
-        <div className="wrap grid gap-16 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <section aria-label="Case study" data-dither="0.2" className="pb-32">
+        <div className="wrap grid grid-cols-1 gap-16 lg:grid-cols-[260px_minmax(0,1fr)]">
           {toc.length > 1 ? (
             <div className="hidden lg:block">
               <nav aria-label="On this page" className="cs-toc sticky top-28">
@@ -217,9 +217,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="text-body hover:text-foreground hover:border-neon -ml-px flex gap-3 border-l border-transparent py-2 pl-4 text-sm transition-colors"
+                        className="text-body hover:text-foreground hover:border-neon -ml-px flex gap-3 border-l border-transparent py-2 pl-4 text-[15px] transition-colors"
                       >
-                        <span className="text-dim font-mono text-xs">
+                        <span className="text-dim text-[13px] tabular-nums">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {h.title}
@@ -235,7 +235,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <div className="min-w-0">
             {toc.length > 1 && (
               <details className="cs-toc-m border-line mb-10 rounded-2xl border lg:hidden">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 font-mono text-[13px] tracking-[0.07em] text-body uppercase">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-[13px] tracking-[0.07em] text-body uppercase">
                   On this page
                   <span aria-hidden="true">+</span>
                 </summary>
@@ -246,7 +246,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                         href={`#${h.id}`}
                         className="text-body flex min-h-11 items-center gap-3 text-[15px]"
                       >
-                        <span className="text-dim font-mono text-xs">
+                        <span className="text-dim text-[13px] tabular-nums">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {h.title}
@@ -274,7 +274,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             >
               <div className="up">
                 <p className="label mb-4">Next project</p>
-                <p className="ctitle font-display text-[clamp(48px,7vw,96px)] leading-[0.9] font-[750] tracking-[-0.055em]">
+                <p className="ctitle font-display text-[clamp(48px,7vw,96px)] leading-[0.9] font-[750] tracking-[-0.04em]">
                   {next.title}
                 </p>
                 <p className="text-body mt-4.5 text-[17px]">
