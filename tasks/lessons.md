@@ -108,3 +108,71 @@
 - No Codex (or other delegates) for anything judged by eye: visual design, motion, typography, readability. Do it myself.
 - Before presenting a visual change, screenshot the previous version and the new one at the same scroll positions (desktop and phone) and compare them myself. "Passes lint/axe" says nothing about whether it looks better.
 - A fix for one complaint (contrast) must not delete the identity (the living dither). Reduce, don't remove; check the whole page, not the sampled area.
+
+## 2026-11-25: Resolve prototype: scrubbed half-states, loud background, highlighter copy
+
+**What happened:** The "Resolve" prototype scrubbed every transition with scroll, so stopping mid-scroll froze a project half-dithered. The ambient dither sat behind the content and made the text hard to read. The manifesto used a highlighter-marker effect and generic copy ("software people rely on"), which the user disliked.
+
+**Rules:**
+- Scroll should trigger a transition, which then plays to completion on a timer. Don't scrub a state change the user can freeze halfway. Continuous motion (parallax, a rotating drum) can stay scrubbed.
+- Ambient backgrounds stay out of the reading column: mask them to the edges and check contrast on the widest viewport, not just 1440.
+- No highlighter-marker effects. No generic engineer slogans: copy is factual and specific, or it is marked as a draft for the user to rewrite.
+- When the user wants "cute illustrations or animations", build them in the site's own visual language (here, dither pixels), not as clip-art.
+
+## 2026-11-26: Round 3 feedback: repetition, roles in "built", hidden head, cream read as dirty, scoped "paper"
+
+**What happened:** The name and the "web, mobile, AI" line appeared in the hero, the Hello section and the
+scene labels. Jobs (Goldentik, Maluk) sat in "Things I've built". The pinned stage scrolled the section title
+and "All projects" button away. The cream text and cream paper read as "dirty", not warm. The light section
+was a scoped block; the user wanted the whole page to change tone as it arrives (like iamsrikanth.com). The
+heading resolve eased out, so the dither lingered in a long tail.
+
+**Rules:**
+- Read the page top to bottom for repeated facts before presenting; each fact gets one home.
+- Projects and jobs are different things: "built" shows only projects.
+- A pinned stage carries its own section head (title and actions) inside the pin.
+- Neutral whites, not cream, unless the user asks for warmth.
+- "Light section" means a page-wide tone change on a fixed clock, same speed in and out, including the
+  background canvas and the nav.
+- Reveal-style easing is symmetric (ease-in-out); no long tails.
+- Before copying a reference's behaviour, read its code: Aria = Lenis (lerp 0.1, fine pointers only),
+  nav compact past 28px, pixel birds that react to the pointer.
+
+## 2026-11-26 — A summary of security controls did not teach the flow
+
+- When the user asks to be taught, trace one real request, explain what changes at each boundary, and give them a prediction exercise with feedback.
+
+## 2026-11-26: Scroll jank from a custom property on <html>
+
+**What happened:** The user felt scroll lag. A trace showed ~3s of style recalc per 3s of scrolling: a
+progress variable written to <html> every frame restyled the whole document, and the next scroll handler's
+getBoundingClientRect forced it synchronously. Lenis makes this worse, since it scrolls from the main thread.
+
+**Rules:**
+- Never write per-frame custom properties on <html>/<body>; set them on the element that reads them.
+- In scroll/rAF handlers, read all layout first, then write.
+- Use IntersectionObserver (a centre-line rootMargin) instead of measuring sections on scroll.
+- Don't animate `filter: blur` on scroll; transform and opacity only.
+- Profile with a trace on a production build, with a hardware GPU and repeat passes, before claiming smooth.
+
+## 2026-11-29 — The lesson needs to travel as one file
+
+- Inline styling, code excerpts, and essential reference material when the user wants a lesson that opens independently. Keep external reading optional.
+
+## 2026-11-29 — Verify shareable HTML against the intended host
+
+- When the user says they will open a lesson remotely, check the host’s upload contract and verify the exact HTML file. A workspace file link is local.
+
+## 2026-12-04 — A redesign dropped the animated wordmark
+
+**What happened:** The nav lost the full `<zg0ul>` wordmark and its hover collapse to `<Z>` during the Motion v2/v3 redesign; the user had to ask for it back.
+**Rules:**
+- Before replacing a brand asset or a signature interaction, list what the old one did and keep it unless the user says otherwise.
+- Check `git log -S` for the old component when the user mentions something they "already had".
+
+## 2026-12-04 — Testing against a stale production server
+
+**What happened:** `pkill -f "next start"` missed the `next-server` process, so the old server kept serving after a rebuild; chunks 500'd and it even rewrote cached HTML with stale chunk names. Some perf/tone readings came from a broken page.
+**Rules:**
+- Stop a prod server by port (`lsof -t -iTCP:PORT -sTCP:LISTEN`), rebuild, then start; confirm no 4xx/5xx on chunks before measuring.
+- Local `next start` sends HSTS + `upgrade-insecure-requests`; WebKit then forces https on localhost. Use 127.0.0.1 and strip those headers in the test harness.

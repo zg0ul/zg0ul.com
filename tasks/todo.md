@@ -1,3 +1,71 @@
+# Resolve: home page in the real site
+
+Branch: `design/resolve` (from `design/readability-v2`). Concept approved in the canvas prototype
+(https://claude.ai/artifact/WQWpGZhUmdBcJM7FJEucsQ): things start as coarse dither and resolve into focus.
+User feedback already applied: timed transitions (scroll triggers, never scrubs a half state), the reading
+column stays clear, no highlighter and no slogan copy. Work live on the branch instead of mocking first.
+
+## Plan (home first; other routes after the user reviews)
+- [x] `lib/dither.ts`: moved the existing reveal engine out of WorkIndex (shared, unchanged API). Fix: paint measures layout size, not transformed rect.
+- [x] ~~`ResolveImage`~~: not needed; the existing canvas-over-next/image reveal already does this.
+- [ ] `ResolveText` (client): the real heading stays in the DOM; a canvas overlay draws its lines as dither
+      until resolved. Hero: on load, partial dissolve past a scroll threshold. Contact: on arrival.
+- [x] `WorkStage` replaces the home WorkIndex: pinned stage, one project per screen, roles show their
+      headline number (new `headline` field on Role). Phone first: same stage, stacked.
+- [x] `Hello` section: portrait resolves, real copy, three looping `PixelScenes`. Portrait moves out of the hero.
+- [x] Experience + numbers on a "paper" section (scoped colour-token overrides, no global flip).
+- [x] `ToolDrum` (desktop only; phones get the wrapped list): 3D word wheel from `skills`, scroll-driven (continuous motion, OK to scrub).
+- [x] `ResolveHeading`: home hero (load), contact (view), /projects and /about h1. Places glyphs from
+      LetterRise .ch positions; CSS fallback reveals a load heading after 2.5s if JS stalls.
+- [x] /projects: filters kept, list is the WorkStage. Case-study body images: DitherReveal (flow layout).
+- [x] /about: awards + education on paper, award photos resolve. Skills stay the grouped list.
+- [ ] Reduced motion: every resolve shows its final state; drum is a plain list.
+- [x] Cleanup before merge: WorkIndex.tsx is unused (only its WorkRow type); move the type, delete it and its CSS.
+
+## Round 3 (2026-11-26 feedback)
+- [x] "Things I've built" shows projects only; section head (title + All projects) pinned inside the stage.
+- [x] /projects: filters pinned as the stage head; a filter change restarts at the set's first project.
+- [x] Copy: one home per fact (hero: who + what; About: how; caption: where now). Draft copy, owner to rewrite.
+- [x] Neutral whites replace the cream text family.
+- [x] Page-wide light tone (html[data-tone]) replaces the scoped "paper"; registered colour tokens
+      transition 0.7s both ways; DitherField palette tweens on the same clock; nav follows.
+- [x] Nav: full-width bar at top, compact 640px pill with a scroll hairline once scrolled (desktop).
+- [x] Lenis smooth wheel scroll (fine pointers, motion allowed); touch stays native.
+- [x] Pointer trail: five chained glows in the dither field.
+- [x] ResolveHeading easing symmetric (ease-in-out, crisp from 60%).
+- [x] Scroll motion: reveals now blur to focus; hero drifts and softens as it scrolls away (CSS scroll timeline).
+- [x] Stage pins only at min-height 600px (landscape phones get the list). Checked 1280x720, 1366x768, 768x1024, 2000x1146.
+- [x] Fix (pre-existing since pinning): cross-page /#contact landed ~3300px short because pinned stages grow the
+      page after Next scrolls; SmoothScroll re-aims at the hash after layout settles. Lenis anchors off (double-scroll).
+- [ ] DitherReveal/stage dither palette is dark-green in light tone too; consider a light palette.
+- [x] GitHub grid: fits the width (no scrollbar), phones show the last 26 weeks, own panel, calmer dither.
+- [x] Scroll perf (prod build, Chromium, traced): --p moved off <html> onto the two progress bars; --fill onto the
+      active tick; DitherField uses an IntersectionObserver centre line instead of per-scroll rect reads; cursor
+      hit-test throttled to rAF; no blur on the hero exit or drum words. 4x CPU throttle, frames >25ms:
+      tone 95->42, hero 174->73, stage 79->32, drum 200->32; style recalc ~3000ms -> ~300-700ms per segment.
+      M3 GPU, unthrottled, warm: 60fps everywhere; tone flip drops ~4 frames; first view of an image costs one
+      200-500ms GPU raster (decode), once.
+- [ ] DitherField `boost` still a per-frame lerp (faster on 120Hz); move to a timed tween if it bothers.
+- [ ] Reduced-motion pass; WorkIndex cleanup.
+
+## Verify
+Round 3: tsc + lint clean, prod build of a copy passes. Chromium 1440, WebKit 390x844 and 375x667:
+pinned head visible, panels fit, no overflow; tone flips at the light block and back after it; filter
+switch lands on the first project; Lenis glide confirmed (wheel 600px eases over ~600ms); /about and a case page fine.
+Slice 1 (WorkStage), 2026-11-25: tsc + lint clean. Dev :3123, analytics blocked. Chromium 1440/1920 and
+WebKit 390: stopped 45% into each slot for 1.5s, every panel settled (no half states); no overflow at 390.
+Reveal timeline checked with instant scroll: dither, dissolve, crisp by ~800ms, no crisp flash.
+Slice 2 (hello, paper, drum): tsc + lint clean. Prod build of a copy passes (exit 0). Click lag: dev 0.8–2.4s
+(on-demand render, no prefetch) vs prod build 100–230ms; dev-only. Fixed: DitherReveal measured its
+display:none canvas (rect 0) and skipped; now measures the wrapper and arms unless half visible on load.
+Phone drum left screens empty: disabled below 1024px. No overflow at 390 WebKit.
+Slice 3 (all pages): tsc + lint clean, prod build of a copy exit 0. Chromium 1440 + WebKit 390 on /, /projects,
+/projects/searchable-images, /about: no overflow, no console errors. Fixed: load fallback fired early per
+letter (inline animation-delay beat the stylesheet; now !important); lazy flow images arm after load.
+- [x] lint + build
+- [ ] Before/after screenshots vs `design/readability-v2` at 1440/1920 Chromium and 390 WebKit, analytics routes blocked
+- [ ] No console errors, no horizontal overflow at 390, reduced-motion pass
+
 # Interactive portfolio research — 2026-11-17
 
 Scope: research and proposal only; preserve the existing working changes, content, routes, CMS, and security. No redesign implementation or git mutations.
@@ -93,7 +161,7 @@ Order (user): redesign first, then security, then admin restyle. Commit per phas
 - [x] Lint fully clean (0 errors, 0 warnings); admin security 29/29; axe clean; CLS 0
 
 ## Content to confirm (user, later; design comes first)
-- [ ] Orange Summer Challenge: 2022 (photo banner) or Aug 2023 (`awards-data.ts`)?
+- [x] Orange Summer Challenge: 2022 (user confirmed; site already says 2022)
 - [ ] Maluk users: ~260 or ~286?
 - [ ] Add Maluk to projects DB (screenshots allowed?)
 - [x] Contact: keep the contact form (existing `/api/contact`) + mailto link
@@ -113,7 +181,7 @@ Branch: `perf-and-palette-sweep`. Direction: evolve palette, perf first, verify 
 - Big empty vertical gaps mid-page (Experience/Approach) from scroll-gated opacity:0 content.
 
 ## Phase 1 — Perf (do first)
-- [ ] Standardize on pnpm; delete stale `package-lock.json`
+- [x] Standardize on pnpm; delete stale `package-lock.json` (already gone)
 - [ ] Remove 12 dead deps
 - [ ] Fix hero FCP: above-the-fold text visible in SSR, animate as enhancement on mount (not scroll-gated)
 - [ ] Fix `--font-primary` so intended font actually loads
@@ -248,3 +316,36 @@ Phone testing: `DEV_ORIGINS=<lan-ip> pnpm dev -H 0.0.0.0` then open http://<lan-
 ## Open questions (defaults in brackets)
 - Goldentik/Maluk as rows in the home work list [yes, as in the prototype]
 - Keep the contact form below the email [yes]
+
+## Pre-deploy audit (2026-12-03)
+Type is now Chakra Petch (UI) + Bai Jamjuree (case prose); bright dither tier gated off reading sections.
+- [x] Nav logo: restore the full `<zg0ul>` wordmark; hover collapses it to `<Z>` (g0ul fades, right bracket slides in). CSS only, no motion lib.
+- [x] Layout sweep: /, /projects, /projects/[slug], /about, /resume, 404 at 320, 375, 414, 768, 1024, 1280, 1440, 1920; check overflow, clipping, overlaps.
+- [x] Text scaling: browser font size 20px and 200% zoom (WCAG 1.4.4 / 1.4.10 reflow at 320 CSS px).
+- [x] Motion perf: production build, trace scroll + intro; only transform/opacity animate on scroll; rAF loops pause when hidden; cross-browser risks (Safari/Firefox) reviewed in code.
+- [x] A11y: axe scan per route; keyboard path (skip link, nav, phone menu, work stage, filters, contact form); focus visible; reduced motion final states; alt text; form labels and errors; heading order; landmarks.
+- [x] Verification: lint, tsc, build; record results here.
+
+Results (2026-12-04, prod build, Playwright Chromium 159 + WebKit 27.2, headless):
+- axe: 0 violations on /, /projects, /projects/searchable-images, /about, /resume, 404 (one decorative drum word flagged; drum is aria-hidden with an sr-only list).
+- Layout 320–1920 both engines: fixed nav overflow <360px (shows <Z>), /about + case grids (min-content tracks), GPA row; remaining flags are intentional bleeds.
+- Keyboard: work stage panels were visibility:hidden, so Tab skipped projects 2..n; now pointer-events only, all reachable, focus scrolls slot into view.
+- Reduced motion: all content visible (collapsed experience panels are inert by design).
+- Perf: intro p95 12–17ms both engines; scroll p95 12–17ms except WebKit /about: tone transition (11 registered colour props on <html>) p95 29ms vs 13ms without. Open: user decision.
+- lint, tsc, build pass. No test suite.
+- 2026-12-04 follow-up (user: toolbox looks bad, text still on busy background at tablet width):
+  - Toolbox fallback (phones/tablets/reduced motion) is now .tag-style pills, not 44px display words.
+  - Dither rule: field frames content, never sits under reading text. Reading sections 0.15–0.3, heroes/contact ≥1;
+    bright tier only at ≥0.85; shader drops the faint uniform dot floor (step(d,f-.06)); light-band dots lightened.
+  - Checked at 700px and 1440px in Chromium (dev server). Not re-run in WebKit.
+- 2026-12-04 round 3:
+  - Toolbox: 3D wheel on every width with motion allowed (min-height 560px); stacked under the heading below 1024px.
+  - Touch no longer drives the pointer glow (every scroll gesture lit the field under the finger).
+  - Tone switch: canvas fades the ground; all CSS tokens swap at the 0.35s midpoint. Measured: text and ground
+    crossed at rgb(130) mid-fade; WebKit p95 29ms -> 13ms. Visual check of the swap still needs the user's eyes.
+  - Knowledge base: Projects/Portfolio.md update proposed (zg0ul/zg0ul-notes#28).
+- 2026-12-04 round 4:
+  - Tone switch is now a 0.6s fade through the ground: canvas fades the ground, content dips to 10% opacity, tokens swap at 0.3s.
+    Measured (tone switches only, 6 each): WebKit slow frames >20ms: full token fade 80, dip 8, no transition 8. Chromium ~0 all.
+  - Design system exported to docs/design-system/ (README.md + tokens.json) as source of truth; AGENTS.md points to it.
+  - Content: hero/meta positioning, Maluk AI coach + fine-tuning + IAP, GITEX (1st Jordan round, 2nd finals), skills regrouped (no BLoC, no AWS).
