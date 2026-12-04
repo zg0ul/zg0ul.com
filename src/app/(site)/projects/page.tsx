@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageSocial } from "@/lib/og/meta";
+import { pageMeta } from "@/lib/og/meta";
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
 import ProjectBrowser from "@/components/site/ProjectBrowser";
@@ -10,11 +10,7 @@ export const revalidate = 300;
 const description =
   "Mobile apps, web platforms, AI tools and hardware by Mohammad Zgoul: personal builds, internship work and competition entries.";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description,
-  ...pageSocial("Projects", description, "/projects"),
-};
+export const metadata: Metadata = pageMeta("Projects", description, "/projects");
 
 export default async function ProjectsPage() {
   const projects = (await getProjects()).map(toCard);

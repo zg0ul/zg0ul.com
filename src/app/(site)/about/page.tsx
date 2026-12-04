@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageSocial } from "@/lib/og/meta";
+import { pageMeta } from "@/lib/og/meta";
 import Image from "next/image";
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
@@ -8,6 +8,8 @@ import CtaBand from "@/components/site/CtaBand";
 import Tilt from "@/components/site/Tilt";
 import Contributions from "@/components/site/Contributions";
 import DitherReveal from "@/components/site/DitherReveal";
+import JsonLd from "@/components/site/JsonLd";
+import { profilePageGraph } from "@/lib/seo/jsonld";
 import {
   awards,
   community,
@@ -18,19 +20,16 @@ import {
 import portrait from "../../../../public/assets/images/portrait.jpeg";
 
 const description =
-  "Mohammad Zgoul, software engineer in Amman: full-stack web, mobile apps and applied AI. Experience, awards, education and tools.";
+  "Mohammad Zgoul (zg0ul), full-stack engineer in Amman, Jordan: web platforms, mobile apps and applied AI. Experience, awards, education and tools.";
 
-export const metadata: Metadata = {
-  title: "About",
-  description,
-  ...pageSocial("About", description, "/about"),
-};
+export const metadata: Metadata = pageMeta("About", description, "/about");
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={profilePageGraph()} />
       <section
         aria-labelledby="ab-title"
         data-dither="1"
@@ -58,20 +57,23 @@ export default function AboutPage() {
               style={d(1.1)}
             >
               <p>
-                I&apos;m a software engineer in Amman. Today I work across the
-                stack of a multi-tenant e-commerce platform at{" "}
+                I&apos;m Mohammad Zgoul (zg0ul online), a full-stack engineer in
+                Amman, Jordan. Since May 2026 I&apos;ve worked across the stack
+                of a multi-tenant e-commerce platform at{" "}
                 <span className="text-foreground">Goldentik</span>: Next.js and
                 React in front, NestJS and PostgreSQL behind.
               </p>
               <p>
-                Before that I was the only mobile developer on a fintech app,
-                trained vision models on aerial imagery, and built tools that
-                turn plain questions into spatial queries.
+                Before that I spent a year as the only mobile developer at
+                Maluk, a fintech app, and interned as an AI engineer at SAGER,
+                where I trained vision models and built tools that turn plain
+                questions into spatial queries.
               </p>
               <p>
-                I taught myself programming during my degree at the Hashemite
-                University. Outside work I tinker with self-hosting, automation,
-                and whatever side project is currently winning.
+                I taught myself programming during my B.Sc. in Mechatronics
+                Engineering at the Hashemite University (2020–2025). Outside
+                work I tinker with self-hosting, automation, and whatever side
+                project is currently winning.
               </p>
             </div>
           </div>

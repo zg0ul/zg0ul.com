@@ -29,10 +29,6 @@
     display: inline-block;
     white-space: nowrap;
     perspective: 700px;
-    margin-right: 0.24em;
-  }
-  .w:last-child {
-    margin-right: 0;
   }
   .ch {
     display: inline-block;

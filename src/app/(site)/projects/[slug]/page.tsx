@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudy, { outline } from "@/components/site/CaseStudy";
+import { pageMeta } from "@/lib/og/meta";
+import JsonLd from "@/components/site/JsonLd";
+import { projectGraph } from "@/lib/seo/jsonld";
 import ProjectTracker from "@/components/projects/ProjectTracker";
 import {
   getProject,
@@ -29,27 +32,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProject(slug);
-  if (!p) return { title: "Project not found" };
+  if (!p) return { title: "Project not found", robots: { index: false } };
   const image = p.featured_image
     ? [`${p.featured_image}?width=1200&height=630&resize=cover&format=webp`]
     : undefined;
-  return {
-    title: p.title,
-    description: p.short_description,
-    alternates: { canonical: `https://zg0ul.com/projects/${p.slug}` },
-    openGraph: {
-      title: p.title,
-      description: p.short_description,
-      url: `https://zg0ul.com/projects/${p.slug}`,
-      images: image,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: p.title,
-      description: p.short_description,
-      images: image,
-    },
-  };
+  return pageMeta(p.title, p.short_description, `/projects/${p.slug}`, image);
 }
 
 const fmt = (d: string | null) =>
@@ -80,6 +67,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <>
+      <JsonLd data={projectGraph(p)} />
       <ProjectTracker project={{ slug: p.slug, title: p.title }} />
 
       <section

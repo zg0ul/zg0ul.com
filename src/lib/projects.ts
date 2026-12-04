@@ -21,6 +21,7 @@ export interface Project {
   start_date: string | null;
   end_date: string | null;
   created_at: string;
+  updated_at: string | null;
 }
 
 const publicClient = () =>

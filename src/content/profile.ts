@@ -5,6 +5,14 @@ export const contact = {
   email: "mohammad@zg0ul.com",
   github: "https://github.com/zg0ul",
   linkedin: "https://linkedin.com/in/zg0ul",
+  /** Every public profile, for structured data (sameAs). */
+  profiles: [
+    "https://github.com/zg0ul",
+    "https://www.linkedin.com/in/zg0ul",
+    "https://x.com/zg0ul",
+    "https://www.youtube.com/@zg0ul",
+    "https://www.instagram.com/zg0ul",
+  ],
   resumePdf: "/assets/pdf/zg0ul_Resume_Full.pdf",
   location: "Amman, Jordan",
 };
