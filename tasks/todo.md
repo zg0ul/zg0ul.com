@@ -379,3 +379,16 @@ Decision (user): Node 24 via the repo Dockerfile; minors in one batch, majors on
 - [ ] motion 15, sharp 0.35, prettier-plugin-tailwindcss 0.8
 - [ ] eslint 10: supported by eslint-config-next >=16.4 (Next docs, config/eslint.md); some plugin peer warnings
 - [ ] Hold: typescript 7 (check Next support first)
+
+## SEO / AEO / GEO and discoverability (2026-12-04)
+Branch `feat/seo-discoverability`, on top of `feat/og-images` (PR #6). Uncommitted. Decisions: D1 allow training bots; D3 HTML résumé; D5 site email mohammad@zg0ul.com; D6 owner un-features toy projects in admin (no code); D7 no Fanak content; D8 SAGER, Goldentik; D9 all five profiles in sameAs.
+- [x] A. Per-page canonical via `pageMeta()`, no root canonical; 404 has one `noindex` and no canonical; sitemap drops /awards and fake lastModified; title `%s · Mohammad Zgoul`; keywords removed; robots.ts drops `Host`, disallows /admin, /api/; LetterRise uses real spaces (space 0.272em − 0.04em tracking ≈ old 0.24em margin)
+- [x] B. JSON-LD (`src/lib/seo/jsonld.ts`): WebSite + Person on every page, ProfilePage on /about, CreativeWork + BreadcrumbList on projects
+- [x] C. /resume: previews regenerated (they still showed the old CV). Text résumé built then reverted: the PDF is indexed on its own and home/about already carry the same text in HTML
+- [x] D. About intro: name, alias, dates, Maluk/SAGER named, degree + years
+- [x] E. llms.txt route (experimental), robots policy documented
+- [ ] F. Owner: un-feature toy projects in admin; lengthen Wall-Crawler short_description (37 chars)
+- [x] G. axe 0 violations (6 routes × 2 widths). Lighthouse mobile SEO 100; perf no TBT regression vs live
+- [x] H. `pnpm seo:check` passes (12 URLs), 1 warning
+- [x] I. docs/discoverability.md
+- [ ] Owner: Coolify www → apex redirect (D2); Search Console + Bing Webmaster
