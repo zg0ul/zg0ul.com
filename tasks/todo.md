@@ -362,11 +362,14 @@ Decision (user): Node 24 via the repo Dockerfile; minors in one batch, majors on
 - [x] Verify: built with NO secrets + no .env (dockerignored); ran with runtime env: /, /about, /projects,
       /projects/wallcrawler, /resume, robots, sitemap, /api/health, /api/projects all 200; /_next/image -> webp
       (sharp OK on musl despite pnpm 10 skipping its install script). Node v24.23.0, image 371MB.
-- [ ] Coolify (user): build pack -> Dockerfile, port 3000, delete NIXPACKS_NODE_VERSION,
+- [x] Coolify (user): build pack -> Dockerfile, port 3000, delete NIXPACKS_NODE_VERSION,
       untick "Available at Buildtime" on the 5 secrets; healthcheck /api/health
+      Deployed 2026-12-04 (PR #4, 6bd7b1f): node:24-alpine, no SecretsUsedInArgOrEnv, no supabase Node warning.
+      Healthcheck NOT yet enabled in that deploy (rolling update did not wait on health).
 
 ## Phase 1: in-range bumps (`pnpm update`)
-- [ ] next 16.5, react 19.3, supabase-js, tailwind, etc. Verify: tsc, lint, build
+- [x] next 16.5, react 19.3, supabase-js 2.120, tailwind 4.3.5, radix-slot 1.5, prettier 3.10. tsc/lint/build clean.
+      lenis stays pinned at 1.3.11 (exact pin, scroll fixes depend on it).
 
 ## Phase 2: majors, one commit each, verify after each
 - [ ] eslint-config-next 16 (match next; native flat config, drop FlatCompat)
@@ -374,4 +377,5 @@ Decision (user): Node 24 via the repo Dockerfile; minors in one batch, majors on
 - [ ] @supabase/ssr 0.12, resend 6, recharts 3 (one file each)
 - [ ] lucide-react 1.x (31 files; check removed/renamed icons)
 - [ ] motion 15, sharp 0.35, prettier-plugin-tailwindcss 0.8
-- [ ] Hold unless supported: eslint 10, typescript 7 (check Next 16 support first)
+- [ ] eslint 10: supported by eslint-config-next >=16.4 (Next docs, config/eslint.md); some plugin peer warnings
+- [ ] Hold: typescript 7 (check Next support first)
