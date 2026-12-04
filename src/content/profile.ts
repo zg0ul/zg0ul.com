@@ -54,18 +54,20 @@ export const experience: Role[] = [
     meta: "Fintech",
     period: "May 2025 — May 2026",
     short:
-      "Sole mobile developer. Rebuilt the Flutter app and production moved to it. Wrote ~28% of the NestJS backend.",
+      "Sole mobile developer. Rebuilt the Flutter app, shipped its AI financial coach end to end, and wrote ~28% of the NestJS backend.",
     bullets: [
       "Sole mobile developer; rebuilt the entire Flutter app from scratch with Riverpod 3 code generation and Clean Architecture, and production moved to the rebuild.",
-      "Delivered 54+ screens across 15 feature modules on a custom design system (~122K lines of Dart).",
-      "Wrote ~28% of the NestJS backend, including 169 REST endpoints for core fintech operations.",
-      "Built the React/Refine admin panel for internal operations and user management.",
-      "Shipped a bilingual (Arabic/English) UI, push notifications, multi-account budgeting and an AI financial chat to ~286 users.",
+      "Delivered 54+ screens across 18 feature modules on a custom design system (~122K lines of Dart).",
+      "Shipped the in-app AI financial coach end to end: the chat UI with suggested actions and in-chat deep links, the NestJS tool endpoints an n8n LangChain agent calls back into, and chatbot analytics in the admin panel.",
+      "Fine-tuned OpenAI models on a bilingual (Arabic/English) tool-use dataset I built (four iterations, up to 248 conversations), comparing cheaper fine-tuned models against larger base models on accuracy and cost.",
+      "Wrote ~28% of the NestJS backend, including 169 REST endpoints for core fintech operations, Bull/Redis queues for email and push, and Apple in-app purchase validation with idempotent replay protection.",
+      "Integrated subscriptions in Flutter (StoreKit 2, pending states, paywall) and built the React/Refine admin panel for internal operations.",
+      "Shipped a bilingual right-to-left UI, push notifications and multi-account budgeting to ~286 users.",
     ],
-    stack: ["Flutter", "Dart", "Riverpod", "NestJS", "React", "Firebase"],
+    stack: ["Flutter", "Dart", "Riverpod", "NestJS", "Redis", "OpenAI", "n8n"],
     highlights: [
       "Sole mobile developer; rebuilt the Flutter app",
-      "54+ screens across 15 feature modules",
+      "Shipped the AI financial coach, down to fine-tuning",
       "169 REST endpoints in the NestJS backend",
     ],
   },
@@ -111,11 +113,11 @@ export interface Award {
 export const awards: Award[] = [
   {
     place: "2nd",
-    title: "IEEE R8 pitching competition",
+    title: "IEEE R8 Entrepreneurship competition",
     where: "GITEX Global, Dubai · Oct 2023",
-    short: "IEEE R8 pitching, GITEX 2023",
+    short: "IEEE R8 Entrepreneurship, GITEX 2023",
     description:
-      "Pitched SimTrAI, an AI-driven solution, against teams from across Europe, the Middle East and Africa at the IEEE Region 8 Entrepreneurship pitching competition.",
+      "SimTrAI, an AI virtual fitting room that helps shoppers pick the right size across brands. We won 1st place in the Jordan round, which qualified us for the Region 8 finals at GITEX Dubai, where we placed 2nd against teams from across Europe, the Middle East and Africa.",
     image: {
       src: "/assets/images/awards/GITEX2.jpg",
       width: 4032,
@@ -210,26 +212,25 @@ export const principles = [
 
 export const skills = [
   {
+    group: "Frontend",
+    items: ["Next.js", "React", "TypeScript", "Tailwind"],
+  },
+  {
+    group: "Backend",
+    items: ["NestJS", "Fastify", "PostgreSQL", "Redis", "Drizzle", "Zod", "PostGIS"],
+  },
+  {
     group: "Mobile",
-    items: [
-      "Flutter",
-      "Dart",
-      "Riverpod",
-      "BLoC",
-      "Firebase",
-    ],
+    // React Native/Expo: own project (Fanak), not professional production work
+    items: ["Flutter", "Dart", "Riverpod", "Firebase", "React Native", "Expo"],
   },
   {
-    group: "Web",
-    items: ["Next.js", "React", "TypeScript", "Tailwind", "NestJS", "Supabase"],
-  },
-  {
-    group: "AI & data",
-    items: ["Python", "PyTorch", "TensorFlow", "YOLO", "OpenCV", "Gemini"],
+    group: "AI",
+    items: ["OpenAI", "LLM tool calling", "Gemini", "Python", "YOLO", "OpenCV", "PyTorch"],
   },
   {
     group: "Infra",
-    items: ["Docker", "Coolify", "PostgreSQL", "PostGIS", "n8n", "Node-RED"],
+    items: ["Docker", "GitHub Actions", "Coolify", "n8n", "Supabase"],
   },
   {
     group: "Hardware",
@@ -239,6 +240,7 @@ export const skills = [
       "PIC assembly",
       "MATLAB/Simulink",
       "Fusion 360",
+      "Node-RED",
     ],
   },
 ];
@@ -248,5 +250,11 @@ export const numbers = [
   { value: 227, label: "feature PRs merged in six months", source: "Goldentik" },
   { value: 169, label: "REST endpoints for core fintech operations", source: "Maluk" },
   { value: 54, suffix: "+", label: "screens shipped in the Flutter rebuild", source: "Maluk" },
-  { value: 3, suffix: "×", label: "competition podiums, including 2nd at IEEE R8, GITEX 2023", source: "Awards" },
+  { value: 3, suffix: "×", label: "first places, including the IEEE R8 Jordan round before 2nd at the GITEX finals", source: "Awards" },
 ];
+
+/** Home "hello" section. Plain facts; the owner rewrites this in their own voice. */
+export const intro = {
+  title: "I work across the whole stack.",
+  body: "Database, API, screen and release, usually end to end. Right now that's a multi-tenant commerce platform at Goldentik. Before that I was Maluk's only mobile developer: I rebuilt their app and shipped its AI coach, down to fine-tuning the model. On my own time I'm building Fanak, a personal finance app, from the Postgres schema to the iOS App Intent.",
+};
