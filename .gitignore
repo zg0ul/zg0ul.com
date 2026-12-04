@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private working notes
+/MISSION.md
+/RESOURCES.md
+/lessons/
+/reference/
+/assets/portrait-brand/
+/assets/lesson.css
