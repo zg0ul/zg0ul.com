@@ -62,7 +62,7 @@ export const experience: Role[] = [
       "Fine-tuned OpenAI models on a bilingual (Arabic/English) tool-use dataset I built (four iterations, up to 248 conversations), comparing cheaper fine-tuned models against larger base models on accuracy and cost.",
       "Wrote ~28% of the NestJS backend, including 169 REST endpoints for core fintech operations, Bull/Redis queues for email and push, and Apple in-app purchase validation with idempotent replay protection.",
       "Integrated subscriptions in Flutter (StoreKit 2, pending states, paywall) and built the React/Refine admin panel for internal operations.",
-      "Shipped a bilingual right-to-left UI, push notifications and multi-account budgeting to ~286 users.",
+      "Shipped a bilingual right-to-left UI, push notifications and multi-account budgeting to 260+ active users.",
     ],
     stack: ["Flutter", "Dart", "Riverpod", "NestJS", "Redis", "OpenAI", "n8n"],
     highlights: [
