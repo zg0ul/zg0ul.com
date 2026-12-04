@@ -143,17 +143,9 @@ class EnhancedAnalyticsClient {
 
   private async getLocationData() {
     try {
-      // Using a free IP geolocation service
-      const response = await fetch("https://ipapi.co/json/");
-      if (response.ok) {
-        const data = await response.json();
-        return {
-          country: data.country_name,
-          city: data.city,
-          region: data.region,
-          timezone: data.timezone,
-        };
-      }
+      // Resolved server-side, so the visitor's browser never calls a third party.
+      const response = await fetch("/api/location");
+      if (response.ok) return await response.json();
     } catch (error) {
       console.warn("Failed to get location data:", error);
     }
@@ -492,7 +484,7 @@ class EnhancedAnalyticsClient {
         domain,
         link_text: linkText,
       });
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       this.trackEvent("external_link_click", {
         url,

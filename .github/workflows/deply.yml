@@ -88,10 +88,10 @@ jobs:
               -e RESEND_API_KEY="${{ secrets.RESEND_API_KEY }}" \
               -e EMAIL_FROM_DOMAIN="${{ secrets.EMAIL_FROM_DOMAIN }}" \
               -e EMAIL_TO="${{ secrets.EMAIL_TO }}" \
-              -e ADMIN_SECRET_KEY="${{ secrets.ADMIN_SECRET_KEY }}" \
-              -e ADMIN_SESSION_TOKEN="${{ secrets.ADMIN_SESSION_TOKEN }}" \
-              -e ADMIN_PATH="${{ secrets.ADMIN_PATH }}" \
-              -e NEXT_PUBLIC_DASHBOARD_SECRET="${{ secrets.NEXT_PUBLIC_DASHBOARD_SECRET }}" \
+              -e ADMIN_EMAIL="${{ secrets.ADMIN_EMAIL }}" \
+              -e ADMIN_PASSWORD_HASH="${{ secrets.ADMIN_PASSWORD_HASH }}" \
+              -e ADMIN_TOTP_SECRET="${{ secrets.ADMIN_TOTP_SECRET }}" \
+              -e ADMIN_SESSION_SECRET="${{ secrets.ADMIN_SESSION_SECRET }}" \
               ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
       - name: Health Check & Nginx Reload

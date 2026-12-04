@@ -191,13 +191,13 @@ const PERIOD_OPTIONS = [
 ];
 
 const COLORS = [
-  "#86D562",
+  "#74c56b",
   "#B3E59C",
   "#CBEDBB",
   "#90A3BC",
   "#748CAB",
   "#4A5769",
-  "#86D562",
+  "#74c56b",
 ];
 
 export default function EnhancedAnalyticsDashboard() {
@@ -239,6 +239,7 @@ export default function EnhancedAnalyticsDashboard() {
     }, 60000); // Refresh every minute for 24h view
 
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetchAnalytics reads the current period; refetch only when it changes
   }, [period]);
 
   const handlePeriodChange = (newPeriod: string) => {
@@ -367,7 +368,7 @@ export default function EnhancedAnalyticsDashboard() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-foreground text-3xl font-bold">
+          <h1 className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
             Enhanced Analytics Dashboard
           </h1>
           <p className="text-navy-300 mt-1 text-sm">
@@ -546,8 +547,8 @@ export default function EnhancedAnalyticsDashboard() {
                     type="monotone"
                     dataKey="views"
                     stackId="1"
-                    stroke="#86D562"
-                    fill="#86D562"
+                    stroke="#74c56b"
+                    fill="#74c56b"
                     fillOpacity={0.6}
                   />
                   <Area
@@ -582,7 +583,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="views" fill="#86D562" />
+                  <Bar dataKey="views" fill="#74c56b" />
                 </BarChart>
               </ResponsiveContainer>
             </AnimatedCard>
@@ -1267,7 +1268,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="sessions" fill="#86D562" />
+                  <Bar dataKey="sessions" fill="#74c56b" />
                 </BarChart>
               </ResponsiveContainer>
             </AnimatedCard>
@@ -1287,7 +1288,7 @@ export default function EnhancedAnalyticsDashboard() {
                       color: "#f0ebd8",
                     }}
                   />
-                  <Bar dataKey="views" fill="#86D562" />
+                  <Bar dataKey="views" fill="#74c56b" />
                   <Bar dataKey="visitors" fill="#B3E59C" />
                 </BarChart>
               </ResponsiveContainer>

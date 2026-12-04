@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
           
           <!-- Header -->
-          <div style="background: linear-gradient(135deg, #86D562 0%, #b3e59c 100%); color: black; padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
+          <div style="background: linear-gradient(135deg, #74c56b 0%, #b3e59c 100%); color: black; padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
             <h1 style="margin: 0; font-size: 24px; font-weight: 600;">📧 New Portfolio Message</h1>
             <p style="margin: 10px 0 0 0; opacity: 0.9;">Someone reached out through zg0ul.com</p>
           </div>
@@ -163,11 +163,11 @@ export async function POST(request: NextRequest) {
           <div style="background: #ffffff; border: 1px solid #e5e7eb; border-top: none; padding: 30px; border-radius: 0 0 12px 12px;">
             
             <!-- Sender Info -->
-            <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #86D562; margin-bottom: 25px;">
+            <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #74c56b; margin-bottom: 25px;">
               <h2 style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px;">Contact Details</h2>
               <div style="display: grid; gap: 8px;">
                 <p style="margin: 0;"><strong style="color: #374151;">Name:</strong> <span style="color: #6b7280;">${name}</span></p>
-                <p style="margin: 0;"><strong style="color: #374151;">Email:</strong> <a href="mailto:${email}" style="color: #86D562; text-decoration: none;">${email}</a></p>
+                <p style="margin: 0;"><strong style="color: #374151;">Email:</strong> <a href="mailto:${email}" style="color: #74c56b; text-decoration: none;">${email}</a></p>
                 <p style="margin: 0;"><strong style="color: #374151;">Received:</strong> <span style="color: #6b7280;">${timestamp}</span></p>
               </div>
             </div>
@@ -185,7 +185,7 @@ export async function POST(request: NextRequest) {
               <h4 style="margin: 0 0 15px 0; color: #1e40af;">Quick Actions</h4>
               <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
                 <a href="mailto:${email}?subject=Re: Portfolio Contact&body=Hi ${name},%0D%0A%0D%0AThank you for reaching out through my portfolio!" 
-                   style="background: #86D562; color: black; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: 500; display: inline-block;">
+                   style="background: #74c56b; color: black; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: 500; display: inline-block;">
                   📧 Reply to ${name}
                 </a>
                 <a href="mailto:${email}" 
@@ -200,7 +200,7 @@ export async function POST(request: NextRequest) {
           <div style="text-align: center; margin-top: 30px; padding: 20px; color: #6b7280; font-size: 14px;">
             <p style="margin: 0;">This message was sent from your portfolio contact form</p>
             <p style="margin: 5px 0 0 0;">
-              <a href="https://zg0ul.com" style="color: #86D562; text-decoration: none;">zg0ul.com</a> • 
+              <a href="https://zg0ul.com" style="color: #74c56b; text-decoration: none;">zg0ul.com</a> • 
               Portfolio by Mohammad Zgoul
             </p>
           </div>

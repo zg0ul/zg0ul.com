@@ -1,0 +1,376 @@
+<title>zg0ul Background Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one fixed full-bleed background canvas; the Motion v2 hero and a work list scroll over it; a floating dock switches the background. Single dark look, by choice (Motion v2 is dark-only). */
+:root{
+  --ground:#0a0b0f; --surface:#111319; --ink:#f0ebd8; --ink-2:#c9c5b5; --ink-3:#8d8a7f; --accent:#74c56b; --rule:#24262d;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Geist",system-ui,-apple-system,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
+  color-scheme:dark;
+}
+html,body{background:var(--ground);color:var(--ink)}
+body{font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+
+#bg{position:fixed;inset:0;z-index:0;opacity:var(--bg-o,1);transition:opacity .5s ease}
+#bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bg canvas.px{image-rendering:pixelated}
+
+.page{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-bottom:220px}
+nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 15px var(--mono)}
+.mark img{width:28px;height:28px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--ink-2)}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--ink)}
+
+.hero{position:relative;padding-block:14vh 16vh;max-width:760px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:rgba(17,19,25,.6);font-size:14px;color:var(--ink-2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{font:700 clamp(54px,10vw,148px)/.92 var(--display);letter-spacing:-.035em;margin:28px 0 0;text-wrap:balance}
+h1 b{color:var(--accent)}
+.lede{max-width:36ch;margin:32px 0 0;font-size:21px;line-height:1.5;color:var(--ink-2)}
+.lede strong{color:var(--ink);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--rule);background:rgba(10,11,15,.55);text-decoration:none;font:500 16px var(--body)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+
+.work{padding-top:6vh}
+.work h2{font:700 clamp(34px,5vw,60px)/1 var(--display);letter-spacing:-.025em;margin:12px 0 32px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:24px 0;border-top:1px solid var(--rule);text-decoration:none}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .name{font:500 clamp(24px,3vw,40px)/1.15 var(--display);letter-spacing:-.02em}
+.row .what{color:var(--ink-2);font-size:15px;text-align:right}
+
+.dock{position:fixed;z-index:5;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(500px,calc(100% - 32px));display:grid;gap:10px}
+.info{background:rgba(17,19,25,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.info h3{margin:0 0 4px;font:500 15px var(--body);color:var(--ink)}
+.info p{margin:0}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:8px 0 0}
+.info dt{font:500 11px/1.9 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.info dd{margin:0}
+.info .note{margin-top:6px;color:var(--accent)}
+.switch{display:flex;gap:4px;padding:5px;background:rgba(17,19,25,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);border-radius:999px}
+.switch button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px var(--body);cursor:pointer;white-space:nowrap}
+.switch button span{font:500 11px var(--mono);color:var(--ink-3);margin-right:6px}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.switch button[aria-pressed="true"] span{color:var(--ground)}
+.switch .pause{flex:0 0 auto;padding:0 16px;border-left:1px solid var(--rule);border-radius:0 999px 999px 0}
+
+@media (max-width:640px){
+  .dock{right:auto;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  nav ul{gap:16px;font-size:14px}
+  nav ul li:nth-child(3){display:none}
+  .hero{padding-block:7vh 10vh}
+  .lede{font-size:18px}
+  .row{grid-template-columns:32px minmax(0,1fr)}
+  .row .what{grid-column:2;text-align:left}
+  .switch button{font-size:13px}
+  .switch button span{display:none}
+  .switch .pause{padding:0 12px}
+  .info dl,.info #i-desc{display:none}
+  .info{padding:10px 16px}
+}
+</style>
+
+<div id="bg" aria-hidden="true"></div>
+
+<div class="page">
+  <nav aria-label="Main">
+    <a class="mark" href="#top"><img alt="" src="data:image/png;base64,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">zg0ul</a>
+    <ul><li><a href="#work">Work</a></li><li><a href="#work">About</a></li><li><a href="#work">Résumé</a></li></ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <span class="pill"><i></i>Full-stack engineer at Goldentik</span>
+    <h1>Mohammad Zgoul<b>.</b></h1>
+    <p class="lede">Software engineer from Amman. I build <strong>web platforms</strong>, <strong>mobile apps</strong> and <strong>AI-powered tools</strong>.</p>
+    <div class="actions"><a class="btn primary" href="#work">See my work →</a><a class="btn" href="#work">Download résumé</a></div>
+  </header>
+
+  <section class="work" id="work" aria-labelledby="work-h">
+    <p class="mono">Selected work</p>
+    <h2 id="work-h">Things I've shipped</h2>
+    <a class="row" href="#work"><span class="mono">01</span><span class="name">Goldentik</span><span class="what">Multi-tenant commerce platform · 2026</span></a>
+    <a class="row" href="#work"><span class="mono">02</span><span class="name">Maluk</span><span class="what">Fintech app, Flutter rebuild · 2025</span></a>
+    <a class="row" href="#work"><span class="mono">03</span><span class="name">Searchable Images</span><span class="what">AI image tagging and search · 2025</span></a>
+    <a class="row" href="#work"><span class="mono">04</span><span class="name">Trivioso</span><span class="what">Flutter quiz app · 2024</span></a>
+  </section>
+</div>
+
+<div class="dock">
+  <div class="info" aria-live="polite">
+    <h3 id="i-name"></h3>
+    <p id="i-desc"></p>
+    <dl><dt>Cost</dt><dd id="i-cost"></dd><dt>Phones</dt><dd id="i-phone"></dd></dl>
+    <p class="note" id="i-note" hidden></p>
+  </div>
+  <div class="switch" role="group" aria-label="Background">
+    <button type="button" data-mode="dots"><span>1</span>Dot grid</button>
+    <button type="button" data-mode="flow"><span>2</span>Flow field</button>
+    <button type="button" data-mode="dither"><span>3</span>Dither</button>
+    <button type="button" data-mode="mark"><span>4</span>3D mark</button>
+    <button type="button" class="pause" id="pause" aria-pressed="false">Pause</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const host = document.getElementById('bg');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const S = { mx: -9999, my: -9999, sy: scrollY, sv: 0, W: innerWidth, H: innerHeight, small: innerWidth < 700 };
+
+  addEventListener('pointermove', e => { S.mx = e.clientX; S.my = e.clientY; }, { passive: true });
+  document.addEventListener('pointerleave', () => { S.mx = S.my = -9999; });
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    S.sv += scrollY - lastY; lastY = S.sy = scrollY;
+    // background steps back once the visitor is reading below the hero
+    host.style.setProperty('--bg-o', String(1 - Math.min(scrollY / innerHeight, 1) * 0.45));
+    if (!running) draw();
+  }, { passive: true });
+
+  // ---------- shared noise ----------
+  const P = new Uint8Array(512);
+  { const p = [...Array(256).keys()]; let s = 7; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const h2 = (x, y) => P[(P[x & 255] + y) & 255] / 255;
+  function noise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = h2(xi, yi), b = h2(xi + 1, yi), c = h2(xi, yi + 1), d = h2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+
+  // ---------- 1. dot grid ----------
+  function dots(cv) {
+    const ctx = cv.getContext('2d'); let gap, dpr; const ripples = []; let lastEmit = 0;
+    function resize() { dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = S.W * dpr; cv.height = S.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); gap = S.small ? 26 : 22; }
+    function frame(t) {
+      if (Math.abs(S.sv) > 3 && t - lastEmit > 0.14) {
+        ripples.push({ x: S.mx > -999 ? S.mx : S.W * 0.7, y: S.my > -999 ? S.my : S.H * 0.6, t0: t, a: Math.min(Math.abs(S.sv) / 60, 1) });
+        lastEmit = t;
+      }
+      while (ripples.length && t - ripples[0].t0 > 2.4) ripples.shift();
+      ctx.clearRect(0, 0, S.W, S.H);
+      const off = (S.sy * 0.25) % gap, cols = Math.ceil(S.W / gap) + 2, rows = Math.ceil(S.H / gap) + 2;
+      ctx.fillStyle = 'rgba(240,235,216,0.13)'; ctx.beginPath();
+      const hot = [];
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        let x = i * gap - gap / 2 + Math.sin(t * 0.4 + j * 0.3) * 2.2;
+        let y = j * gap - off + Math.cos(t * 0.35 + i * 0.25) * 2.2;
+        const dx = x - S.mx, dy = y - S.my, d = Math.hypot(dx, dy);
+        let k = Math.max(0, 1 - d / 160); k = k * k * (3 - 2 * k);
+        let rk = 0;
+        for (const r of ripples) {
+          const age = t - r.t0, R = age * 480, dd = Math.abs(Math.hypot(x - r.x, y - r.y) - R);
+          if (dd < 36) rk = Math.max(rk, (1 - dd / 36) * r.a * (1 - age / 2.4));
+        }
+        if (k > 0 && d > 0.1) { x += dx / d * k * 7; y += dy / d * k * 7; }
+        const m = Math.max(k, rk);
+        if (m < 0.04) { ctx.moveTo(x + 1, y); ctx.arc(x, y, 1, 0, 6.2832); }
+        else hot.push(x, y, m);
+      }
+      ctx.fill();
+      for (let n = 0; n < hot.length; n += 3) {
+        const m = hot[n + 2];
+        ctx.fillStyle = `rgba(116,197,107,${0.25 + m * 0.75})`;
+        ctx.beginPath(); ctx.arc(hot[n], hot[n + 1], 1 + m * 2.2, 0, 6.2832); ctx.fill();
+      }
+    }
+    return { resize, frame };
+  }
+
+  // ---------- 2. flow field ----------
+  function flow(cv) {
+    const ctx = cv.getContext('2d'); let dpr, ps = [];
+    function spawn(p) { p.x = Math.random() * S.W; p.y = Math.random() * S.H; p.l = 0; p.max = 80 + Math.random() * 160; p.c = Math.random() < 0.18; return p; }
+    function resize() {
+      dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = S.W * dpr; cv.height = S.H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = S.small ? 700 : 1500; ps = Array.from({ length: n }, () => spawn({}));
+      ps.forEach(p => p.l = Math.random() * p.max);
+    }
+    function frame(t) {
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.06)'; ctx.fillRect(0, 0, S.W, S.H);
+      ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 1.3;
+      const boost = 1 + Math.min(Math.abs(S.sv) * 0.04, 3), push = S.sv * 0.05;
+      const green = new Path2D(), ink = new Path2D();
+      for (const p of ps) {
+        const a = noise(p.x * 0.0021 + t * 0.03, p.y * 0.0021 - t * 0.02) * Math.PI * 4;
+        let vx = Math.cos(a) * 0.9 * boost, vy = Math.sin(a) * 0.9 * boost - push;
+        const dx = p.x - S.mx, dy = p.y - S.my, d = Math.hypot(dx, dy);
+        if (d < 150 && d > 0.1) { const f = (1 - d / 150) * 3.2; vx += dx / d * f; vy += dy / d * f; }
+        const nx = p.x + vx, ny = p.y + vy, path = p.c ? ink : green;
+        path.moveTo(p.x, p.y); path.lineTo(nx, ny);
+        p.x = nx; p.y = ny; p.l++;
+        if (p.l > p.max || nx < -10 || ny < -10 || nx > S.W + 10 || ny > S.H + 10) spawn(p);
+      }
+      ctx.strokeStyle = 'rgba(116,197,107,0.7)'; ctx.stroke(green);
+      ctx.strokeStyle = 'rgba(240,235,216,0.35)'; ctx.stroke(ink);
+    }
+    // a single still frame needs history: run the field for a while without fading
+    function still(t) { for (let i = 0; i < 140; i++) frame(t + i / 60); }
+    return { resize, frame, still };
+  }
+
+  // ---------- 3. dither shader ----------
+  function dither(cv) {
+    cv.classList.add('px');
+    const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return null;
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision mediump float;
+      uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uScroll; uniform float uPx;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}
+      float b4(vec2 a){return b2(.5*a)*.25+b2(a);}
+      void main(){
+        vec2 cell=floor(gl_FragCoord.xy/uPx);
+        vec2 uv=cell*uPx/uRes.y;
+        float t=uTime*.05;
+        vec2 q=vec2(fbm(uv*1.4+vec2(t,-t*.6)),fbm(uv*1.4+vec2(-t*.7,t)+5.2));
+        float f=fbm(uv*2.1+q*1.9+vec2(0.,uScroll/uRes.y*.6));
+        vec2 m=uMouse/uRes.y; float md=length(uv-m); f+=.32*exp(-md*md*14.);
+        vec2 sp=gl_FragCoord.xy/uRes;
+        float calm=mix(.35,1.,smoothstep(.05,.7,sp.x));
+        f=(f-.38)*1.9*calm;
+        float d=b4(cell);
+        vec3 col=vec3(.039,.043,.059);
+        col=mix(col,vec3(.085,.15,.09),step(d,f));
+        col=mix(col,vec3(.30,.52,.28),step(d,f-.6));
+        gl_FragColor=vec4(col,1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pr, n), uRes = U('uRes'), uTime = U('uTime'), uMouse = U('uMouse'), uScroll = U('uScroll'), uPx = U('uPx');
+    const mouse = { x: -9999, y: -9999 };
+    // drawn at 1x: the pixels are meant to be chunky, which also keeps the GPU cost low
+    function resize() { cv.width = S.W; cv.height = S.H; gl.viewport(0, 0, S.W, S.H); }
+    function frame(t) {
+      const tx = S.mx > -999 ? S.mx : -9999, ty = S.my > -999 ? S.H - S.my : -9999;
+      mouse.x += (tx - mouse.x) * 0.12; mouse.y += (ty - mouse.y) * 0.12;
+      if (tx < -999) { mouse.x = tx; mouse.y = ty; }
+      gl.uniform2f(uRes, S.W, S.H); gl.uniform1f(uTime, t); gl.uniform2f(uMouse, mouse.x, mouse.y);
+      gl.uniform1f(uScroll, S.sy); gl.uniform1f(uPx, S.small ? 5 : 4);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    return { resize, frame, destroy() { gl.getExtension('WEBGL_lose_context')?.loseContext(); } };
+  }
+
+  // ---------- 4. 3D mark (three.js, loaded only when picked) ----------
+  let threeP;
+  const loadThree = () => threeP ||= new Promise((ok, bad) => {
+    if (window.THREE) return ok();
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload = ok; s.onerror = () => { threeP = null; bad(new Error('three.js failed to load')); };
+    document.head.append(s);
+  });
+  function mark(cv) {
+    const T = window.THREE;
+    const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 100); cam.position.set(0, 0, 14);
+    // traced from public/z-logo.png (500px canvas, centre 250,247)
+    const toV = pts => pts.map(([x, y]) => new T.Vector2((x - 250) / 100, (247 - y) / 100));
+    const shapes = [
+      [[155, 65], [5, 215], [5, 280], [155, 430], [155, 330], [70, 240], [155, 150]],
+      [[345, 65], [495, 215], [495, 280], [345, 430], [345, 330], [430, 240], [345, 150]],
+      [[175, 62], [328, 62], [328, 95], [250, 372], [310, 372], [328, 352], [328, 432], [172, 432], [172, 400], [248, 125], [192, 125], [175, 140]],
+    ].map(p => new T.Shape(toV(p)));
+    const geo = new T.ExtrudeGeometry(shapes, { depth: 0.55, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 4, curveSegments: 1 });
+    geo.center();
+    const mat = new T.MeshPhysicalMaterial({ color: 0x74c56b, metalness: 0.55, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.08 });
+    const mesh = new T.Mesh(geo, mat), group = new T.Group(); group.add(mesh); scene.add(group);
+    scene.add(new T.AmbientLight(0xf0ebd8, 0.28));
+    const key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(3, 4, 6); scene.add(key);
+    const rim = new T.DirectionalLight(0x74c56b, 1.4); rim.position.set(-5, -2, -4); scene.add(rim);
+    const spot = new T.PointLight(0xffffff, 1.6, 30); spot.position.set(0, 0, 6); scene.add(spot);
+    const rot = { x: 0, y: 0 }, base = { x: 0, y: 0 };
+    const unitsPerPx = () => 2 * 14 * Math.tan(16 * Math.PI / 180) / S.H;
+    function resize() {
+      r.setSize(S.W, S.H, false); cam.aspect = S.W / S.H; cam.updateProjectionMatrix();
+      const wide = S.W > 900;
+      group.scale.setScalar(wide ? 0.85 : 0.4);
+      base.x = wide ? 3.7 : 0.9; base.y = wide ? 0.4 : -2.5;
+    }
+    function frame(t) {
+      const has = S.mx > -999, nx = has ? S.mx / S.W - 0.5 : 0, ny = has ? S.my / S.H - 0.5 : 0;
+      const ty = nx * 0.9 + Math.sin(t * 0.6) * 0.18 + S.sy * 0.0025, tx = ny * 0.5 + Math.cos(t * 0.5) * 0.08;
+      rot.x += (tx - rot.x) * 0.06; rot.y += (ty - rot.y) * 0.06;
+      group.rotation.set(rot.x, rot.y, 0);
+      // leaves with the hero instead of sitting behind the work list
+      group.position.set(base.x, base.y + S.sy * unitsPerPx() * 0.85, 0);
+      if (has) { spot.position.x = nx * 14; spot.position.y = -ny * 9; }
+      r.render(scene, cam);
+    }
+    return { resize, frame, destroy() { geo.dispose(); mat.dispose(); r.dispose(); r.forceContextLoss?.(); } };
+  }
+
+  const MODES = {
+    dots: { make: dots, name: 'Dot grid', desc: 'A slowly drifting field of dots. Near your cursor they swell and turn green; scrolling sends a ripple out from the pointer.', cost: '≈2 KB of JS · Canvas 2D · light on CPU', phone: 'Wider spacing; touch-scrolling triggers the ripples.' },
+    flow: { make: flow, name: 'Flow field', desc: 'Thousands of strands drift along an invisible current. The cursor parts them; scrolling speeds them up and pushes them.', cost: '≈3 KB of JS · Canvas 2D · medium CPU', phone: '700 strands instead of 1,500.' },
+    dither: { make: dither, name: 'Dither', desc: 'Slow-moving noise drawn as chunky dithered pixels in two greens. It brightens around the cursor and moves as you scroll, and stays calm behind the text on the left.', cost: '≈3 KB of JS · one WebGL shader at 1× pixel density · light GPU', phone: 'Same effect with slightly larger pixels.' },
+    mark: { make: mark, name: '3D mark', desc: 'The <Z> logo as a lacquered 3D object. It follows the cursor, sways when idle and turns as you scroll; a light tracks the pointer across its surface.', cost: 'three.js ≈150 KB gzipped, loaded only when this is shown · WebGL', phone: 'Smaller, below the hero text. Could be a still image instead.' },
+  };
+
+  let cur = null, curKey = null, raf = 0, running = false, paused = false, t0 = performance.now(), seq = 0;
+  const $ = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('[data-mode]')];
+
+  function draw() { if (cur) cur.frame((performance.now() - t0) / 1000); }
+  function loop() { S.sv *= 0.88; draw(); raf = requestAnimationFrame(loop); }
+  function start() { stop(); if (!cur) return; if (reduce.matches || paused || document.hidden) { cur.still ? cur.still(8) : draw(); return; } running = true; raf = requestAnimationFrame(loop); }
+  function stop() { cancelAnimationFrame(raf); running = false; }
+
+  async function set(key) {
+    if (!MODES[key]) key = 'dots';
+    const my = ++seq, m = MODES[key];
+    curKey = key;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === key)));
+    $('i-name').textContent = m.name; $('i-desc').textContent = m.desc; $('i-cost').textContent = m.cost; $('i-phone').textContent = m.phone;
+    note();
+    stop(); cur?.destroy?.(); cur = null; host.replaceChildren();
+    if (key === 'mark') {
+      $('i-note').hidden = false; $('i-note').textContent = 'Loading three.js…';
+      try { await loadThree(); } catch (e) { $('i-note').textContent = 'three.js could not load here, so the 3D mark is unavailable.'; return; }
+      if (my !== seq) return;
+      note();
+    }
+    const cv = document.createElement('canvas'); host.append(cv);
+    try { cur = m.make(cv); } catch (e) { cur = null; }
+    if (!cur) { $('i-note').hidden = false; $('i-note').textContent = 'This browser has no WebGL, so this background cannot run.'; return; }
+    cur.resize(); start();
+    try { history.replaceState(null, '', '#' + key); } catch (e) {}
+  }
+  function note() {
+    const n = $('i-note');
+    if (reduce.matches) { n.hidden = false; n.textContent = 'Your system asks for reduced motion, so this shows a still frame.'; }
+    else if (paused) { n.hidden = false; n.textContent = 'Paused.'; }
+    else n.hidden = true;
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.mode)));
+  $('pause').addEventListener('click', e => { paused = !paused; e.currentTarget.setAttribute('aria-pressed', String(paused)); e.currentTarget.textContent = paused ? 'Play' : 'Pause'; note(); start(); });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = { '1': 'dots', '2': 'flow', '3': 'dither', '4': 'mark' }[e.key]; if (k) set(k);
+  });
+  reduce.addEventListener('change', () => { note(); start(); });
+  document.addEventListener('visibilitychange', start);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { S.W = innerWidth; S.H = innerHeight; S.small = S.W < 700; cur?.resize(); start(); }, 120); });
+  addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k !== curKey && MODES[k]) set(k); });
+
+  set(location.hash.slice(1));
+})();
+</script>

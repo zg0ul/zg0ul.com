@@ -1,31 +1,14 @@
-// src/lib/admin-auth.ts - Updated for path-based authentication
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { SESSION_COOKIE, verifySession } from "@/lib/admin/auth";
 
+// Guard for admin pages: call at the top of every admin page (server component).
 export async function checkAdminAuth() {
-  const cookieStore = await cookies();
-  const adminSession = cookieStore.get("admin-session")?.value;
-  const expectedToken = process.env.ADMIN_SESSION_TOKEN?.replace(/"/g, "");
-
-  // Verify that we have both values and they match
-  if (!adminSession || !expectedToken || adminSession !== expectedToken) {
-    redirect("/not-found");
-  }
-
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!verifySession(token)) redirect("/admin/login");
   return true;
 }
 
-// Helper function to check if user has admin session (for conditional rendering)
 export async function hasAdminSession(): Promise<boolean> {
-  try {
-    const cookieStore = await cookies();
-    const adminSession = cookieStore.get("admin-session")?.value;
-    const expectedToken = process.env.ADMIN_SESSION_TOKEN?.replace(/"/g, "");
-
-    return !!(adminSession && expectedToken && adminSession === expectedToken);
-  } catch {
-    return false;
-  }
+  return verifySession((await cookies()).get(SESSION_COOKIE)?.value);
 }
-
-

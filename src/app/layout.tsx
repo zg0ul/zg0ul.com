@@ -2,37 +2,48 @@ import type { Metadata } from "next";
 import "@/app/globals.css";
 
 import NextTopLoader from "nextjs-toploader";
-import Header from "@/sections/Navbar";
-import PortfolioFooter from "@/sections/footer";
 import { Toaster } from "sonner";
-import ClickSpark from "@/components/ui/click-spark";
-import { StarsBackground } from "@/components/ui/stars-background";
-import MobileDock from "@/components/MobileDock";
-import AnalyticsTracker from "@/components/AnalyticsTracker"; // Add this import
-import { Roboto } from "next/font/google";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { Bai_Jamjuree, Chakra_Petch, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 
-const roboto = Roboto({
+// Chakra Petch is the brand face (display, UI, labels); Bai Jamjuree, its
+// sibling from the same foundry, sets long case-study prose. Neither is variable.
+const chakra = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-roboto",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-chakra",
 });
+const bai = Bai_Jamjuree({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-bai",
+});
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
+
+// Runs before first paint: enables JS-only motion states, and lets the nav
+// mark draw itself once per session (never with reduced motion).
+const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("zg-mark")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mark-in");sessionStorage.setItem("zg-mark","1")}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zg0ul.com"),
   title: {
     template: "%s | Mohammad Zgoul - Software Engineer",
-    default: "Mohammad Zgoul - Software Engineer & Flutter Developer",
+    default: "Mohammad Zgoul - Software Engineer",
   },
   description:
-    "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development. Based in Amman, Jordan.",
+    "Full-stack engineer in Amman building web platforms, mobile apps and the AI inside them, from the database to the pixel.",
   keywords: [
     "Mohammad Zgoul",
     "zg0ul",
     "Software Engineer",
-    "Flutter Developer",
     "Full Stack Developer",
+    "Flutter Developer",
     "AI Engineer",
-    "Mechatronics",
     "Next.js",
     "React",
     "Amman Jordan",
@@ -49,9 +60,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://zg0ul.com",
     siteName: "Mohammad Zgoul - Software Engineer",
-    title: "Mohammad Zgoul - Software Engineer & Flutter Developer",
+    title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development.",
+      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     images: [
       {
         url: "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
@@ -66,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mohammad Zgoul - Software Engineer",
     description:
-      "Mechatronics engineer turned software developer specializing in Flutter, AI, and full-stack web development.",
+      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     creator: "@zg0ul",
     images: [
       "https://pmerpfdlvkhayhritnhy.supabase.co/storage/v1/object/public/images//portfolio-thumbnail.jpg",
@@ -96,46 +107,32 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background scroll-smooth ${roboto.className} antialiased`}
+      className={`bg-background ${chakra.variable} ${bai.variable} ${geistMono.variable} antialiased`}
       data-theme="dark"
+      // Lets Next disable smooth scrolling during route changes (else pages land mid-scroll).
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <link rel="icon" href="/icon.png" sizes="any" />
       <body>
         <NextTopLoader
-          color="#86d562"
+          color="#74c56b"
           initialPosition={0.2}
           easing="ease"
           speed={300}
           showSpinner={false}
           height={2}
-          shadow="0 0 20px #4a5769, 0 0 10px #687282"
+          shadow={false}
           zIndex={100}
         />
-        <ClickSpark
-          sparkColor="#b3e59c"
-          sparkSize={10}
-          sparkRadius={15}
-          sparkCount={8}
-          duration={400}
-        >
-          {/* Add Analytics Tracker */}
-          <Suspense fallback={null}>
-            <AnalyticsTracker />
-          </Suspense>
-
-          <Header />
-          <StarsBackground />
-          {/* Mobile Navigation Dock */}
-          <MobileDock />
-          <div className="relative overflow-x-clip">
-            <div className="glow-primary" />
-            <div className="glow-secondary" />
-            {children}
-          </div>
-          <PortfolioFooter />
-          <Toaster position="top-right" richColors closeButton />
-        </ClickSpark>
+        <Suspense fallback={null}>
+          <AnalyticsTracker />
+        </Suspense>
+        {children}
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );

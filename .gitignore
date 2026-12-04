@@ -40,5 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/scripts/*
-/scripts/generate-admin-credentials.js
+# private working notes
+/MISSION.md
+/RESOURCES.md
+/lessons/
+/reference/
+/assets/portrait-brand/
+/assets/lesson.css

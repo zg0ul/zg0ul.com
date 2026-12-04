@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useRef, useEffect } from "react";
-import { Loader2, Youtube } from "lucide-react";
-import MarkdownPreview from "@uiw/react-markdown-preview";
+import { Loader2 } from "lucide-react";
+import CaseStudy from "@/components/site/CaseStudy";
 import EditorToolbar from "./EditorToolbar";
-import Image from "next/image";
+import BlockPalette from "./BlockPalette";
+import { addAnnotationNote } from "@/lib/annotate";
 
 // Helper function to extract YouTube video ID
 const extractYouTubeID = (url: string): string | null => {
@@ -15,12 +15,6 @@ const extractYouTubeID = (url: string): string | null => {
 };
 
 // Extended YouTube URL extraction that handles more formats
-const getYouTubeVideoId = (url: string): string | null => {
-  const regex =
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-  const match = url.match(regex);
-  return match ? match[1] : null;
-};
 
 interface GitHubStyleMarkdownEditorProps {
   value: string;
@@ -544,6 +538,7 @@ export default function GitHubStyleMarkdownEditor({
         isPreviewVisible={isPreviewVisible}
         isFullscreen={isFullscreen}
       />
+      <BlockPalette onInsert={(text) => insertText(text)} />
 
       {/* Editor Content */}
       <div
@@ -582,89 +577,20 @@ export default function GitHubStyleMarkdownEditor({
         {/* Preview Panel */}
         {isPreviewVisible && (
           <div
-            className={`bg-navy-700 border-navy-600 markdown-body overflow-auto p-4 ${
+            className={`bg-background border-navy-600 overflow-auto p-6 md:p-8 ${
               isSplitView ? "w-1/2 border-l" : "w-full"
             }`}
             style={{
               height: isFullscreen ? "calc(100vh - 48px)" : height || "300px",
             }}
           >
-            <MarkdownPreview
-              source={value}
-              wrapperElement={{ "data-color-mode": "dark" }}
-              components={{
-                img: ({  ...props }: any) => (
-                  <div className="my-4">
-                    <Image
-                      {...props}
-                      width={800}
-                      height={600}
-                      className="h-auto max-w-full rounded-md shadow-lg"
-                      loading="lazy"
-                      alt={props.alt || "Image"}
-                    />
-                  </div>
-                ),
-                video: ({ ...props }: any) => (
-                  <div className="my-4">
-                    <video
-                      {...props}
-                      className="h-auto max-w-full rounded-md shadow-lg"
-                      controls
-                    />
-                  </div>
-                ),
-                a: ({  children, href, ...props }: any) => {
-                  // Check if it's a YouTube URL
-                  const videoId = getYouTubeVideoId(href);
-                  if (videoId) {
-                    return (
-                      <div className="border-navy-600 bg-navy-700/60 hover:bg-navy-700 my-4 flex cursor-pointer overflow-hidden rounded-lg border transition-all">
-                        <div className="relative aspect-video w-full max-w-[200px] flex-shrink-0 overflow-hidden">
-                          <img
-                            src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-                            alt={
-                              typeof children === "string"
-                                ? children
-                                : "YouTube video"
-                            }
-                            className="h-full w-full object-cover"
-                          />
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-600 text-white shadow-lg">
-                              <Youtube className="h-5 w-5" />
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-grow flex-col justify-center p-4">
-                          <h3 className="line-clamp-2 text-lg font-medium">
-                            {typeof children === "string"
-                              ? children
-                              : "YouTube Video"}
-                          </h3>
-                          <p className="mt-2 text-sm text-gray-400">
-                            YouTube video will play in published view
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  }
-
-                  // Regular link
-                  return (
-                    <a
-                      href={href}
-                      {...props}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {children}
-                    </a>
-                  );
-                },
-              }}
-            />
+            <div className="case-prose">
+              {/* clicking an annotated image adds "x,y | Note" to that block */}
+              <CaseStudy
+                markdown={value}
+                onPlace={(raw, x, y) => onChange(addAnnotationNote(value, raw, x, y))}
+              />
+            </div>
           </div>
         )}
       </div>

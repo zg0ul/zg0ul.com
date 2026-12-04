@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PROJECTS_TAG } from "@/lib/projects";
 import {
   checkAdminAPIAuth,
   createUnauthorizedResponse,
@@ -81,6 +83,9 @@ export async function PUT(
       );
     }
 
+    // Public pages and their Supabase data are cached: expire both so edits show immediately.
+    revalidateTag(PROJECTS_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json(data[0]);
   } catch (error: any) {
     console.error("Unexpected error in PUT /api/projects/[id]:", error);
@@ -123,6 +128,8 @@ export async function DELETE(
       );
     }
 
+    revalidateTag(PROJECTS_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json({
       success: true,
       message: "Project deleted successfully",

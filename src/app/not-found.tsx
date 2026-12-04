@@ -1,18 +1,41 @@
-import Image from "next/image";
-import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import LetterRise from "@/components/site/LetterRise";
+import ZMark from "@/components/site/ZMark";
 
-function NotFound() {
+export const metadata: Metadata = { title: "Page not found" };
+
+export default function NotFound() {
   return (
-    <div className="flex h-screen items-center justify-center">
-      <Image
-        src="/assets/404Error.svg"
-        alt="404 Not Found"
-        width={700}
-        height={700}
-        className="object-cover"
+    <main className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-4 text-center">
+      <Link
+        href="/"
+        aria-label="zg0ul, home"
+        className="text-neon relative mb-10"
+      >
+        <ZMark className="h-10 w-12" />
+      </Link>
+      <p className="kicker relative mb-4">Error 404</p>
+      <LetterRise
+        as="h1"
+        hero
+        lines="Lost the thread."
+        step={0.035}
+        className="font-display relative text-[clamp(48px,9vw,112px)] leading-[0.9] font-[750] tracking-[-0.04em]"
       />
-    </div>
+      <p className="text-body relative mt-6 max-w-md text-lg">
+        This page doesn&apos;t exist, or it moved.
+      </p>
+      <div className="relative mt-10 flex flex-wrap justify-center gap-3">
+        <Link className="btn btn-p" href="/">
+          Back home
+          <ArrowRight className="size-4" strokeWidth={2.2} aria-hidden="true" />
+        </Link>
+        <Link className="btn btn-g" href="/projects">
+          See projects
+        </Link>
+      </div>
+    </main>
   );
 }
-
-export default NotFound;

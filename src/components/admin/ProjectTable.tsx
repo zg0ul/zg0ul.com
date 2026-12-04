@@ -100,7 +100,7 @@ export function AdminProjectTable({
       setProjects((prev) => prev.filter((p) => p.id !== id));
       toast.success(`"${title}" has been deleted`);
       router.refresh();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       console.error("Delete error:", error);
       setDeleteError(error.message);
@@ -212,7 +212,10 @@ export function AdminProjectTable({
                       <div className="text-navy-400 flex flex-wrap items-center gap-2 text-xs">
                         <div className="flex items-center gap-1">
                           <Tag className="h-3 w-3" />
-                          <CategoriesWithIcons categoryIds={project.categories} maxDisplay={2} />
+                          <CategoriesWithIcons
+                            categoryIds={project.categories}
+                            maxDisplay={2}
+                          />
                         </div>
                         <span>•</span>
                         <div className="flex items-center gap-1">
@@ -332,7 +335,7 @@ export function AdminProjectTable({
           </p>
           {!searchTerm && categoryFilter === "all" && (
             <Link href="/admin/projects/editor">
-              <Button className="from-neon to-neon-4 hover:from-neon-4 hover:to-neon text-navy-900 bg-gradient-to-r">
+              <Button className="bg-neon hover:bg-neon/90 text-background">
                 Create Your First Project
               </Button>
             </Link>

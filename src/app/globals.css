@@ -1,29 +1,24 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@plugin "@tailwindcss/typography";
 
-@import "./styles/mdx.css";
-@import "./styles/animation.css";
-/* @import "./styles/markdown-preview.css";
-@import "./styles/prism-theme.css";
-@import "./styles/scrollbar.css";
-@import "./styles/mdx-container.css"; */
+@import "./styles/site.css";
 
 @theme {
   --radius: 0.625rem;
 
   /* Colors */
   --color-dark-400: #3d424d;
-  --color-background: #0d1321;
-  --color-dark-600: #0c111e;
+  --color-background: #0a0b0f;
+  --color-dark-600: #070809;
 
-  --color-navy-200: #979ea9;
-  --color-navy-300: #687282;
-  --color-navy-400: #4a5769;
-  --color-navy-500: #1d2d44;
-  --color-navy-600: #1a293e;
-  --color-navy-700: #152030;
-  --color-navy-800: #101925;
+  /* Legacy "navy" ramp (admin + shared UI), remapped onto the Motion v2 neutrals. */
+  --color-navy-200: #c9c5b5;
+  --color-navy-300: #9b988b;
+  --color-navy-400: #85837a;
+  --color-navy-500: #2a2d36;
+  --color-navy-600: #1d2028;
+  --color-navy-700: #111319;
+  --color-navy-800: #0e1015;
 
   --color-teal-400: #657d91;
   --color-teal-500: #3e5c76;
@@ -34,20 +29,36 @@
   --color-blue-400: #90a3bc;
   --color-blue-500: #748cab;
 
-  --color-text-300: #f5f2e5;
-  --color-text-400: #f3efe0;
-  --color-foreground: #f0ebd8;
-  --color-text-600: #dad6c5;
-  --color-text-700: #aaa799;
+  --color-text-300: #f7f8f5;
+  --color-text-400: #f5f6f3;
+  --color-foreground: #f4f5f2;
+  --color-text-600: #d8dad5;
+  --color-text-700: #a6a9a3;
 
-  --color-neon: #86d562;
+  --color-neon: #74c56b;
+
+  /* Motion v2 surfaces + text */
+  --color-surface: #0e1015;
+  --color-surface-2: #111319;
+  --color-surface-3: #161922;
+  --color-body: #c6c9c3;
+  --color-dim: #9fa29c;
+  --color-faint: #8f928c;
+  --color-line: rgb(244 245 242 / 0.08);
+  --color-line-strong: rgb(244 245 242 / 0.16);
   --color-neon-4: #b3e59c;
   --color-neon-10: #3c602c;
 
   --color-destructive: oklch(0.704 0.191 22.216);
 
   /* Fonts */
-  --font-primary: Inter, sans-serif;
+  --font-primary: var(--font-chakra), system-ui, sans-serif;
+  --font-sans: var(--font-chakra), system-ui, sans-serif;
+  --font-display: var(--font-chakra), system-ui, sans-serif;
+  /* Long-form reading (case-study prose) */
+  --font-reading: var(--font-bai), system-ui, sans-serif;
+  /* Code only; labels and metadata use the brand face */
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Grid settings */
   --grid-size: 45px;
@@ -69,7 +80,7 @@
     @apply text-foreground bg-background scroll-smooth antialiased;
   }
   body {
-    @apply bg-background font-primary text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-hidden leading-6 break-words;
+    @apply bg-background font-primary font-medium text-foreground selection:text-neon-10 selection:bg-neon-4 relative h-full overflow-x-clip leading-6 break-words;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -191,5 +202,5 @@
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: #86d562;
+  background: #74c56b;
 }

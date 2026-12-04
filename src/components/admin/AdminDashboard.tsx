@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import * as motion from "motion/react-client";
 import {
@@ -10,14 +8,11 @@ import {
   Star,
   TrendingUp,
   Calendar,
-  LogOut,
-  Settings,
   Eye,
   Edit3,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
 import { BentoCard } from "@/components/ui/bento-card";
 import { AnimatedCard } from "@/components/ui/animated_card";
 
@@ -43,32 +38,6 @@ interface AdminDashboardProps {
 }
 
 export default function AdminDashboard({ data }: AdminDashboardProps) {
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    setIsLoggingOut(true);
-
-    try {
-      const response = await fetch("/api/admin/logout", {
-        method: "POST",
-      });
-
-      if (response.ok) {
-        toast.success("Logged out successfully");
-        router.push("/");
-        router.refresh();
-      } else {
-        throw new Error("Logout failed");
-      }
-    } catch (error) {
-      console.error("Logout error:", error);
-      toast.error("Failed to logout");
-    } finally {
-      setIsLoggingOut(false);
-    }
-  };
-
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("en-US", {
       year: "numeric",
@@ -85,60 +54,17 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
   };
 
   return (
-    <main className="topPageMargin bg-background min-h-screen">
-      <div className="container mx-auto px-4 py-8">
+    <main className="min-h-screen">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-foreground text-3xl font-bold">
+            <h1 className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
               Admin Dashboard
             </h1>
             <p className="text-navy-200 mt-1">
               Welcome back! Manage your portfolio content.
             </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Link href="/" target="_blank">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-navy-600 bg-navy-700/50 hover:bg-navy-600"
-              >
-                <Eye className="mr-2 h-4 w-4" />
-                View Site
-              </Button>
-            </Link>
-
-            <Button
-              onClick={handleLogout}
-              disabled={isLoggingOut}
-              variant="ghost"
-              size="sm"
-              className="text-red-400 hover:bg-red-900/20 hover:text-red-300"
-            >
-              {isLoggingOut ? (
-                <>
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 1,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="mr-2"
-                  >
-                    <Settings className="h-4 w-4" />
-                  </motion.div>
-                  Logging out...
-                </>
-              ) : (
-                <>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Logout
-                </>
-              )}
-            </Button>
           </div>
         </div>
 
@@ -151,7 +77,7 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
                 <p className="text-navy-400 text-sm font-medium">
                   Total Projects
                 </p>
-                <p className="text-foreground text-3xl font-bold">
+                <p className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
                   {data.stats.totalProjects}
                 </p>
               </div>
@@ -166,7 +92,7 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
             <div className="flex items-center justify-between p-6">
               <div>
                 <p className="text-navy-400 text-sm font-medium">Featured</p>
-                <p className="text-foreground text-3xl font-bold">
+                <p className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
                   {data.stats.featuredProjects}
                 </p>
               </div>
@@ -181,7 +107,7 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
             <div className="flex items-center justify-between p-6">
               <div>
                 <p className="text-navy-400 text-sm font-medium">Categories</p>
-                <p className="text-foreground text-3xl font-bold">
+                <p className="font-display text-foreground text-4xl font-bold tracking-[-0.04em]">
                   {data.stats.categories}
                 </p>
               </div>
@@ -223,7 +149,7 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
             >
               <div className="space-y-3">
                 <Link href="/admin/projects/editor" className="block">
-                  <Button className="from-neon to-neon-4 hover:from-neon-4 hover:to-neon text-navy-800 w-full justify-start bg-gradient-to-r">
+                  <Button className="bg-neon hover:bg-neon/90 text-background w-full justify-start">
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Create New Project
                   </Button>
@@ -288,7 +214,9 @@ export default function AdminDashboard({ data }: AdminDashboardProps) {
                           )}
                         </div>
                         <div className="text-navy-400 mt-1 flex items-center gap-2 text-sm">
-                          <span>{project.categories?.join(", ") || "Uncategorized"}</span>
+                          <span>
+                            {project.categories?.join(", ") || "Uncategorized"}
+                          </span>
                           <span>•</span>
                           <span>{formatDate(project.created_at)}</span>
                         </div>
