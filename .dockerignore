@@ -6,4 +6,7 @@ README.md
 .next
 !.next/static
 !.next/standalone
-.git
+.git.env*
+.vercel
+tasks
+docs
