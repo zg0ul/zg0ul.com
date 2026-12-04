@@ -32,59 +32,44 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add("
 export const metadata: Metadata = {
   metadataBase: new URL("https://zg0ul.com"),
   title: {
-    template: "%s | Mohammad Zgoul - Software Engineer",
-    default: "Mohammad Zgoul - Software Engineer",
+    template: "%s · Mohammad Zgoul",
+    default: "Mohammad Zgoul · Full-Stack Engineer",
   },
   description:
-    "Full-stack engineer in Amman building web platforms, mobile apps and the AI inside them, from the database to the pixel.",
-  keywords: [
-    "Mohammad Zgoul",
-    "zg0ul",
-    "Software Engineer",
-    "Full Stack Developer",
-    "Flutter Developer",
-    "AI Engineer",
-    "Next.js",
-    "React",
-    "Amman Jordan",
-    "Portfolio",
-  ],
+    "Mohammad Zgoul (zg0ul) is a full-stack engineer in Amman, Jordan, building web platforms, mobile apps and the AI inside them, from the database to the pixel.",
   authors: [{ name: "Mohammad Zgoul", url: "https://zg0ul.com" }],
   creator: "Mohammad Zgoul",
-  publisher: "Mohammad Zgoul",
   icons: {
     icon: "/icon.png",
   },
+  // Home page social fields. Other pages replace these via pageMeta().
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zg0ul.com",
-    siteName: "Mohammad Zgoul - Software Engineer",
-    title: "Mohammad Zgoul - Software Engineer",
+    url: "/",
+    siteName: "Mohammad Zgoul",
+    title: "Mohammad Zgoul · Full-Stack Engineer",
     description:
       "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohammad Zgoul - Software Engineer",
+    title: "Mohammad Zgoul · Full-Stack Engineer",
     description:
       "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
     creator: "@zg0ul",
   },
+  // index/follow is the default, so only the preview limits are set. Spelling
+  // out "index, follow" here would also print it on the 404 page, next to the
+  // "noindex" Next adds there.
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "https://zg0ul.com",
-  },
+  // No root `alternates`: it would be inherited as every page's canonical.
 };
 
 export default function RootLayout({

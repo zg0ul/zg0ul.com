@@ -180,3 +180,7 @@ getBoundingClientRect forced it synchronously. Lenis makes this worse, since it 
 ## Check the PR is still open before pushing to its branch (2026-12-04)
 - Pushed the OG-image commit to `design/resolve` hours after PR #3 had merged; it never reached `main` and I reported it as "in the PR".
 - Rule: before pushing follow-up work to a PR branch, run `gh pr view <n> --json state`. If merged, branch fresh from `origin/main`, cherry-pick, open a new PR.
+
+## Check what is already indexed before adding content for crawlers (2026-12-04)
+- Added a full HTML résumé to /resume for "crawlability"; the owner pointed out the same text was already in HTML on Home and About, and Google indexes the linked PDF on its own. Reverted.
+- Rule: before adding page content for SEO, list where that text is already crawlable (other pages' HTML, linked PDFs). Add only what is missing; duplicating it is page weight, not discoverability.

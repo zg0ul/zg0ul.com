@@ -12,6 +12,7 @@
     "start": "next start",
     "lint": "eslint .",
     "resume:render": "node scripts/render-resume.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
     "admin:setup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin-setup.mjs",
     "admin:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-admin-auth.mjs",
     "annotate:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-annotate.ts"

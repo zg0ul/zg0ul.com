@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import HomeHero from "@/sections/home/HomeHero";
 import Hello from "@/sections/home/Hello";
 import SelectedWork from "@/sections/home/SelectedWork";
@@ -9,6 +10,9 @@ import type { WorkRow } from "@/components/site/WorkStage";
 import { getProjects, toCard } from "@/lib/projects";
 
 export const revalidate = 300;
+
+// Title, description and social fields come from the root layout's defaults.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const projects = await getProjects();

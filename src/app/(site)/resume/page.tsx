@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageSocial } from "@/lib/og/meta";
+import { pageMeta } from "@/lib/og/meta";
 import Image from "next/image";
 import { Download } from "lucide-react";
 import LetterRise from "@/components/site/LetterRise";
@@ -7,13 +7,9 @@ import { contact } from "@/content/profile";
 import { resumePages } from "@/content/resume-pages";
 
 const description =
-  "Résumé of Mohammad Zgoul, software engineer: experience, education, awards and skills.";
+  "Résumé of Mohammad Zgoul, full-stack engineer in Amman: experience at Goldentik, Maluk and SAGER, education, awards and skills. PDF download included.";
 
-export const metadata: Metadata = {
-  title: "Résumé",
-  description,
-  ...pageSocial("Résumé", description, "/resume"),
-};
+export const metadata: Metadata = pageMeta("Résumé", description, "/resume");
 
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
