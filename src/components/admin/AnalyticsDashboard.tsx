@@ -51,13 +51,13 @@ interface AnalyticsData {
   avgDuration: number;
   totalEvents: number;
   conversionRate: number;
-  returningVisitorRate: number;
+  returningVisitorRate: number | null;
 
   // Comparison data (vs previous period)
-  viewsChange: number;
-  visitorsChange: number;
-  bounceRateChange: number;
-  durationChange: number;
+  viewsChange: number | null;
+  visitorsChange: number | null;
+  bounceRateChange: number | null;
+  durationChange: number | null;
 
   // Page analytics
   popularPages: Array<{
@@ -66,8 +66,6 @@ interface AnalyticsData {
     avgDuration: number;
     bounceRate: number;
   }>;
-  exitPages: Array<{ path: string; exits: number; exitRate: number }>;
-  entryPages: Array<{ path: string; entries: number; bounceRate: number }>;
 
   // Geographic data
   topCountries: Array<{
@@ -88,7 +86,6 @@ interface AnalyticsData {
     referrer: string;
     views: number;
     visitors: number;
-    conversionRate: number;
   }>;
   directTraffic: number;
   searchTraffic: number;
@@ -98,7 +95,6 @@ interface AnalyticsData {
     source: string;
     medium: string;
     views: number;
-    conversions: number;
   }>;
 
   // Technology data
@@ -115,11 +111,6 @@ interface AnalyticsData {
     version?: string;
   }>;
   operatingSystems: Array<{ os: string; count: number; percentage: number }>;
-  screenResolutions: Array<{
-    resolution: string;
-    count: number;
-    percentage: number;
-  }>;
 
   // Temporal data
   chartData: Array<{
@@ -128,7 +119,6 @@ interface AnalyticsData {
     visitors: number;
     bounceRate: number;
     avgDuration: number;
-    events: number;
   }>;
   hourlyData: Array<{ hour: number; views: number; visitors: number }>;
   weeklyData: Array<{ day: string; views: number; visitors: number }>;
@@ -139,17 +129,9 @@ interface AnalyticsData {
     title: string;
     views: number;
     uniqueVisitors: number;
-    avgTimeOnPage: number;
-    conversionRate: number;
   }>;
 
   // User engagement
-  pageDepth: Array<{ depth: number; sessions: number; percentage: number }>;
-  sessionDuration: Array<{
-    range: string;
-    sessions: number;
-    percentage: number;
-  }>;
   newVsReturning: Array<{
     type: "New" | "Returning";
     count: number;
@@ -164,17 +146,6 @@ interface AnalyticsData {
     form: string;
     submissions: number;
     successRate: number;
-  }>;
-
-  // Real-time data
-  activeUsers: number;
-  currentPageViews: Array<{ page: string; activeUsers: number }>;
-
-  // Performance insights
-  loadTimes: Array<{
-    page: string;
-    avgLoadTime: number;
-    slowestLoadTime: number;
   }>;
 
   period: string;
@@ -263,7 +234,14 @@ export default function EnhancedAnalyticsDashboard() {
     });
   };
 
-  const formatPercentageChange = (change: number) => {
+  const formatPercentageChange = (change: number | null) => {
+    if (change === null) {
+      return (
+        <span className="text-navy-400 text-sm">
+          No earlier period to compare
+        </span>
+      );
+    }
     const isPositive = change > 0;
     const icon = isPositive ? (
       <TrendingUp className="h-4 w-4" />
@@ -292,7 +270,7 @@ export default function EnhancedAnalyticsDashboard() {
   }: {
     title: string;
     value: any;
-    change?: number;
+    change?: number | null;
     icon: any;
     color?: string;
     formatter?: (value: any) => string;
@@ -374,14 +352,6 @@ export default function EnhancedAnalyticsDashboard() {
           <p className="text-navy-300 mt-1 text-sm">
             {data.dateRange.start} to {data.dateRange.end}
           </p>
-          {data.activeUsers > 0 && (
-            <div className="mt-2 flex items-center gap-2">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-green-400"></div>
-              <span className="text-sm font-medium text-green-400">
-                {data.activeUsers} active users
-              </span>
-            </div>
-          )}
         </div>
 
         <div className="flex items-center gap-3">
@@ -434,7 +404,6 @@ export default function EnhancedAnalyticsDashboard() {
           { id: "traffic", label: "Traffic Sources" },
           { id: "content", label: "Content" },
           { id: "events", label: "Events" },
-          { id: "realtime", label: "Real-time" },
         ].map((tab) => (
           <TabButton
             key={tab.id}
@@ -490,7 +459,7 @@ export default function EnhancedAnalyticsDashboard() {
           </div>
 
           {/* Additional Metrics */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <MetricCard
               title="Total Events"
               value={data.totalEvents}
@@ -510,14 +479,7 @@ export default function EnhancedAnalyticsDashboard() {
               value={data.returningVisitorRate}
               icon={Share2}
               color="blue"
-              formatter={(v) => `${v}%`}
-            />
-            <MetricCard
-              title="Page Depth"
-              value={data.pageDepth?.[0]?.depth || 0}
-              icon={FileText}
-              color="purple"
-              formatter={(v) => `${v} pages/session`}
+              formatter={(v) => (v === null ? "–" : `${v}%`)}
             />
           </div>
 
@@ -564,7 +526,7 @@ export default function EnhancedAnalyticsDashboard() {
             </AnimatedCard>
 
             {/* Hourly Distribution */}
-            <AnimatedCard title="Hourly Traffic Distribution">
+            <AnimatedCard title="Hourly Traffic Distribution (UTC)">
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={data.hourlyData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1a293e" />
@@ -629,33 +591,6 @@ export default function EnhancedAnalyticsDashboard() {
                   <Tooltip />
                 </PieChart>
               </ResponsiveContainer>
-            </AnimatedCard>
-
-            {/* Session Duration Distribution */}
-            <AnimatedCard title="Session Duration Distribution">
-              <div className="space-y-3">
-                {data.sessionDuration?.map((duration, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between"
-                  >
-                    <span className="text-navy-300 text-sm">
-                      {duration.range}
-                    </span>
-                    <div className="mx-4 flex flex-1 items-center gap-2">
-                      <div className="bg-navy-600 h-2 flex-1 overflow-hidden rounded-full">
-                        <div
-                          className="bg-neon h-full transition-all duration-1000"
-                          style={{ width: `${duration.percentage}%` }}
-                        />
-                      </div>
-                      <span className="text-foreground text-sm font-medium">
-                        {duration.percentage}%
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </AnimatedCard>
           </div>
 
@@ -825,32 +760,6 @@ export default function EnhancedAnalyticsDashboard() {
                 </PieChart>
               </ResponsiveContainer>
             </AnimatedCard>
-
-            {/* Screen Resolutions */}
-            <AnimatedCard title="Screen Resolutions">
-              <div className="space-y-3">
-                {data.screenResolutions
-                  ?.slice(0, 8)
-                  .map((resolution, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-navy-300 font-mono text-sm">
-                        {resolution.resolution}
-                      </span>
-                      <div className="text-right">
-                        <div className="text-foreground font-medium">
-                          {resolution.percentage}%
-                        </div>
-                        <div className="text-navy-400 text-xs">
-                          {resolution.count} users
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            </AnimatedCard>
           </div>
         </motion.div>
       )}
@@ -990,11 +899,8 @@ export default function EnhancedAnalyticsDashboard() {
                     <h4 className="text-foreground font-medium">
                       {project.title}
                     </h4>
-                    <div className="text-neon text-sm font-medium">
-                      {project.conversionRate}% conversion
-                    </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-4 text-sm">
+                  <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <div className="text-navy-400">Views</div>
                       <div className="text-foreground font-medium">
@@ -1007,19 +913,13 @@ export default function EnhancedAnalyticsDashboard() {
                         {project.uniqueVisitors.toLocaleString()}
                       </div>
                     </div>
-                    <div>
-                      <div className="text-navy-400">Avg. Time</div>
-                      <div className="text-foreground font-medium">
-                        {formatDuration(project.avgTimeOnPage)}
-                      </div>
-                    </div>
                   </div>
                 </div>
               ))}
             </div>
           </AnimatedCard>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6">
             {/* Popular Pages */}
             <AnimatedCard title="Popular Pages">
               <div className="space-y-3">
@@ -1039,54 +939,6 @@ export default function EnhancedAnalyticsDashboard() {
                     </div>
                     <div className="text-foreground ml-2 font-medium">
                       {page.views}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimatedCard>
-
-            {/* Entry Pages */}
-            <AnimatedCard title="Top Entry Pages">
-              <div className="space-y-3">
-                {data.entryPages?.slice(0, 8).map((page, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="text-navy-300 truncate text-sm">
-                        {page.path}
-                      </div>
-                      <div className="text-navy-400 text-xs">
-                        {page.bounceRate}% bounce rate
-                      </div>
-                    </div>
-                    <div className="text-foreground ml-2 font-medium">
-                      {page.entries}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimatedCard>
-
-            {/* Exit Pages */}
-            <AnimatedCard title="Top Exit Pages">
-              <div className="space-y-3">
-                {data.exitPages?.slice(0, 8).map((page, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center justify-between"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="text-navy-300 truncate text-sm">
-                        {page.path}
-                      </div>
-                      <div className="text-xs text-red-400">
-                        {page.exitRate}% exit rate
-                      </div>
-                    </div>
-                    <div className="text-foreground ml-2 font-medium">
-                      {page.exits}
                     </div>
                   </div>
                 ))}
@@ -1150,9 +1002,6 @@ export default function EnhancedAnalyticsDashboard() {
                       <div className="text-foreground font-medium">
                         {referrer.views}
                       </div>
-                      <div className="text-xs text-green-400">
-                        {referrer.conversionRate}% conversion
-                      </div>
                     </div>
                   </div>
                 ))}
@@ -1177,60 +1026,7 @@ export default function EnhancedAnalyticsDashboard() {
                         <div className="text-foreground font-medium">
                           {campaign.views}
                         </div>
-                        <div className="text-xs text-green-400">
-                          {campaign.conversions} conversions
-                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </AnimatedCard>
-          </div>
-        </motion.div>
-      )}
-
-      {/* Real-time Tab */}
-      {activeTab === "realtime" && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-6"
-        >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Active Users */}
-            <AnimatedCard title="Active Users Right Now">
-              <div className="py-8 text-center">
-                <div className="text-neon mb-4 text-6xl font-bold">
-                  {data.activeUsers}
-                </div>
-                <div className="text-navy-300">
-                  Users currently viewing your site
-                </div>
-                <div className="mt-4 flex items-center justify-center gap-2">
-                  <div className="h-3 w-3 animate-pulse rounded-full bg-green-400"></div>
-                  <span className="text-sm text-green-400">Live</span>
-                </div>
-              </div>
-            </AnimatedCard>
-
-            {/* Current Page Views */}
-            <AnimatedCard title="Pages Being Viewed">
-              <div className="space-y-3">
-                {data.currentPageViews?.map((page, index) => (
-                  <div
-                    key={index}
-                    className="bg-navy-700/30 flex items-center justify-between rounded-lg p-3"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="h-2 w-2 animate-pulse rounded-full bg-green-400"></div>
-                      <span className="text-navy-300 text-sm">{page.page}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-green-400" />
-                      <span className="text-foreground font-medium">
-                        {page.activeUsers}
-                      </span>
                     </div>
                   </div>
                 ))}
@@ -1248,31 +1044,6 @@ export default function EnhancedAnalyticsDashboard() {
           className="space-y-6"
         >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Page Depth */}
-            <AnimatedCard title="Page Depth per Session">
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={data.pageDepth}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1a293e" />
-                  <XAxis
-                    dataKey="depth"
-                    stroke="#4a5769"
-                    fontSize={12}
-                    tickFormatter={(depth) => `${depth} pages`}
-                  />
-                  <YAxis stroke="#4a5769" fontSize={12} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: "#152030",
-                      border: "1px solid #1a293e",
-                      borderRadius: "8px",
-                      color: "#f0ebd8",
-                    }}
-                  />
-                  <Bar dataKey="sessions" fill="#74c56b" />
-                </BarChart>
-              </ResponsiveContainer>
-            </AnimatedCard>
-
             {/* Weekly Distribution */}
             <AnimatedCard title="Weekly Traffic Distribution">
               <ResponsiveContainer width="100%" height={250}>
@@ -1338,35 +1109,6 @@ export default function EnhancedAnalyticsDashboard() {
                     </span>
                   </div>
                 ))}
-              </div>
-            </AnimatedCard>
-
-            <AnimatedCard title="User Flow">
-              <div className="space-y-4">
-                <div className="text-center">
-                  <div className="text-neon text-2xl font-bold">
-                    {data.popularPages?.[0]?.views || 0}
-                  </div>
-                  <div className="text-navy-400 text-sm">
-                    Landing Page Views
-                  </div>
-                </div>
-                <div className="flex items-center justify-center">
-                  <div className="bg-navy-500 h-px w-8"></div>
-                  <div className="bg-neon mx-2 h-2 w-2 rounded-full"></div>
-                  <div className="bg-navy-500 h-px w-8"></div>
-                </div>
-                <div className="text-center">
-                  <div className="text-foreground text-xl font-bold">
-                    {Math.round(
-                      (data.popularPages?.[0]?.views || 0) *
-                        (1 - data.bounceRate / 100),
-                    )}
-                  </div>
-                  <div className="text-navy-400 text-sm">
-                    Continued to Browse
-                  </div>
-                </div>
               </div>
             </AnimatedCard>
           </div>
