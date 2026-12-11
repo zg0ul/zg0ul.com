@@ -392,3 +392,32 @@ Branch `feat/seo-discoverability`, on top of `feat/og-images` (PR #6). Uncommitt
 - [x] H. `pnpm seo:check` passes (12 URLs), 1 warning
 - [x] I. docs/discoverability.md
 - [ ] Owner: Coolify www → apex redirect (D2); Search Console + Bing Webmaster
+
+## Portfolio redesign announcement for X
+
+- [x] Capture the live homepage and selected work at desktop and phone widths. Locate the previous production homepage and final brand assets.
+- [x] Export four PNGs covering the homepage, brand, responsive views, and before-and-after comparison. Save the X draft and image descriptions in `assets/social/launch/post.md`.
+- [x] Review all four exports at feed size. Verified PNG dimensions of 1600 × 1000, each under 365 KB, and checked the post length and four image descriptions. The previous homepage uses the November 17 production capture from the redesign audit.
+
+## Portfolio localization
+
+Dropped by the owner on 2026-12-11. The finished Arabic `/ar` version is kept in the git stash "Arabic /ar localization, dropped by owner 2026-12-11" in case it is wanted later.
+
+## Insights step 1: honest admin and readiness (branch `fix/honest-admin-analytics`)
+
+- [x] Analytics stats: remove made-up numbers (random active users and exit rates; session length, page depth, screen sizes, entry and exit pages and "user flow" derived from fixed ratios; conversion figures that were always zero).
+- [x] Fix the comparison window: the previous period is the same length and ends where the current one starts. "All time" has no comparison, and the dashboard says "No earlier period to compare" instead of 0%.
+- [x] Read every row in pages of 1,000, so totals aren't cut off at Supabase's default limit. Database errors now fail the request instead of showing zeros.
+- [x] Returning visitors count unique visitors seen in the previous period (it used to count page views). Hours and weekdays use UTC.
+- [x] Admin home shows "Couldn't load the dashboard" when Supabase fails, instead of zeros.
+- [x] `GET /api/ready` checks the project database (503 when it can't answer). `/api/health` stays the liveness check for Coolify.
+- [x] Verified: `pnpm build`, `tsc`, `pnpm lint`; local production server: `/api/ready` 200, `/api/health` 200, stats 401 without login, `/admin` redirects to login.
+- [ ] Owner: look at `/admin/analytics` while logged in (not checked with a real session).
+- [ ] Owner: after deploy, add an UptimeRobot monitor on `https://zg0ul.com/api/ready`.
+- [x] Owner: Fanak's database (`fanak-db`, formerly `molatrak-staging`) backs up daily to the private R2 bucket `zg0ul-backups`. A restore of one dump into a temporary PostgreSQL 17 passed with no errors (17 tables, 380 transactions, newest from the same day).
+- [ ] Later (skipped for now): an email when a backup fails (Coolify notifications), and a Healthchecks.io check that alerts when no new backup appears for a day.
+- [ ] Owner: back up the PostgreSQL 16 database too, if its data matters.
+- [x] Owner: 2 GB swap added and kept across restarts (2026-12-11).
+- [x] Owner: UptimeRobot monitors on `pasteit.live` and `zg0ul.com` (5-minute checks).
+- [ ] Owner: UptimeRobot monitor on `https://api.fanak.app/health`.
+- [x] Owner: turned off "publicly available" on the two databases with a `-proxy` container and deleted n8n (2026-12-12). From outside, the usual Postgres ports on the VPS are closed; the owner's `docker ps` check confirms the rest.
