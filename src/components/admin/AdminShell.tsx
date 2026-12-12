@@ -10,7 +10,8 @@ import ZMark from "@/components/site/ZMark";
 const links = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/projects", label: "Projects" },
-  { href: "/admin/analytics", label: "Analytics" },
+  { href: "/admin/insights", label: "Insights" },
+  { href: "/admin/analytics", label: "Analytics (old)" },
 ];
 
 // Top bar for every admin page except the login screen.

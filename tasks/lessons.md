@@ -184,3 +184,7 @@ getBoundingClientRect forced it synchronously. Lenis makes this worse, since it 
 ## Check what is already indexed before adding content for crawlers (2026-12-04)
 - Added a full HTML résumé to /resume for "crawlability"; the owner pointed out the same text was already in HTML on Home and About, and Google indexes the linked PDF on its own. Reverted.
 - Rule: before adding page content for SEO, list where that text is already crawlable (other pages' HTML, linked PDFs). Add only what is missing; duplicating it is page weight, not discoverability.
+
+## Never use `git stash` for a quick check when a stash exists (2026-12-12)
+- To compare an old file version I ran `git stash -- tasks/todo.md` then `git stash pop`. The file had no changes, so nothing was stashed, and `pop` applied the owner's saved "Arabic /ar localization" stash onto the branch with conflicts. Restored with `git reset --hard HEAD` and by deleting only the files listed in `stash@{0}^3`. The stash entry was kept.
+- Rule: to see an older version, use `git show <rev>:<path>` into the scratchpad. Never `stash pop` unless I made that stash in the same command chain and checked it was created.
