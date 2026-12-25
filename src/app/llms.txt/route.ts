@@ -32,6 +32,7 @@ ${awards.map((a) => `- ${a.place} place, ${a.title}, ${a.where}`).join("\n")}
 - [About](${SITE}/about): background, awards, education and tools
 - [Résumé](${SITE}/resume): résumé, with a PDF download (${SITE}${contact.resumePdf})
 - [Projects](${SITE}/projects): all projects
+- [Links](${SITE}/links): apps to download and social profiles
 
 ## Projects
 
