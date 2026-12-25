@@ -1,3 +1,4 @@
+import Script from "next/script";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
 import DitherField from "@/components/site/DitherField";
@@ -5,6 +6,13 @@ import MotionRuntime from "@/components/site/MotionRuntime";
 import SmoothScroll from "@/components/site/SmoothScroll";
 import JsonLd from "@/components/site/JsonLd";
 import { siteGraph } from "@/lib/seo/jsonld";
+
+// Insights (github.com/zg0ul/insights). In production Traefik sends /_i/* to
+// the analytics service. In development it loads only when INSIGHTS_DEV_URL
+// is set, and next.config.ts forwards /_i/* there.
+const insights =
+  process.env.NODE_ENV === "production" ||
+  Boolean(process.env.INSIGHTS_DEV_URL);
 
 export default function SiteLayout({
   children,
@@ -28,6 +36,7 @@ export default function SiteLayout({
       <SiteFooter />
       <MotionRuntime />
       <SmoothScroll />
+      {insights && <Script src="/_i/s.js" data-site="zg0ul.com" />}
     </>
   );
 }

@@ -59,6 +59,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Development only: forward the Insights script and events to a local
+  // analytics service (INSIGHTS_DEV_URL=http://127.0.0.1:8790). Production
+  // routes /_i/* to the service in Traefik, before requests reach Next.
+  async rewrites() {
+    const insights = process.env.INSIGHTS_DEV_URL;
+    return isDev && insights
+      ? [{ source: "/_i/:path*", destination: `${insights}/_i/:path*` }]
+      : [];
+  },
   async redirects() {
     // Awards moved into the About page.
     return [

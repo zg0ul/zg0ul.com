@@ -421,3 +421,16 @@ Dropped by the owner on 2026-12-11. The finished Arabic `/ar` version is kept in
 - [x] Owner: UptimeRobot monitors on `pasteit.live` and `zg0ul.com` (5-minute checks).
 - [ ] Owner: UptimeRobot monitor on `https://api.fanak.app/health`.
 - [x] Owner: turned off "publicly available" on the two databases with a `-proxy` container and deleted n8n (2026-12-12). From outside, the usual Postgres ports on the VPS are closed; the owner's `docker ps` check confirms the rest.
+
+## Insights step 2: own analytics service and admin page (branch `feat/insights-page`)
+
+- [x] Service and tracking script in the public repo [zg0ul/insights](https://github.com/zg0ul/insights) (MIT). CI runs format, lint, types and 47 tests against Postgres 17, and builds the Docker image.
+- [x] Docker image checked locally: migrates, creates partitions, serves `/_i/s.js`, healthy. The country database download now works on Alpine.
+- [x] Portfolio: `/_i/s.js` on public pages only (not admin). Development loads it only with `INSIGHTS_DEV_URL`, which `next.config.ts` forwards.
+- [x] `/admin/insights`: site and period pickers, six totals with the change against the previous period, a visitors or pageviews chart with a table view, and pages, sources, entry pages, countries, devices, browsers, OS and events. `/admin/analytics` stays as "Analytics (old)" for the comparison.
+- [x] Verified locally with real headless Chrome on the dev site: three pages with a LinkedIn tag were recorded with paths, source and time on screen. The old tracker's calls were held by a local proxy, so no test visits reached Supabase. Screenshots at 1440 px and 390 px used synthetic data in a throwaway database.
+- [ ] Owner approval: create the Insights Postgres 17 in Coolify and deploy the service (env: `DATABASE_URL`, `STATS_TOKEN`), with R2 backups.
+- [ ] Route `Host(zg0ul.com) && PathPrefix(/_i)` to the service in Traefik **before** this branch is deployed, or the script 404s.
+- [ ] Portfolio env on Coolify: `INSIGHTS_API_URL` (service address on the internal network) and `INSIGHTS_STATS_TOKEN` (same value as `STATS_TOKEN`).
+- [ ] Register the site: `pnpm site add zg0ul.com "zg0ul.com" zg0ul.com www.zg0ul.com`. Owner opens `https://zg0ul.com/?insights-ignore=1` once on each device.
+- [ ] After 1–2 weeks side by side: remove the old tracker, its API routes and `/admin/analytics`; decide whether to copy the old Supabase rows.
