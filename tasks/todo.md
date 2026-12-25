@@ -420,4 +420,4 @@ Dropped by the owner on 2026-12-11. The finished Arabic `/ar` version is kept in
 - [x] Owner: 2 GB swap added and kept across restarts (2026-12-11).
 - [x] Owner: UptimeRobot monitors on `pasteit.live` and `zg0ul.com` (5-minute checks).
 - [ ] Owner: UptimeRobot monitor on `https://api.fanak.app/health`.
-- [x] Owner: turned off "publicly available" on the two databases with a `-proxy` container and deleted n8n (2026-12-12). From outside, the usual Postgres ports on the VPS are closed; the owner's `docker ps` check confirms the rest.
+- [x] Owner: turned off "publicly available" on the two databases with a `-proxy` container and deleted n8n (2026-12-12). Checked: no database proxy containers, no n8n containers or volumes, no database port listening on the server; from outside only 22/80/443 answer (Hostinger firewall). Coolify's 8000/6001/6002 and Traefik's 8080 listen but the firewall drops them.
