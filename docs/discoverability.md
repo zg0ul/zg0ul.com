@@ -63,7 +63,10 @@ Everything is allowed except `/admin` and `/api/`. That includes:
    It fails on wrong canonicals, duplicate titles, conflicting robots metas,
    broken JSON-LD, non-200 sitemap URLs and spaceless h1s. It warns on
    project descriptions under 50 characters (fix those in the admin).
-5. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
+5. **Links page** (`/links`, the link for social bios): add an app in
+   `src/content/links.ts`, with its icon in `public/assets/images/apps`. Add a
+   profile in `socials` (`src/content/profile.ts`), which also feeds `sameAs`.
+6. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
    it from the sitemap. Never list a redirecting URL in the sitemap.
 
 ## Knowledge base → site publishing (design, not built)

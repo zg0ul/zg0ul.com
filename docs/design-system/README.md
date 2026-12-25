@@ -69,6 +69,7 @@ zg0ul is Mohammad Zgoul's personal brand: a full-stack engineer who builds web p
 ## Iconography
 - UI icons are lucide-react at stroke 2.2 and 16px (`ArrowRight` on the primary button). Use outline style only, in the text colour.
 - Tool and technology logos come from the repo's `TechIcons` set and `public/assets/icons`. They are shown as chips (`chip` text on a 12% tint of the tool's own colour with a 30% border) or as words in the toolbox drum.
+- Social and store buttons on `/links` carry that brand's logo from `react-icons/fa6`, in the text colour.
 - No emoji, and no icon used purely as decoration.
 
 ## Logo
