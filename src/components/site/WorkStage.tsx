@@ -5,17 +5,20 @@ import Link from "next/link";
 import { ViewTransition, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Names, { Name } from "@/components/site/Names";
+import { textIn, type LocalProject } from "@/lib/case-studies";
 import { paint, reveal } from "@/lib/dither";
 
 export type WorkRow = {
   key: string;
   title: string;
+  titleLang: LocalProject["titleLang"];
   groups: string[];
   year: string;
   href: string;
   slug: string;
   image?: string | null;
-  blurb?: string;
+  blurb: string;
+  blurbLang: LocalProject["summaryLang"];
   tags?: string[];
 };
 
@@ -191,6 +194,7 @@ export default function WorkStage({
               const num = String(i + 1).padStart(2, "0");
               const title = (
                 <span
+                  lang={row.titleLang}
                   dir="auto"
                   className="wst-name"
                   data-shared={`project-title-${row.slug}`}
@@ -221,7 +225,7 @@ export default function WorkStage({
                       </ViewTransition>
                     </h3>
                     {row.blurb && (
-                      <p className="wp-blurb" lang="en" dir="ltr">
+                      <p className="wp-blurb" {...textIn(row.blurbLang)}>
                         {row.blurb}
                       </p>
                     )}
@@ -281,7 +285,11 @@ export default function WorkStage({
                         </span>
                       </ViewTransition>
                     ) : (
-                      <span className="wp-cover project-lettering" dir="ltr">
+                      <span
+                        className="wp-cover project-lettering"
+                        lang={row.titleLang}
+                        dir="ltr"
+                      >
                         {row.title}
                       </span>
                     )}

@@ -16,11 +16,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/links",
   ];
   return [
-    // English only: the Arabic project pages show the same English text
-    ...projects.map((p) => ({
-      url: languages("/projects/" + p.slug).en,
-      lastModified: p.updated_at ?? p.created_at,
-    })),
+    // An Arabic project page is listed once it has its own article
+    ...projects.flatMap((p) => {
+      const pair = languages("/projects/" + p.slug);
+      const lastModified = p.updated_at ?? p.created_at;
+      return p.long_description_ar
+        ? [pair.en, pair.ar].map((url) => ({
+            url,
+            lastModified,
+            alternates: { languages: pair },
+          }))
+        : { url: pair.en, lastModified };
+    }),
     ...pages.flatMap((path) => {
       const pair = languages(path);
       return [pair.en, pair.ar].map((url) => ({

@@ -1,7 +1,8 @@
 import identity from "@/content/identity.json";
 import { contact, education, skills } from "@/content/profile";
 import { SITE } from "@/lib/og/meta";
-import { techName, type Project } from "@/lib/projects";
+import { inLanguage, type Project } from "@/lib/case-studies";
+import { techName } from "@/lib/project-display";
 
 const PERSON_ID = SITE + "/#person";
 const WEBSITE_ID = SITE + "/#website";
@@ -61,8 +62,12 @@ export function profilePageGraph(ar: boolean) {
   ]);
 }
 
-export function projectGraph(p: Project) {
-  const base = SITE + "/projects";
+export function projectGraph(project: Project, ar: boolean) {
+  // Without an Arabic article the Arabic page points search engines to the
+  // English one, so it describes that one.
+  const own = ar && !!project.long_description_ar;
+  const p = inLanguage(project, own);
+  const base = SITE + (own ? "/ar" : "") + "/projects";
   const url = base + "/" + p.slug;
   return graph([
     {
@@ -71,7 +76,7 @@ export function projectGraph(p: Project) {
       url,
       name: p.title,
       description: p.short_description,
-      inLanguage: "en",
+      inLanguage: own ? "ar" : "en",
       ...((p.github_url || p.live_url) && {
         sameAs: [p.github_url, p.live_url].filter(Boolean),
       }),
@@ -91,7 +96,7 @@ export function projectGraph(p: Project) {
         {
           "@type": "ListItem",
           position: 1,
-          name: "Projects",
+          name: own ? "المشاريع" : "Projects",
           item: base,
         },
         { "@type": "ListItem", position: 2, name: p.title, item: url },

@@ -3,6 +3,7 @@
 // Next, so scripts/check-case-studies.ts can run it directly.
 
 const dashboard = process.env.DASHBOARD_URL ?? "https://dashboard.zg0ul.com";
+export const DASHBOARD = new URL(dashboard).origin;
 export const CASES_URL = new URL("/public/case-studies", dashboard).href;
 export const imageUrl = (name: string) =>
   new URL("/case-images/" + name, dashboard).href;
@@ -17,7 +18,7 @@ export const imageNames = (projects: Project[]) => [
   ...new Set(
     projects.flatMap((p) =>
       [
-        ...`${p.featured_image}\n${p.long_description}`.matchAll(
+        ...`${p.featured_image}\n${p.long_description}\n${p.long_description_ar}`.matchAll(
           new RegExp(`/case-images/(${NAME})`, "g"),
         ),
       ].map((match) => match[1]),
@@ -31,6 +32,10 @@ export interface Project {
   slug: string;
   short_description: string;
   long_description: string | null;
+  /** Null where no Arabic has been written yet. */
+  title_ar: string | null;
+  short_description_ar: string | null;
+  long_description_ar: string | null;
   featured_image: string | null;
   github_url: string | null;
   live_url: string | null;
@@ -49,6 +54,8 @@ const like = (re: RegExp) => (v: unknown) => string(v) && re.test(v as string);
 const time = like(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/);
 const day = (v: unknown) => v === null || like(/^\d{4}-\d\d-\d\d$/)(v);
 const link = like(/^(?:https?:\/\/\S+)?$/);
+// A dashboard from before Arabic text leaves these out.
+const arabic = (v: unknown) => v === undefined || string(v);
 const tags = (v: unknown) => Array.isArray(v) && v.every(text);
 
 // Every field a page uses, and what it must look like.
@@ -58,6 +65,9 @@ const fields: Record<keyof CaseStudy, (v: unknown) => boolean> = {
   title: text,
   summary: text,
   article: string,
+  titleAr: arabic,
+  summaryAr: arabic,
+  articleAr: arabic,
   cover: like(new RegExp(`^(?:/case-images/${NAME})?$`)),
   github: link,
   website: link,
@@ -74,6 +84,9 @@ interface CaseStudy {
   title: string;
   summary: string;
   article: string;
+  titleAr?: string;
+  summaryAr?: string;
+  articleAr?: string;
   cover: string;
   github: string;
   website: string;
@@ -90,6 +103,73 @@ const isCase = (c: unknown): c is CaseStudy =>
   typeof c === "object" &&
   c !== null &&
   Object.entries(fields).every(([name, valid]) => valid(c[name as never]));
+
+const toProject = (c: CaseStudy): Project => ({
+  id: c.slug,
+  slug: c.slug,
+  title: c.title,
+  short_description: c.summary,
+  long_description: c.article || null,
+  title_ar: c.titleAr?.trim() || null,
+  short_description_ar: c.summaryAr?.trim() || null,
+  long_description_ar: c.articleAr?.trim() || null,
+  featured_image: c.cover || null,
+  github_url: c.github || null,
+  live_url: c.website || null,
+  categories: c.categories,
+  technologies: c.technologies,
+  featured: c.featured,
+  start_date: c.startDate,
+  end_date: c.endDate,
+  created_at: c.createdAt,
+  updated_at: c.updatedAt,
+});
+
+/** A draft can be unfinished: whatever is missing or unusable stays blank. */
+export function readDraft(draft: unknown): Project {
+  const given = (draft ?? {}) as Record<string, unknown>;
+  const usable = Object.entries(fields)
+    .filter(([name, valid]) => valid(given[name]))
+    .map(([name]) => [name, given[name]]);
+  return toProject({
+    slug: "draft",
+    title: "",
+    summary: "",
+    article: "",
+    cover: "",
+    github: "",
+    website: "",
+    categories: [],
+    technologies: [],
+    featured: false,
+    startDate: null,
+    endDate: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    ...Object.fromEntries(usable),
+  });
+}
+
+type Lang = "en" | "ar";
+export const textIn = (lang: Lang) =>
+  ({ lang, dir: lang === "ar" ? "rtl" : "ltr" }) as const;
+
+/** The words a page shows. Whatever has no Arabic yet stays in English. */
+export function inLanguage(p: Project, ar: boolean) {
+  const title = ar ? p.title_ar : null;
+  const summary = ar ? p.short_description_ar : null;
+  const article = ar ? p.long_description_ar : null;
+  return {
+    ...p,
+    title: title ?? p.title,
+    titleLang: (title ? "ar" : "en") as Lang,
+    short_description: summary ?? p.short_description,
+    summaryLang: (summary ? "ar" : "en") as Lang,
+    long_description: article ?? p.long_description,
+    articleLang: (article ? "ar" : "en") as Lang,
+  };
+}
+export type LocalProject = ReturnType<typeof inLanguage>;
 
 /** Newest work first; work without an end date comes last. */
 const byEnd = (a: Project, b: Project) =>
@@ -112,23 +192,7 @@ export function readAnswer(answer: unknown): Snapshot {
     !cases.every(isCase)
   )
     throw new Error("Unexpected case study list from the dashboard");
-  const projects = cases.map((c) => ({
-    id: c.slug,
-    slug: c.slug,
-    title: c.title,
-    short_description: c.summary,
-    long_description: c.article || null,
-    featured_image: c.cover || null,
-    github_url: c.github || null,
-    live_url: c.website || null,
-    categories: c.categories,
-    technologies: c.technologies,
-    featured: c.featured,
-    start_date: c.startDate,
-    end_date: c.endDate,
-    created_at: c.createdAt,
-    updated_at: c.updatedAt,
-  }));
+  const projects = cases.map(toProject);
   return { version: version as string, projects: projects.sort(byEnd) };
 }
 

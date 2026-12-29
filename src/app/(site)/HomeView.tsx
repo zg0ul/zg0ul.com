@@ -6,7 +6,8 @@ import Numbers from "@/sections/home/Numbers";
 import Contact from "@/sections/home/Contact";
 import Toolbox from "@/sections/home/Toolbox";
 import type { WorkRow } from "@/components/site/WorkStage";
-import { getProjects, toCard } from "@/lib/projects";
+import { toCard } from "@/lib/project-display";
+import { getProjects } from "@/lib/projects";
 
 export default async function HomePage({ ar }: { ar: boolean }) {
   const projects = await getProjects();
@@ -20,12 +21,14 @@ export default async function HomePage({ ar }: { ar: boolean }) {
   const rows: WorkRow[] = selected.map((p) => ({
     key: p.slug,
     title: p.title,
+    titleLang: p.titleLang,
     groups: p.groups,
     year: p.year,
     href: `${ar ? "/ar" : ""}/projects/${p.slug}`,
     slug: p.slug,
     image: p.image,
     blurb: p.short,
+    blurbLang: p.shortLang,
     tags: p.tech.slice(0, 3),
   }));
 

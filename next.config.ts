@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { DASHBOARD } from "./src/lib/case-studies";
 
 const local = process.env.M02_LOCAL === "1";
 // Classic is the primary site, so an ordinary build is indexable without extra
@@ -14,7 +15,7 @@ const isDev = process.env.NODE_ENV !== "production";
 // 'unsafe-inline' scripts are needed for Next's inline bootstrap without
 // per-request nonces (nonces would force every page to render dynamically).
 // Everything else is locked to this origin.
-const csp = [
+const csp = (framedBy: string) => [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
@@ -23,7 +24,7 @@ const csp = [
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "frame-src 'none'",
-  "frame-ancestors 'none'",
+  `frame-ancestors ${framedBy}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -32,7 +33,7 @@ const csp = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
+  { key: "Content-Security-Policy", value: csp("'none'") },
   ...(local
     ? []
     : [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]),
@@ -40,7 +41,6 @@ const securityHeaders = [
     ? []
     : [{ key: "X-Robots-Tag", value: "noindex" }]),
   { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
@@ -74,6 +74,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Only the dashboard may frame a page, and only the draft preview.
+      {
+        source: "/((?!(?:ar/)?preview$).*)",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
+      {
+        source: "/:locale(ar)?/preview",
+        headers: [
+          { key: "Content-Security-Policy", value: csp(DASHBOARD) },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
       {
         source: "/admin/:path*",
         headers: [{ key: "Cache-Control", value: "no-store" }],

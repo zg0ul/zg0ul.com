@@ -1132,12 +1132,12 @@
   }
   .case-prose ul > li {
     position: relative;
-    padding-left: 22px;
+    padding-inline-start: 22px;
   }
   .case-prose ul > li::before {
     content: "";
     position: absolute;
-    left: 2px;
+    inset-inline-start: 2px;
     top: 0.7em;
     width: 6px;
     height: 6px;
@@ -1146,7 +1146,7 @@
   }
   .case-prose ol {
     list-style: decimal;
-    padding-left: 1.3em;
+    padding-inline-start: 1.3em;
   }
   .case-prose ol > li::marker {
     color: var(--color-neon);
@@ -1158,6 +1158,11 @@
     border-radius: 20px;
     border: 1px solid var(--color-line);
     margin: 1.4em 0;
+  }
+  /* Code reads left to right, also inside an Arabic article. */
+  .case-prose :is(pre, code) {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
   .case-prose code {
     font-family: var(--font-mono);
@@ -1190,7 +1195,7 @@
   }
   .case-prose th,
   .case-prose td {
-    text-align: left;
+    text-align: start;
     padding: 12px 14px;
     border-bottom: 1px solid var(--color-line);
   }
@@ -1224,7 +1229,7 @@
     margin: 0;
   }
   .case-prose .cs-block ul > li {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
   .case-prose .cs-block ul > li::before {
     content: none;
@@ -1259,6 +1264,9 @@
   }
   .case-prose .anno-track {
     margin: 3em 0 3em -324px;
+  }
+  [dir="rtl"] > .anno-track {
+    margin: 3em -324px 3em 0;
   }
   .case-prose ol.anno-notes,
   .case-prose ol.anno-side {
@@ -1324,8 +1332,8 @@
   }
   .case-prose blockquote {
     margin: 1.4em 0;
-    padding-left: 20px;
-    border-left: 2px solid var(--color-neon);
+    padding-inline-start: 20px;
+    border-inline-start: 2px solid var(--color-neon);
     color: var(--color-body);
   }
 
@@ -2484,6 +2492,9 @@ html.lenis.lenis-smooth {
 :lang(ar).resume-section :is(h3, dd, p, li) {overflow-wrap:anywhere;}
 :lang(ar) .resume-section li + li {margin-block-start:0.8em;}
 :lang(ar) #cs-title {letter-spacing:normal;}
+/* Spacing between letters breaks joined Arabic words, also inside content blocks. */
+.case-prose [lang="ar"] * {letter-spacing:normal;}
+.case-prose [lang="ar"] :is(p, li, td, figcaption) {line-height:1.8;}
 :lang(ar) .cs-toc-m summary {text-transform:none;}
 [dir="rtl"] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-arrow-up-right) {
   scale:-1 1;
@@ -2555,16 +2566,16 @@ html:not(.js) .site-nav nav .nl {padding-inline:8px;}
 
 /* ---------- cursor: a small arrow, neon over anything clickable ----------
    The browser draws it, so it never lags and needs no JavaScript. Public pages
-   only (.dither). Text fields keep the text cursor. Images: scripts/render-cursors.mjs.
+   (.dither) and the dashboard's preview of them. Text fields keep the text cursor. Images: scripts/render-cursors.mjs.
    Unlayered, so it wins over component and utility cursors. */
-html:has(.dither) {
+html:has(.dither, .draft-preview) {
   cursor: url("/assets/cursor/point.png") 2 2, auto;
   cursor: image-set(url("/assets/cursor/point.png") 1x, url("/assets/cursor/point@2x.png") 2x) 2 2, auto;
 }
-html:has(.dither) :is(a, button, summary, label, select) {
+html:has(.dither, .draft-preview) :is(a, button, summary, label, select) {
   cursor: url("/assets/cursor/link.png") 2 2, pointer;
   cursor: image-set(url("/assets/cursor/link.png") 1x, url("/assets/cursor/link@2x.png") 2x) 2 2, pointer;
 }
-html:has(.dither) :disabled {
+html:has(.dither, .draft-preview) :disabled {
   cursor: not-allowed;
 }

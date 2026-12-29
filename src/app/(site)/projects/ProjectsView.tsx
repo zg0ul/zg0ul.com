@@ -1,7 +1,8 @@
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
 import ProjectBrowser from "@/components/site/ProjectBrowser";
-import { getProjects, toCard } from "@/lib/projects";
+import { toCard } from "@/lib/project-display";
+import { getProjects } from "@/lib/projects";
 
 export default async function ProjectsPage({ ar }: { ar: boolean }) {
   const projects = (await getProjects()).map((p) => toCard(p, ar));

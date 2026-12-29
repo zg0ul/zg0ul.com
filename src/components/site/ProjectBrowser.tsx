@@ -15,7 +15,8 @@ import Names, { Name } from "@/components/site/Names";
 import { Arrival } from "@/components/site/PageArrival";
 import { paint, reveal } from "@/lib/dither";
 import { cn } from "@/lib/utils";
-import type { ProjectCardData } from "@/lib/projects";
+import { textIn } from "@/lib/case-studies";
+import type { ProjectCardData } from "@/lib/project-display";
 
 // One cover in the preview. It stays hidden until its dither is ready, so the
 // previous cover never flashes to an empty frame, then resolves into the image.
@@ -65,7 +66,11 @@ function Cover({
           <canvas ref={cv} />
         </>
       ) : (
-        <span className="project-lettering absolute inset-0" dir="ltr">
+        <span
+          className="project-lettering absolute inset-0"
+          lang={p.titleLang}
+          dir="ltr"
+        >
           {p.title}
         </span>
       )}
@@ -188,6 +193,7 @@ export default function ProjectBrowser({
                 ) : (
                   <span
                     className="px-thumb project-lettering"
+                    lang={p.titleLang}
                     dir="ltr"
                     aria-hidden="true"
                   >
@@ -206,6 +212,7 @@ export default function ProjectBrowser({
                     default="none"
                   >
                     <bdi
+                      lang={p.titleLang}
                       className="inline-block"
                       data-shared={`project-title-${p.slug}`}
                     >
@@ -217,7 +224,7 @@ export default function ProjectBrowser({
               <p className="px-meta">
                 <Names names={p.groups} year={p.year} />
               </p>
-              <p className="px-blurb" lang="en" dir="ltr">
+              <p className="px-blurb" {...textIn(p.shortLang)}>
                 {p.short}
               </p>
               <ArrowUpRight
@@ -259,7 +266,7 @@ export default function ProjectBrowser({
               <p className="px-meta">
                 <Names names={current.groups} year={current.year} />
               </p>
-              <p className="wp-blurb" lang="en" dir="ltr">
+              <p className="wp-blurb" {...textIn(current.shortLang)}>
                 {current.short}
               </p>
               <ul className="wp-tags">
