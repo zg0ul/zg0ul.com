@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — Project text belongs to the CMS, never to the code
 
-I put 17 projects' text in source files, including eight unpublished ones, and committed it to a branch of this public repo before Mohammad knew. If the CMS lacks a field (Arabic text, a project not uploaded yet), show less and say so. Never fill the gap from the code. `scripts/classic-check.mjs` now fails on it.
+I put 17 projects' text in source files, including eight unpublished ones, and committed it to a branch of this public repo before Mohammad knew. If the CMS lacks a field (Arabic text, a project not uploaded yet), show less and say so. Never fill the gap from the code. Saved copies for tests count too: they went into the PR and had to come out again.
 
 ## 2026-12-29 — Back is not a link, and it was never tested as one
 

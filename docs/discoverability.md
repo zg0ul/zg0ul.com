@@ -56,7 +56,6 @@ Everything is allowed except `/admin` and `/api/`. That includes:
    lives there, never in this repo. The CMS holds English only, so
    `/ar/projects/[slug]` shows Arabic menus around the English text, points its
    canonical at the English page and stays out of the sitemaps.
-   `scripts/classic-check.mjs` fails if project text returns to the code.
 3. **Profile changes**: edit `src/content/profile.ts` for the profile and structured data.
    For the résumé, edit `src/content/resume.json` (Arabic: `resume-ar.ts`), then run
    `node scripts/render-public-resume.mjs` to update the PDF file and check its page breaks.

@@ -11,7 +11,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "classic": "M021_RC=1 PORTFOLIO_PHASE=current CLASSIC_DIST=.next-rc-review node scripts/classic-local.mjs",
     "seo:check": "node scripts/seo-check.mjs",
     "admin:setup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin-setup.mjs",
     "admin:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-admin-auth.mjs",
