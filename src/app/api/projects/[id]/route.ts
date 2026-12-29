@@ -2,7 +2,8 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { PROJECTS_TAG } from "@/lib/projects";
+import { validProjectSlug, hasProjectText } from "@/lib/project-slug";
+import { PROJECTS_TAG, publicCmsProject } from "@/lib/projects";
 import {
   checkAdminAPIAuth,
   createUnauthorizedResponse,
@@ -17,24 +18,13 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const supabase = createAdminClient();
-
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) {
-      console.error("Error fetching project:", error);
-      return NextResponse.json({ error: error.message }, { status: 500 });
-    }
-
-    return NextResponse.json(data);
-  } catch (error: any) {
-    console.error("Unexpected error in GET /api/projects/[id]:", error);
+    const project = await publicCmsProject(id);
+    return project
+      ? NextResponse.json(project)
+      : NextResponse.json({ error: "Project not found" }, { status: 404 });
+  } catch {
     return NextResponse.json(
-      { error: error.message || "Failed to fetch project" },
+      { error: "Failed to fetch project" },
       { status: 500 },
     );
   }
@@ -56,6 +46,19 @@ export async function PUT(
 
     // Parse the request body
     const body = await request.json();
+    if (
+      !body ||
+      typeof body !== "object" ||
+      Array.isArray(body) ||
+      ("slug" in body && !validProjectSlug(body.slug)) ||
+      ("title" in body && !hasProjectText(body.title)) ||
+      ("short_description" in body && !hasProjectText(body.short_description))
+    ) {
+      return NextResponse.json(
+        { error: "Invalid project slug, title or summary" },
+        { status: 400 },
+      );
+    }
 
     // Initialize Supabase client with admin privileges
     const supabase = createAdminClient();

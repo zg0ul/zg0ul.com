@@ -55,7 +55,7 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
               aria-expanded={isOpen}
               aria-controls={`xp-${i}`}
               onClick={() => toggle(i)}
-              className={`grid w-full gap-x-8 gap-y-2 px-2 py-7 text-left md:items-baseline md:px-6 ${cols}`}
+              className={`grid w-full gap-x-8 gap-y-2 px-2 py-7 text-start md:items-baseline md:px-6 ${cols}`}
             >
               <span
                 className={`text-[15px] tabular-nums ${i === 0 ? "text-neon" : "text-dim"}`}
@@ -68,14 +68,13 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
                 </span>
                 <span className="text-body mt-1 block text-[15px]">
                   {r.title}
-                  {r.meta && ` · ${r.meta}`}
                 </span>
               </span>
-              <span className="text-body pr-12 text-base leading-relaxed md:pr-0">
-                {r.short}
+              <span className="text-body pe-12 text-base leading-relaxed md:pe-0">
+                {r.detail}
               </span>
               <span
-                className="xp-toggle border-line-strong absolute top-7 right-2 inline-flex size-11 items-center justify-center rounded-full border md:static md:justify-self-end"
+                className="xp-toggle border-line-strong absolute end-2 top-7 inline-flex size-11 items-center justify-center rounded-full border md:static md:justify-self-end"
                 aria-hidden="true"
               >
                 <Plus className="size-4" />
@@ -92,17 +91,6 @@ export default function ExperienceRows({ roles }: { roles: Role[] }) {
                 <div className={`grid gap-x-8 px-2 pb-8 md:px-6 ${cols}`}>
                   <span className="hidden md:block" />
                   <div className="md:col-span-2">
-                    <ul className="text-body flex flex-col gap-2.5 text-[15px] leading-relaxed">
-                      {r.bullets.map((b) => (
-                        <li key={b} className="flex gap-3">
-                          <span
-                            className="bg-neon mt-2.5 size-1.5 flex-none rounded-full"
-                            aria-hidden="true"
-                          />
-                          {b}
-                        </li>
-                      ))}
-                    </ul>
                     <div className="mt-5 flex flex-wrap gap-1.5">
                       {r.stack.map((t) => (
                         <span key={t} className="pill">

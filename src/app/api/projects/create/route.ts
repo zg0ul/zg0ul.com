@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { PROJECTS_TAG } from "@/lib/projects";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { CreateProjectPayload } from "@/lib/supabase/types";
+import type { ProjectType } from "@/types/project";
+import { validProjectSlug, hasProjectText } from "@/lib/project-slug";
 import {
   checkAdminAPIAuth,
   createUnauthorizedResponse,
@@ -15,12 +16,14 @@ export async function POST(request: NextRequest) {
       return createUnauthorizedResponse();
     }
     // Parse the project data from the request
-    const projectData: CreateProjectPayload = await request.json();
+    const projectData: ProjectType = await request.json();
 
     // Validate required fields
     if (
-      !projectData.title ||
-      !projectData.slug ||
+      !hasProjectText(projectData.title) ||
+      !validProjectSlug(projectData.slug) ||
+      !hasProjectText(projectData.short_description) ||
+      !Array.isArray(projectData.technologies) ||
       projectData.technologies.length === 0
     ) {
       return NextResponse.json(

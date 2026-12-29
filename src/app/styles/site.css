@@ -421,15 +421,12 @@
     transform: scaleX(1);
     transform-origin: left;
   }
-  .scroll-prog {
-    position: fixed;
-    inset: 0 0 auto;
-    height: 2px;
-    z-index: 60;
-    background: var(--color-neon);
-    transform-origin: left;
-    transform: scaleX(var(--p, 0));
-    pointer-events: none;
+  @media (max-width: 389px) {
+    .hero-exit .btn {
+      padding-inline: clamp(10px, 4vw, 16px);
+      gap: 6px;
+      font-size: 14px;
+    }
   }
 
   /* ---------- buttons, pills, tags ---------- */
@@ -813,81 +810,6 @@
   .mail:hover::after {
     transform: scaleX(1);
   }
-  /* ---------- custom cursor (only after Cursor mounts on a fine pointer) ---------- */
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
-  .cur {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 100;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .cdot {
-    transition:
-      transform 30ms linear,
-      opacity 0.3s;
-  }
-  .cring {
-    transition:
-      transform 0.32s var(--ease-out),
-      opacity 0.3s;
-  }
-  .cdot i {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    border-radius: 50%;
-    background: var(--color-neon);
-    transition: transform 0.3s;
-  }
-  .cring i {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    margin: -20px 0 0 -20px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--color-neon) 55%, transparent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-style: normal;
-    transition:
-      transform 0.4s var(--ease-out),
-      background 0.3s,
-      border-color 0.3s;
-  }
-  .cring i b {
-    font-family: var(--font-sans);
-    font-size: 5px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: var(--color-background);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .cring[data-mode="link"] i {
-    transform: scale(1.5);
-    background: color-mix(in srgb, var(--color-neon) 12%, transparent);
-  }
-  .cring[data-mode="view"] i {
-    transform: scale(2.3);
-    background: var(--color-neon);
-    border-color: var(--color-neon);
-  }
-  .cring[data-mode="view"] i b {
-    opacity: 1;
-  }
-  .cdot[data-mode="view"] i,
-  .cdot[data-mode="link"] i {
-    transform: scale(0);
-  }
-
   /* ---------- dither background (components/site/DitherField) ---------- */
   .dither {
     position: fixed;
@@ -1411,30 +1333,26 @@
   }
 
   /* ---------- résumé ---------- */
-  .js .paper-in {
-    animation: paper-in 1.2s var(--ease-out) both;
-    animation-delay: calc(var(--base) + 0.8s);
+  .resume-section {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--color-line);
+    overflow-wrap: anywhere;
   }
-  /* No fade here either: the first résumé page is the LCP image. */
-  @keyframes paper-in {
-    from {
-      transform: translateY(80px) rotateX(18deg) scale(0.96);
+  .resume-section h2 {
+    font: 700 clamp(32px, 3.2vw, 44px)/1 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .resume-section :is(dd, p, ul) {
+    font: 400 clamp(16px, 1.25vw, 18px)/1.6 var(--font-reading);
+    color: var(--color-body);
+  }
+  @media (min-width: 1024px) {
+    .resume-section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 64px;
     }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  .dl-pill {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    z-index: 40;
-    transform: translate(-50%, 160%);
-    transition: transform 0.6s var(--ease-out);
-  }
-  html[data-deep] .dl-pill {
-    transform: translate(-50%, 0);
   }
 
   /* ---------- page transitions (React <ViewTransition>, see (site)/template.tsx) ---------- */
@@ -1513,6 +1431,29 @@
     }
   }
 
+  /* ---------- returning (PageArrival): Back, Forward or the breadcrumb ----------
+     The visitor has seen this page: no entrance replays, it is simply there. */
+  [data-arrival]
+    :is(.ch, .up, .cell, .tchip, .hero-in, .hero-in-fade, .clip, .zoom) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  .js .px-list[data-still] .px-row {
+    animation: none;
+  }
+  [data-landing],
+  [data-landing] * {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-arrival="back"] {
+      animation: vt-fade 240ms ease-out;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-old(*),
@@ -1523,7 +1464,6 @@
     .js .up,
     .js .cell,
     .js .tchip,
-    .js .paper-in,
     .js .hero-in {
       animation: none !important;
       opacity: 1 !important;
@@ -1566,17 +1506,68 @@
 }
 
 /* ---------- home work stage (Resolve) ----------
-   Unpinned (no JS, reduced motion): a stacked list. Pinned: one panel per
+   Unpinned: horizontal scroll snapping. Pinned: one panel per
    screen; [data-active] swaps play on CSS timers, never scrubbed by scroll. */
 @layer components {
-  .wstage-in {
+  .wstage:not([data-pinned]) .wstage-in {
+    display: flex;
+    align-items: flex-start;
+    contain: paint;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .wstage:not([data-pinned]) .wpanel {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .js .wstage-in {
+    scrollbar-width: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wstage:not([data-pinned]) .wstage-in {
+      scroll-behavior: smooth;
+    }
+  }
+  .wstage-head:has(+ .work-controls) {
+    margin-bottom: 16px;
+  }
+  .work-controls {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .js .work-controls {
+    display: flex;
+  }
+  .work-controls button {
     display: grid;
-    gap: clamp(56px, 10vh, 120px);
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 50%;
+    background: var(--color-background);
+    cursor: pointer;
+  }
+  .work-controls button:disabled {
+    color: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+    cursor: default;
+  }
+  .work-controls button:enabled:hover {
+    color: var(--color-neon);
+  }
+  .wp-blurb,
+  .hello-body {
+    font-family: var(--font-reading);
+    font-weight: 400;
   }
   .wpanel {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(24px, 4vw, 64px);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: clamp(24px, 3vw, 48px);
     align-items: center;
   }
   .wp-text {
@@ -1587,6 +1578,9 @@
     gap: 16px;
   }
   .wp-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font: 500 13px/1.4 var(--font-sans);
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1598,7 +1592,8 @@
   }
   .wp-title {
     font-family: var(--font-display);
-    font-size: clamp(44px, 5.6vw, 92px);
+    font-size: clamp(44px, 4.5vw, 72px);
+    overflow-wrap: anywhere;
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.035em;
@@ -1623,11 +1618,33 @@
     gap: 6px;
   }
   .wp-tags li {
+    display: flex;
     padding: 5px 11px;
     border: 1px solid var(--color-line-strong);
     border-radius: 999px;
     font-size: 12.5px;
     color: var(--color-body);
+  }
+  /* a category or technology with its icon (Names) */
+  .names {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 12px;
+  }
+  .names > span {
+    display: flex;
+  }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .name-i {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
   }
   .wp-link {
     display: inline-flex;
@@ -1809,41 +1826,178 @@
       font-size: 16px;
     }
   }
-  /* phones, pinned: head on one row, shorter copy, so a panel fits one screen */
-  @media (max-width: 767px) {
-    .wstage[data-pinned] .wstage-head {
-      flex-wrap: nowrap;
-      align-items: flex-end;
-      gap: 12px;
-    }
-    .wstage[data-pinned] .wstage-head h2 {
-      font-size: clamp(30px, 8.6vw, 40px);
-    }
-    .wstage[data-pinned] .wstage-head .btn {
-      min-height: 44px;
-      padding-inline: 16px;
-      font-size: 14px;
-    }
-    .wstage[data-pinned] .wp-title {
-      font-size: clamp(32px, 9vw, 44px);
-    }
-    .wstage[data-pinned] .wp-blurb {
-      -webkit-line-clamp: 2;
-    }
-    .wstage[data-pinned] .wp-text {
-      gap: 10px;
+}
+
+/* ---------- work index (components/site/ProjectBrowser) ----------
+   One compact row per project. With a mouse on a wide screen the row under the
+   pointer shows its cover alongside; everywhere else each row has a thumbnail. */
+@layer components {
+  .px-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .px-list {
+    border-top: 1px solid var(--color-line);
+  }
+  .px-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .px-thumb {
+    position: relative;
+    grid-row: 1 / span 3;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+  .px-thumb.project-lettering {
+    font-size: 11px;
+  }
+  .px-title {
+    min-width: 0;
+    font: 600 20px/1.2 var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+    overflow-wrap: anywhere;
+    transition: color 0.25s;
+  }
+  /* moves the name, not .px-title: a transform there would shrink the link's hit area */
+  .px-title bdi {
+    transition: transform 0.35s var(--ease-out);
+  }
+  /* the whole row opens the project */
+  .px-title a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+  .px-title a:focus-visible {
+    outline: none;
+  }
+  .px-row:has(a:focus-visible) {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .px-meta {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-dim);
+  }
+  .px-blurb {
+    overflow: hidden;
+    font-family: var(--font-reading);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-body);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .px-go,
+  .px-view {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .px-row {
+      grid-template-columns: 120px minmax(0, 1fr);
+      column-gap: 24px;
     }
   }
-  @media (max-width: 767px) and (max-height: 740px) {
-    .wstage[data-pinned] .wp-tags {
+  @media (prefers-reduced-motion: no-preference) {
+    .js .px-row {
+      animation: hero-rise 0.6s var(--ease-out) both;
+      animation-delay: calc(min(var(--i), 12) * 30ms);
+    }
+  }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    .px {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      align-items: start;
+      gap: clamp(32px, 4vw, 64px);
+    }
+    .px-row {
+      grid-template-columns: minmax(0, 1fr) auto 18px;
+      min-height: 64px;
+      padding-block: 10px;
+    }
+    .px-thumb {
       display: none;
     }
-    .wstage[data-pinned] .wp-cover {
-      aspect-ratio: 2 / 1;
+    .px-title {
+      font-size: clamp(20px, 1.6vw, 24px);
     }
-    .wstage[data-pinned] .wpanel {
-      gap: 14px;
-      padding-top: 12px;
+    /* the preview carries the summary; keep it here for screen readers */
+    .px-blurb {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    /* icons only in the narrow rows; the filters and the preview name them */
+    .px-row .name bdi {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .px-row .name-i {
+      width: 18px;
+      height: 18px;
+    }
+    .px-go {
+      display: block;
+      width: 18px;
+      height: 18px;
+      color: var(--color-neon);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .px-row[data-on] .px-title {
+      color: var(--color-neon);
+    }
+    .px-row[data-on] .px-title bdi {
+      transform: translateX(10px);
+    }
+    [dir="rtl"] .px-row[data-on] .px-title bdi {
+      transform: translateX(-10px);
+    }
+    .px-row[data-on] .px-go {
+      opacity: 1;
+    }
+    .px-view {
+      position: sticky;
+      top: 104px;
+      display: block;
+    }
+    .px-stack {
+      display: grid;
+    }
+    .px-cover {
+      grid-area: 1 / 1;
+    }
+    .px-cover[data-wait] {
+      opacity: 0;
+    }
+    .px-view .px-meta {
+      margin-block: 16px 6px;
+    }
+    .px-view .wp-blurb {
+      min-height: calc(3lh);
+      max-width: 52ch;
+      margin-bottom: 16px;
     }
   }
 }
@@ -2196,15 +2350,8 @@ html.lenis.lenis-smooth {
     .drum-side {
       order: -1;
     }
-    /* stacked: the wheel sits under the heading, shorter and smaller */
-    .drum-wrap[data-on] .drum-pin {
-      gap: 8px;
-    }
-    .drum-wrap[data-on] .drum {
-      height: min(380px, 46svh);
-    }
-    .drum-wrap[data-on] .drum-w {
-      font-size: clamp(34px, 9vw, 64px);
+    .drum-wrap .drum-pin {
+      padding-bottom: 16px;
     }
   }
 }
@@ -2317,4 +2464,110 @@ html.lenis.lenis-smooth {
       display: none;
     }
   }
+}
+
+/* Arabic glyphs need room above and below the Latin display line box. */
+:lang(ar):is(h1,h2,h3,.hello-h,.drum-h,.mm-link,.ctitle,.pcap,.btn,.kicker,.label,.nl) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.hero-exit h1:lang(ar), .mm-link:lang(ar) {line-height:1.2}
+:lang(ar):is(.font-reading, .hello-body, .resume-section dd, .resume-section p, .resume-section ul, .case-prose > p, .case-prose > ul, .drum-p) {
+  line-height: 1.8;
+  letter-spacing: normal;
+}
+:lang(ar):is(.px-title, .px-blurb, .wp-meta, .cs-toc-m summary, .mm-foot p, .wp-link, .xp .text-body) {
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+:lang(ar):is(.wp-blurb, .wp-meta, .case-prose, .resume-section) {text-align:start;}
+/* English project summaries stay on the Arabic side of the page */
+[dir="rtl"] p[lang="en"] {width:fit-content;}
+:lang(ar).wp-blurb {line-height:1.65;}
+:lang(ar).resume-section :is(h3, dd, p, li) {overflow-wrap:anywhere;}
+:lang(ar) .resume-section li + li {margin-block-start:0.8em;}
+:lang(ar) #cs-title {letter-spacing:normal;}
+:lang(ar) .cs-toc-m summary {text-transform:none;}
+[dir="rtl"] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-arrow-up-right) {
+  scale:-1 1;
+}
+[dir="rtl"] :is(.wp-title .wst-name, .px-title bdi) {text-align: right;}
+/* the horizon is on the left in Arabic, so the counter sits on the right */
+[dir="rtl"] .wstage-rail {left: auto; width: min(48%, 540px);}
+[dir="rtl"] .work-controls span {margin-inline: auto 0;}
+[dir="rtl"] .mm-label {padding-block: .1em;}
+[dir="rtl"] .mm-link {font-size:clamp(33px,10vw,60px);}
+[dir="rtl"] .site-nav .nl {padding-inline:10px;}
+.nav-wm,.wp-tags li,.drum-w,.tag,.pill,.mail,.wstage-rail,.work-controls span,.pscenes canvas {direction:ltr;unicode-bidi:isolate;}
+.site-nav .lang-link {padding-inline:6px;min-width:44px;justify-content:center;}
+.project-lettering {
+  display:grid;
+  place-items:center;
+  padding:5%;
+  font:700 clamp(28px,5vw,72px)/1.1 var(--font-display);
+  text-align:center;
+  color:var(--color-neon);
+  overflow-wrap:anywhere;
+}
+.menu-sheet {overflow-y:auto;}
+@media (max-width: 420px) {
+  .site-nav .btn-sm {padding-inline:10px;gap:4px;}
+  .site-nav .btn-sm svg {display:none;}
+  .site-nav .nl.lang-link {padding-inline:2px;}
+}
+@media (max-width: 359px) {
+  .hero-exit h1:lang(en) {font-size: 16vw;}
+  .hero-exit .hero-in:first-child {font-size:13px;gap:6px;}
+}
+@media (min-width: 768px) {
+  html[data-scrolled] .site-nav .bar:not([data-open]) {max-width:min(100%,760px);}
+}
+html:not(.js) :is(.contact-form,.bcard button,.burger,.px-filters) {display:none;}
+html:not(.js) .px {display:block;}
+html:not(.js) .px-go {display:none;}
+html:not(.js) .px-blurb {position:static;grid-column:1/-1;width:auto;height:auto;clip-path:none;}
+html:not(.js) .wstage .wstage-in {display:grid;gap:3rem;}
+html:not(.js) .site-nav nav {display:block;}
+html:not(.js) .site-nav .bar > div {flex-wrap:wrap;height:auto;}
+html:not(.js) .site-nav nav ul {flex-wrap:wrap;}
+html:not(.js) .site-nav nav .nl {padding-inline:8px;}
+
+/* Keep the compact wordmark and short labels as easy to tap as the burger. */
+.nav-logo,
+.site-nav .nl {
+  min-inline-size: var(--control-md);
+  justify-content: center;
+}
+.mm-mail {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-md);
+}
+
+/* In phone landscape the name must fit the height as well as the width.
+   Arabic keeps its full 1.2 line height for connected letters. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-nav { padding-block: 6px; }
+  .hero-exit { padding-block-start: 8px; }
+  .hero-exit .hero-in:first-child { margin-block-end: 10px; }
+  .hero-exit h1 { font-size: clamp(48px, min(11.5vw, 17svh), 80px); }
+  .hero-exit h1:lang(ar) { font-size: clamp(44px, 13svh, 65px); }
+  .hero-exit p.hero-in:not(:first-child) { margin-block-start: 12px; }
+  .hero-exit .hero-in:last-child { margin-block-start: 16px; }
+}
+
+/* ---------- cursor: a small arrow, neon over anything clickable ----------
+   The browser draws it, so it never lags and needs no JavaScript. Public pages
+   only (.dither). Text fields keep the text cursor. Images: scripts/render-cursors.mjs.
+   Unlayered, so it wins over component and utility cursors. */
+html:has(.dither) {
+  cursor: url("/assets/cursor/point.png") 2 2, auto;
+  cursor: image-set(url("/assets/cursor/point.png") 1x, url("/assets/cursor/point@2x.png") 2x) 2 2, auto;
+}
+html:has(.dither) :is(a, button, summary, label, select) {
+  cursor: url("/assets/cursor/link.png") 2 2, pointer;
+  cursor: image-set(url("/assets/cursor/link.png") 1x, url("/assets/cursor/link@2x.png") 2x) 2 2, pointer;
+}
+html:has(.dither) :disabled {
+  cursor: not-allowed;
 }

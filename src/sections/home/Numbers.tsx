@@ -1,9 +1,9 @@
+import { ArrowUpRight } from "lucide-react";
 import SectionHead from "@/components/site/SectionHead";
-import CountUp from "@/components/site/CountUp";
-import { numbers } from "@/content/profile";
 
-// "The short version": four facts as a typographic row (no cards).
-export default function Numbers() {
+import identity from "@/content/identity.json";
+
+export default function Numbers({ ar }: { ar: boolean }) {
   return (
     <section
       aria-labelledby="nm-title"
@@ -13,35 +13,33 @@ export default function Numbers() {
       <div className="wrap">
         <SectionHead
           num="03"
-          label="In numbers"
-          title="The short version"
+          label={ar ? "من الشيفرة إلى التطبيق" : "In practice"}
+          title={ar ? "جرّب بنفسك" : "Try it yourself"}
           id="nm-title"
         />
-        <dl className="nums rv">
-          {numbers.map((n, i) => (
-            <div
-              key={n.label}
-              className="num up"
-              style={{ "--d": `${i * 0.09}s` } as React.CSSProperties}
-            >
-              <dt className="sr-only">{n.label}</dt>
-              <dd>
-                <span className="num-big" aria-hidden="true">
-                  <CountUp value={n.value} />
-                  {n.suffix && <em>{n.suffix}</em>}
-                </span>
-                <span className="sr-only">
-                  {n.value}
-                  {n.suffix}
-                </span>
-                <span className="num-label" aria-hidden="true">
-                  {n.label}
-                </span>
-                <span className="num-src">{n.source}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <p className="text-body max-w-[60ch] text-xl">
+          {identity[ar ? "ar" : "en"].recruiter}
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a
+            className="btn btn-g"
+            href="https://github.com/zg0ul/searchable-images"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {ar ? "شيفرة البحث في الصور" : "Inspect image search"}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+          <a
+            className="btn btn-g"
+            href="https://suuuperxo.zg0ul.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {ar ? "جرّب لعبة suuuperXO" : "Try suuuperXO"}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

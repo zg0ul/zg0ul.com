@@ -9,6 +9,9 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }],
-    sitemap: "https://zg0ul.com/sitemap.xml",
+    sitemap:
+      process.env.PORTFOLIO_PHASE === "current"
+        ? "https://zg0ul.com/sitemap.xml"
+        : undefined,
   };
 }

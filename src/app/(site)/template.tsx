@@ -1,8 +1,10 @@
 import { ViewTransition } from "react";
+import PageArrival from "@/components/site/PageArrival";
 
 // Templates remount on every navigation, so enter/exit animations fire here
 // (a layout persists and never would). Links can tag a direction with
 // transitionTypes={["nav-forward" | "nav-back"]}; untagged navigations crossfade.
+// The browser's Back and Forward buttons skip all of this: see PageArrival.
 export default function SiteTemplate({
   children,
 }: {
@@ -22,7 +24,7 @@ export default function SiteTemplate({
       }}
       default="none"
     >
-      <div>{children}</div>
+      <PageArrival>{children}</PageArrival>
     </ViewTransition>
   );
 }

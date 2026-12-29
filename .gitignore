@@ -15,6 +15,9 @@
 
 # next.js
 /.next/
+/.next-m02/
+/.next-rc-*/
+/tsconfig.rc-*.json
 /out/
 
 # production

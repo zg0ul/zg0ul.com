@@ -1,29 +1,35 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import {
+  getProjects,
+  projectYear,
+  publicCmsProjects,
+  techName,
+} from "@/lib/projects";
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
+    // Keep the city’s searchable cards in sync without serving articles or private columns.
+    if (searchParams.get("view") === "city") {
+      // No Arabic project text exists yet, so there is nothing to send for it.
+      const ar = searchParams.get("lang") === "ar";
+      const cards = (ar ? [] : await getProjects(true)).map((project) => ({
+        slug: project.slug,
+        title: project.title,
+        year: projectYear(project),
+        stack: (project.technologies ?? []).map(techName),
+        summary: project.short_description,
+      }));
+      return NextResponse.json(cards, {
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
     const category = searchParams.get("category") as string | null;
-    // Use server-side client for API routes
-    const supabase = await createClient();
-
-    let query = supabase.from("projects").select("*");
-
-    // Filter by category if provided (using contains for array column)
-    if (category && category !== "All") {
-      query = query.contains("categories", [category]);
-    }
-
-    // Order by display_order, then created_at
-    const { data, error } = await query
-      .order("display_order", { ascending: true })
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      throw error;
-    }
-
+    const rows = await publicCmsProjects();
+    const data =
+      category && category !== "All"
+        ? rows.filter((row) => row.categories?.includes(category))
+        : rows;
     return NextResponse.json(data);
   } catch (error) {
     console.error("Error fetching projects:", error);

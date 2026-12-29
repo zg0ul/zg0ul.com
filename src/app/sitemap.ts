@@ -1,20 +1,32 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/projects";
+import { languages } from "@/lib/og/meta";
 
-// Static pages carry no lastModified: a fake "now" on every request teaches
-// crawlers to ignore the field. Projects use their real updated_at.
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // The future primary host owns a separate, live project sitemap.
+  if (process.env.PORTFOLIO_PHASE !== "current") return [];
   const projects = await getProjects();
+  const pages = [
+    "/",
+    "/about",
+    "/projects",
+    "/resume",
+    "/links",
+  ];
   return [
-    { url: "https://zg0ul.com", priority: 1 },
-    { url: "https://zg0ul.com/about", priority: 0.9 },
-    { url: "https://zg0ul.com/projects", priority: 0.9 },
-    { url: "https://zg0ul.com/resume", priority: 0.8 },
-    { url: "https://zg0ul.com/links", priority: 0.5 },
+    // English only: the Arabic project pages show the same English text
     ...projects.map((p) => ({
-      url: `https://zg0ul.com/projects/${p.slug}`,
+      url: languages("/projects/" + p.slug).en,
       lastModified: p.updated_at ?? p.created_at,
-      priority: 0.7,
     })),
+    ...pages.flatMap((path) => {
+      const pair = languages(path);
+      return [pair.en, pair.ar].map((url) => ({
+        url,
+        alternates: { languages: pair },
+      }));
+    }),
   ];
 }

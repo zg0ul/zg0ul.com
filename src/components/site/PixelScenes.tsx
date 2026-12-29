@@ -93,12 +93,13 @@ function draw(cv: HTMLCanvasElement, kind: Kind, f: number) {
       ctx.fillStyle = G1;
       ctx.font = `600 ${c * 2.2}px ui-monospace, monospace`;
       ctx.textBaseline = "top";
-      ctx.fillText("cat 0.97", (x0 - 1.4) * c, (y0 - 4.6) * c);
+      ctx.textAlign="left";
+      ctx.fillText(document.documentElement.lang==="ar"?"قط":"cat", (x0 - 1.4) * c, (y0 - 4.6) * c);
     }
   }
 }
 
-export default function PixelScenes() {
+export default function PixelScenes({ar}:{ar:boolean}) {
   const root = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -149,7 +150,7 @@ export default function PixelScenes() {
       {SCENES.map((s) => (
         <li key={s.kind}>
           <canvas data-kind={s.kind} aria-hidden="true" />
-          <span>{s.label}</span>
+          <span>{ar?{web:"منصات ويب",phone:"تطبيقات موبايل",ai:"أدوات ذكاء اصطناعي"}[s.kind]:s.label}</span>
         </li>
       ))}
     </ul>

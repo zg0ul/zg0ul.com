@@ -27,6 +27,7 @@ export default function DitherReveal({
   useEffect(() => {
     const c = cv.current;
     if (!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (c.closest("[data-arrival]")) return; // coming back: already resolved
     // Measure the wrapper: the canvas is display:none until armed, so its own rect reads 0.
     const box = c.parentElement!;
     const r = box.getBoundingClientRect();

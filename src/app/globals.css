@@ -52,11 +52,12 @@
   --color-destructive: oklch(0.704 0.191 22.216);
 
   /* Fonts */
-  --font-primary: var(--font-chakra), system-ui, sans-serif;
-  --font-sans: var(--font-chakra), system-ui, sans-serif;
-  --font-display: var(--font-chakra), system-ui, sans-serif;
-  /* Long-form reading (case-study prose) */
-  --font-reading: var(--font-bai), system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic";
+  --font-primary: var(--font-arabic), var(--font-chakra), system-ui, sans-serif;
+  --font-sans: var(--font-arabic), var(--font-chakra), system-ui, sans-serif;
+  --font-display: var(--font-arabic), var(--font-chakra), system-ui, sans-serif;
+  /* Reading text, including résumé and case-study prose */
+  --font-reading: var(--font-arabic), var(--font-bai), system-ui, sans-serif;
   /* Code only; labels and metadata use the brand face */
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -65,6 +66,7 @@
   --grid-opacity: 0.1;
 
   --header-h: 60px;
+  --control-md: 44px;
 
   /* Glowing background */
   --glow-size-large: 70vw;
@@ -203,4 +205,49 @@
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
   background: #74c56b;
+}
+
+/* Keep Latin type and digits in the brand faces on both language routes.
+   The browser fetches a local face only for text that uses its Arabic range. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-sans-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+html[lang="ar"] {
+  --font-primary: var(--font-arabic), var(--font-chakra), "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-display: var(--font-primary);
+  --font-sans: var(--font-primary);
+  --font-reading: var(--font-arabic), var(--font-bai), "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
 }
