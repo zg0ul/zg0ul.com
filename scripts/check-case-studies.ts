@@ -120,11 +120,11 @@ const { projects: mixed } = readAnswer({
 assert.deepEqual(
   mixed
     .map((p) => inLanguage(p, true))
-    .map((p) => [p.title, p.summaryLang, p.articleLang]),
+    .map((p) => [p.title, p.titleLang, p.summaryLang, p.articleLang]),
   [
-    ["مثال", "ar", "ar"],
-    ["مثال", "en", "en"],
-    ["Example", "en", "en"],
+    ["مثال", "ar", "ar", "ar"],
+    ["مثال", "ar", "en", "en"],
+    ["Example", "en", "en", "en"],
   ],
 );
 assert.equal(inLanguage(mixed[0], false).title, "Example");

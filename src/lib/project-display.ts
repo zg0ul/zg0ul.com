@@ -42,6 +42,7 @@ export interface ProjectCardData {
   id: string;
   slug: string;
   title: string;
+  titleLang: LocalProject["titleLang"];
   short: string;
   shortLang: LocalProject["summaryLang"];
   image: string | null;
@@ -56,6 +57,7 @@ export function toCard(project: Project, ar = false): ProjectCardData {
     id: p.id,
     slug: p.slug,
     title: p.title,
+    titleLang: p.titleLang,
     short: p.short_description,
     shortLang: p.summaryLang,
     image: p.featured_image,

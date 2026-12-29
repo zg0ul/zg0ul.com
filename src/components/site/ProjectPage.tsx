@@ -48,7 +48,9 @@ export default function ProjectPage({
               {ar ? "المشاريع" : "Projects"}
             </Link>{" "}
             <span aria-hidden="true">/</span>{" "}
-            <bdi className="text-body">{p.title}</bdi>
+            <bdi lang={p.titleLang} className="text-body">
+              {p.title}
+            </bdi>
           </nav>
           <div
             className={
@@ -73,7 +75,7 @@ export default function ProjectPage({
                   data-shared={`project-title-${p.slug}`}
                   className="font-display w-fit max-w-full text-[clamp(44px,5.3vw,84px)] leading-[0.96] font-bold tracking-[-0.04em] [overflow-wrap:anywhere]"
                 >
-                  <bdi>{p.title}
+                  <bdi lang={p.titleLang}>{p.title}
                   {!p.title.endsWith(".") && (
                     <span className="text-neon">.</span>
                   )}</bdi>
@@ -280,7 +282,7 @@ export default function ProjectPage({
                 <p
                   className="ctitle font-display min-w-0 text-[clamp(48px,7vw,96px)] leading-[0.9] font-[750] tracking-[-0.04em] [overflow-wrap:anywhere]"
                 >
-                  <bdi>{next.title}</bdi>
+                  <bdi lang={next.titleLang}>{next.title}</bdi>
                 </p>
                 <p
                   {...textIn(next.summaryLang)}

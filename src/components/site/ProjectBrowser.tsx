@@ -66,7 +66,11 @@ function Cover({
           <canvas ref={cv} />
         </>
       ) : (
-        <span className="project-lettering absolute inset-0" dir="ltr">
+        <span
+          className="project-lettering absolute inset-0"
+          lang={p.titleLang}
+          dir="ltr"
+        >
           {p.title}
         </span>
       )}
@@ -189,6 +193,7 @@ export default function ProjectBrowser({
                 ) : (
                   <span
                     className="px-thumb project-lettering"
+                    lang={p.titleLang}
                     dir="ltr"
                     aria-hidden="true"
                   >
@@ -207,6 +212,7 @@ export default function ProjectBrowser({
                     default="none"
                   >
                     <bdi
+                      lang={p.titleLang}
                       className="inline-block"
                       data-shared={`project-title-${p.slug}`}
                     >

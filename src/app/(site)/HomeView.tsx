@@ -21,6 +21,7 @@ export default async function HomePage({ ar }: { ar: boolean }) {
   const rows: WorkRow[] = selected.map((p) => ({
     key: p.slug,
     title: p.title,
+    titleLang: p.titleLang,
     groups: p.groups,
     year: p.year,
     href: `${ar ? "/ar" : ""}/projects/${p.slug}`,

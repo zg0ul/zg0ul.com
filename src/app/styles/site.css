@@ -1159,6 +1159,11 @@
     border: 1px solid var(--color-line);
     margin: 1.4em 0;
   }
+  /* Code reads left to right, also inside an Arabic article. */
+  .case-prose :is(pre, code) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
   .case-prose code {
     font-family: var(--font-mono);
     font-size: 0.85em;

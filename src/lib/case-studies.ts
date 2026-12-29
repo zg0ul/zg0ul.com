@@ -156,11 +156,13 @@ export const textIn = (lang: Lang) =>
 
 /** The words a page shows. Whatever has no Arabic yet stays in English. */
 export function inLanguage(p: Project, ar: boolean) {
+  const title = ar ? p.title_ar : null;
   const summary = ar ? p.short_description_ar : null;
   const article = ar ? p.long_description_ar : null;
   return {
     ...p,
-    title: (ar && p.title_ar) || p.title,
+    title: title ?? p.title,
+    titleLang: (title ? "ar" : "en") as Lang,
     short_description: summary ?? p.short_description,
     summaryLang: (summary ? "ar" : "en") as Lang,
     long_description: article ?? p.long_description,
