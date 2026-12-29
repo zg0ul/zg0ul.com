@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RootLayout from "@/components/site/RootLayout";
 import AdminShell from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = {
@@ -10,5 +11,9 @@ export default function AdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <RootLayout>
+      <AdminShell>{children}</AdminShell>
+    </RootLayout>
+  );
 }

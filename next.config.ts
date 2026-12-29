@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+const local = process.env.M02_LOCAL === "1";
+// Classic is the primary site, so an ordinary build is indexable without extra
+// settings. "future" and non-indexable previews have to be asked for by name.
+const phase = process.env.PORTFOLIO_PHASE || "current";
+const rc = local && process.env.M021_RC === "1";
+if (rc && phase !== "current" && phase !== "future")
+  throw new Error("A release check requires a current or future phase");
+const dist =
+  process.env.CLASSIC_DIST || (rc ? `.next-rc-${phase}` : ".next-m02");
 const isDev = process.env.NODE_ENV !== "production";
 const supabaseHost = new URL(
   process.env.NEXT_PUBLIC_SUPABASE_URL ??
@@ -22,13 +31,18 @@ const csp = [
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ...(isDev || local ? [] : ["upgrade-insecure-requests"]),
   "report-uri /api/security/csp-report",
 ].join("; ");
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
-  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  ...(local
+    ? []
+    : [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]),
+  ...(["current", "future"].includes(phase)
+    ? []
+    : [{ key: "X-Robots-Tag", value: "noindex" }]),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -39,7 +53,22 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  ...(local
+    ? {
+        distDir: dist,
+        typescript: {
+          tsconfigPath: rc
+            ? dist.replace(".next-", "tsconfig.") + ".json"
+            : "tsconfig.classic.json",
+        },
+      }
+    : { output: "standalone" as const }),
+  experimental: { globalNotFound: true },
+  env: {
+    NEXT_PUBLIC_CLASSIC_LOCAL: local ? "1" : "0",
+    // Compiled in, so the build and the server can't disagree.
+    PORTFOLIO_PHASE: phase,
+  },
   reactStrictMode: true,
   devIndicators: false,
   // Dev only: hosts allowed to load dev assets, e.g. a phone on the LAN
@@ -63,12 +92,19 @@ const nextConfig: NextConfig = {
     // Awards moved into the About page.
     return [
       { source: "/awards", destination: "/about#awards", permanent: true },
+      {
+        source: "/ar/awards",
+        destination: "/ar/about#awards",
+        permanent: true,
+      },
     ];
   },
   images: {
     // Only optimize images from our own Supabase storage. (SVGs in /public
     // skip the optimizer automatically, so dangerouslyAllowSVG isn't needed.)
-    remotePatterns: [{ protocol: "https", hostname: supabaseHost }],
+    remotePatterns: local
+      ? []
+      : [{ protocol: "https", hostname: supabaseHost }],
   },
 };
 

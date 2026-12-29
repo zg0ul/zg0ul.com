@@ -1,0 +1,211 @@
+{
+  "name": "Mohammad Zgoul",
+  "contact": [
+    {
+      "label": "+962 79 881 7385",
+      "url": "tel:+962798817385"
+    },
+    {
+      "label": "zg0ul.contact@gmail.com",
+      "url": "mailto:zg0ul.contact@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/zg0ul"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/zg0ul"
+    },
+    {
+      "label": "zg0ul.com",
+      "url": "https://zg0ul.com"
+    },
+    {
+      "label": "Amman, Jordan",
+      "url": null
+    }
+  ],
+  "summary": "Full-stack engineer based in Jordan. I build web platforms, mobile applications and AI tools. My work covers PostgreSQL and NestJS services, Next.js storefronts, a Flutter finance app and computer vision. I also published suuuperXO for iPhone and iPad.",
+  "skills": [
+    {
+      "label": "Backend & Web",
+      "detail": "NestJS, Next.js, React, REST APIs, PostgreSQL/PostGIS, TypeORM, Drizzle, Redis, Bull, Supabase"
+    },
+    {
+      "label": "Mobile",
+      "detail": "Flutter, Riverpod, Dio, Freezed, GoRouter, Firebase, Clean Architecture, React Native/Expo (project experience)"
+    },
+    {
+      "label": "AI & Engineering",
+      "detail": "OpenAI API, Gemini API, MCP, YOLOv9, OpenCV, MATLAB/Simulink, Fusion 360"
+    },
+    {
+      "label": "Tools & Testing",
+      "detail": "Docker, Git, Coolify, Cloudflare, Vitest, Zod, Fastify"
+    },
+    {
+      "label": "Languages",
+      "detail": "TypeScript, JavaScript, Dart, Python, SQL; Swift and C++ (project experience)"
+    },
+    {
+      "label": "Human Languages",
+      "detail": "Arabic and English"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "Full-Stack Engineer",
+          "period": "May 2026 – present",
+          "detail": "Goldentik",
+          "location": "Amman, Jordan",
+          "points": [
+            "Develop features for a multi-tenant commerce platform, from PostgreSQL schema and NestJS services to Next.js interfaces.",
+            "Review frontend and backend pull requests for correctness, architecture, and consistency across shared service patterns.",
+            "Trace cross-service issues from storefront and seller interfaces through APIs and persistence layers; work across authentication, store setup, checkout, shipping and payment configuration.",
+            "Connect seller promotion controls to cart pricing, coupon eligibility and storefront displays."
+          ]
+        },
+        {
+          "title": "Software Engineer",
+          "period": "May 2025 – May 2026",
+          "detail": "Maluk",
+          "location": "Amman, Jordan (Hybrid)",
+          "points": [
+            "Worked on the Flutter rebuild of a personal finance app with reusable components and Arabic and English interfaces.",
+            "Implemented state management with Riverpod and token refresh with Dio interceptors.",
+            "Worked on budgeting, subscription flows, push notifications, NestJS APIs and the React admin panel.",
+            "Connected the AI financial coach to actions in the app through mobile chat screens and backend tools."
+          ]
+        },
+        {
+          "title": "AI Engineer Intern",
+          "period": "February – May 2025",
+          "detail": "Sager",
+          "location": "Amman, Jordan",
+          "points": [
+            "Built motion detection with OpenCV and UAE license plate recognition for aerial ultra-HD imagery using YOLOv9 with custom post-processing. Wrote CNN models from scratch and handled geospatial processing with rasterio and PostGIS.",
+            "Searchable-Maps: built a geospatial NLP platform where users select an area on a map and ask questions in English or Arabic; Gemini translates the request into a PostGIS query and renders results on an interactive Leaflet.js map.",
+            "Searchable-Images: built a Next.js 15 and Supabase image library that processes uploads with Gemini Vision to extract objects, scenes, colors, and tags for natural-language search."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "entries": [
+        {
+          "title": "suuuperXO",
+          "url": "https://apps.apple.com/us/app/suuuperxo/id6846118685",
+          "detail": "Flutter, Dart, Firebase",
+          "period": "2026",
+          "points": [
+            "Published a strategy game for iPhone and iPad. A move sends the next player to a specific board, unless that board has already been won or filled."
+          ]
+        },
+        {
+          "title": "QR Attendance System",
+          "period": "2026",
+          "detail": "Next.js 16, PostgreSQL, Drizzle, better-auth, Docker",
+          "points": [
+            "Built a check-in flow for a university program with rotating QR codes, transactional writes and a database constraint against duplicate check-ins."
+          ]
+        },
+        {
+          "title": "PasteItLive",
+          "period": "2026",
+          "detail": "Next.js, Convex, Hono, Cloudflare R2",
+          "url": "https://pasteit.live",
+          "points": [
+            "Separated authenticated editing from published pages, with object storage and support for custom domains."
+          ]
+        },
+        {
+          "title": "Personal Knowledge MCP Server",
+          "period": "2026",
+          "detail": "TypeScript, Node.js, MCP SDK, Docker",
+          "points": [
+            "Self-hosted context server exposing a Git-backed knowledge base to AI clients with OAuth 2.1/PKCE, searchable notes, and revision-checked changes proposed through GitHub pull requests."
+          ]
+        },
+        {
+          "title": "EVChargee",
+          "period": "2026",
+          "detail": "React Native, Expo, TypeScript, SQLite",
+          "points": [
+            "Built a local-first mobile app estimating EV home charging costs under Jordan’s tiered tariffs, with SQLite migrations and versioned tariff data linked to billing cycles."
+          ]
+        },
+        {
+          "title": "zg0ul.com: Developer Portfolio",
+          "period": "2025 – Present",
+          "detail": "Next.js, Supabase, Docker",
+          "url": "https://zg0ul.com",
+          "points": [
+            "Self-hosted portfolio with a custom CMS, admin panel and analytics."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "title": "The Hashemite University",
+          "period": "2020 – 2025",
+          "detail": "B.Sc. Mechatronics Engineering (Mechanical, Electrical & Computer Engineering)",
+          "points": [
+            "Capstone: crack-detection wall-climbing robot integrating ESP32-CAM, Python, TensorFlow and OpenCV."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Team projects & recognition",
+      "entries": [
+        {
+          "title": "IEEE Region 8 Entrepreneurship Pitching Competition, GITEX Dubai 2023",
+          "period": "Oct 2023",
+          "detail": "SimTrAI virtual fitting room. Our Hashemite University team placed second in the Region 8 finals.",
+          "location": "Dubai, UAE",
+          "points": [],
+          "url": "https://www.unnewsjo.com/2023/10/21/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%87%D8%A7%D8%B4%D9%85%D9%8A%D8%A9-%D8%AA%D8%AD%D9%82%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%81/"
+        },
+        {
+          "title": "Orange Summer Challenge",
+          "period": "Nov 2022",
+          "detail": "Project SARAB. I worked on the CAD design, prototyping and assembly of reading glasses.",
+          "location": "Amman, Jordan",
+          "points": []
+        },
+        {
+          "title": "IEEE BAU WIE FVTU Python Competition",
+          "period": "Mar 2023",
+          "detail": "Built an ASCII converter with Python and PyQt5.",
+          "location": "Amman, Jordan",
+          "points": []
+        }
+      ]
+    },
+    {
+      "title": "Leadership & Volunteering",
+      "entries": [
+        {
+          "title": "Technical Support, Google Developer Student Club, The Hashemite University",
+          "period": "2023 – 2024",
+          "detail": "Ran Flutter workshops for students and helped them work through real app architecture problems.",
+          "points": []
+        },
+        {
+          "title": "Event Coordinator, IEEE HU Robotics and Automation Society",
+          "period": "2022 – 2023",
+          "detail": "Organized Robotics Week for attendees and ran Fusion 360 CAD workshops for students.",
+          "points": []
+        }
+      ]
+    }
+  ]
+}

@@ -14,9 +14,7 @@ export default function ToolDrum({ tools, children }: { tools: string[]; childre
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    // Every width with motion allowed and room for the pinned stage; reduced
-    // motion and short landscape screens get the plain wrapped list.
-    const mq = matchMedia("(min-height: 560px) and (prefers-reduced-motion: no-preference)");
+    const mq = matchMedia("(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
     const sync = () => setOn(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -52,6 +50,7 @@ export default function ToolDrum({ tools, children }: { tools: string[]; childre
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      words.forEach((word) => word.style.removeProperty("opacity"));
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
     };

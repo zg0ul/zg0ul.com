@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "name": "Mohammad Zgoul",
+  "arabicName": "محمد الزغول",
+  "handle": "zg0ul",
+  "country": "JO",
+  "github": "https://github.com/zg0ul",
+  "apple": "https://apps.apple.com/us/app/suuuperxo/id6846118685",
+  "report": "https://www.unnewsjo.com/2023/10/21/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%87%D8%A7%D8%B4%D9%85%D9%8A%D8%A9-%D8%AA%D8%AD%D9%82%D9%82-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A-%D9%81/",
+  "pdf": "/assets/pdf/zg0ul_Resume_Full.pdf",
+  "en": {
+    "name": "Mohammad Zgoul",
+    "role": "Full-Stack & AI Product Engineer",
+    "hero": "Hey, I’m Mohammad. I build web platforms, mobile apps and AI tools.",
+    "intro": "I’m a full-stack engineer based in Jordan. I work across the stack, from PostgreSQL and NestJS to Next.js and Flutter.",
+    "bio": "I studied mechatronics at the Hashemite University. I started out getting software to talk to cameras and motors. These days I’m as likely to be tracking down the price of a shopping cart as I am to be building a search tool for photos.",
+    "founder": "At Maluk I worked on a financial coach inside the app. A conversation could lead to an action, so I worked on both the NestJS tools behind the chat and the Flutter screens that showed the result. That flow shipped in the finance app.",
+    "recruiter": "I work on backend services and web interfaces at Goldentik. For a closer look at my work, you can inspect the image search code or try my iOS game.",
+    "award": "Our Hashemite University team presented SimTrAI, a virtual fitting room. University News Agency names me as محمد الزغول on the team that placed second in the IEEE Region 8 finals at GITEX Dubai in 2023.",
+    "experience": [
+      {
+        "company": "Goldentik",
+        "title": "Full-Stack Engineer",
+        "period": "May 2026 – present",
+        "detail": "I work on a commerce platform shared by many stores. I follow a promotion from the seller’s setup screen through the pricing service to the amount a shopper sees in the cart.",
+        "stack": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "company": "Maluk",
+        "title": "Software Engineer",
+        "period": "May 2025 – May 2026",
+        "detail": "I worked on the Flutter rebuild of a personal finance app, including Arabic layouts, budgeting, subscriptions and an AI coach connected to backend tools.",
+        "stack": [
+          "Flutter",
+          "Riverpod",
+          "NestJS",
+          "OpenAI"
+        ]
+      },
+      {
+        "company": "SAGER",
+        "title": "AI Engineer Intern",
+        "period": "February – May 2025",
+        "detail": "I worked with aerial imagery, motion detection and licence plate recognition, and built tools for searching images and asking questions about places on a map.",
+        "stack": [
+          "Python",
+          "YOLOv9",
+          "PostGIS",
+          "Gemini"
+        ]
+      }
+    ]
+  },
+  "ar": {
+    "name": "محمد الزغول",
+    "role": "مهندس برمجيات ومنتجات ذكاء اصطناعي",
+    "hero": "أهلًا، أنا محمد. أبني منصات ويب وتطبيقات موبايل وأدوات ذكاء اصطناعي.",
+    "intro": "أنا مهندس برمجيات في الأردن. أعمل على قواعد البيانات والخدمات الخلفية باستخدام PostgreSQL وNestJS، وعلى واجهات الويب وتطبيقات الموبايل باستخدام Next.js وFlutter.",
+    "bio": "درست هندسة الميكاترونكس في الجامعة الهاشمية. بدأت بكتابة برامج تتعامل مع الكاميرات والمحرّكات. أمّا اليوم فقد أمضي وقتي في تتبّع طريقة احتساب السعر في سلّة التسوّق، أو في بناء أداة للبحث في الصور.",
+    "founder": "في تطبيق Maluk، عملت على مساعد مالي يتيح للمستخدم تنفيذ إجراء من داخل المحادثة. طوّرت أدوات الخدمة الخلفية باستخدام NestJS، وعملت على واجهات Flutter التي تعرض النتيجة للمستخدم. وأصبحت هذه الميزة جزءًا من التطبيق المنشور.",
+    "recruiter": "أعمل في Goldentik على الخدمات الخلفية وواجهات الويب. للاطّلاع على عملي، يمكنك تصفّح شيفرة مشروع البحث في الصور أو تجربة لعبتي على iOS.",
+    "award": "قدّمنا في الجامعة الهاشمية مشروع SimTrAI، وهو غرفة قياس افتراضية للملابس. وورد اسمي في تقرير وكالة الجامعة الإخبارية ضمن الفريق الذي أحرز المركز الثاني في نهائيات مسابقة IEEE للمنطقة الثامنة في جيتكس دبي عام 2023.",
+    "experience": [
+      {
+        "company": "Goldentik",
+        "title": "مهندس برمجيات للواجهات والخدمات الخلفية",
+        "period": "منذ مايو 2026",
+        "detail": "أعمل على منصة تجارة إلكترونية تخدم متاجر متعددة. أتابع رحلة العرض الترويجي من شاشة إعدادات التاجر، مرورًا بخدمة التسعير، إلى المبلغ الذي يراه المتسوّق في السلّة.",
+        "stack": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "company": "Maluk",
+        "title": "مهندس برمجيات",
+        "period": "مايو 2025 – مايو 2026",
+        "detail": "شاركت في إعادة بناء تطبيق للإدارة المالية الشخصية باستخدام Flutter. شمل عملي الواجهات العربية والميزانيات والاشتراكات وربط المساعد المالي الذكي بالخدمات الخلفية.",
+        "stack": [
+          "Flutter",
+          "Riverpod",
+          "NestJS",
+          "OpenAI"
+        ]
+      },
+      {
+        "company": "SAGER",
+        "title": "متدرّب في هندسة الذكاء الاصطناعي",
+        "period": "فبراير – مايو 2025",
+        "detail": "عملت على تحليل الصور الجوية ورصد الحركة وقراءة لوحات المركبات، وطوّرت أدوات للبحث في الصور وطرح أسئلة عن المواقع على الخريطة.",
+        "stack": [
+          "Python",
+          "YOLOv9",
+          "PostGIS",
+          "Gemini"
+        ]
+      }
+    ]
+  }
+}

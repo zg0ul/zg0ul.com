@@ -40,7 +40,7 @@ class EnhancedAnalyticsClient {
 
   constructor() {
     // Only initialize if we're in the browser
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && process.env.NEXT_PUBLIC_CLASSIC_LOCAL !== "1") {
       this.sessionId = this.getOrCreateSessionId();
       this.visitorId = this.getOrCreateVisitorId();
       this.startTime = Date.now();
@@ -335,7 +335,7 @@ class EnhancedAnalyticsClient {
   }
 
   async trackPageView(customPath?: string): Promise<void> {
-    if (this.isTracking) return; // Prevent duplicate tracking
+    if (process.env.NEXT_PUBLIC_CLASSIC_LOCAL === "1" || this.isTracking) return; // Prevent duplicate tracking
     this.isTracking = true;
     this.startTime = Date.now();
 
@@ -385,6 +385,7 @@ class EnhancedAnalyticsClient {
     projectSlug: string,
     projectTitle: string,
   ): Promise<void> {
+    if (process.env.NEXT_PUBLIC_CLASSIC_LOCAL === "1") return;
     try {
       const projectViewData: ProjectViewData = {
         project_slug: projectSlug,
@@ -419,7 +420,7 @@ class EnhancedAnalyticsClient {
     eventName: string,
     properties?: Record<string, any>,
   ): Promise<void> {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || process.env.NEXT_PUBLIC_CLASSIC_LOCAL === "1") return;
 
     try {
       const eventData: EventData = {

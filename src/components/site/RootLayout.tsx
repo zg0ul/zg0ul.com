@@ -29,68 +29,45 @@ const geistMono = Geist_Mono({
 // mark draw itself once per session (never with reduced motion).
 const bootScript = `(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("zg-mark")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("mark-in");sessionStorage.setItem("zg-mark","1")}}catch(e){}})()`;
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://zg0ul.com"),
-  title: {
-    template: "%s · Mohammad Zgoul",
-    default: "Mohammad Zgoul · Full-Stack Engineer",
-  },
-  description:
-    "Mohammad Zgoul (zg0ul) is a full-stack engineer in Amman, Jordan, building web platforms, mobile apps and the AI inside them, from the database to the pixel.",
-  authors: [{ name: "Mohammad Zgoul", url: "https://zg0ul.com" }],
+export const rootMetadata: Metadata = {
+  metadataBase: new URL(
+    process.env.PORTFOLIO_PHASE === "future"
+      ? "https://classic.zg0ul.com"
+      : "https://zg0ul.com",
+  ),
   creator: "Mohammad Zgoul",
-  icons: {
-    icon: "/icon.png",
-  },
-  // Home page social fields. Other pages replace these via pageMeta().
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "/",
-    siteName: "Mohammad Zgoul",
-    title: "Mohammad Zgoul · Full-Stack Engineer",
-    description:
-      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohammad Zgoul · Full-Stack Engineer",
-    description:
-      "Full-stack engineer building web platforms, mobile apps and the AI inside them.",
-    creator: "@zg0ul",
-  },
-  // index/follow is the default, so only the preview limits are set. Spelling
-  // out "index, follow" here would also print it on the 404 page, next to the
-  // "noindex" Next adds there.
-  robots: {
-    googleBot: {
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  // No root `alternates`: it would be inherited as every page's canonical.
+  icons: { icon: "/icon.png" },
+  robots: ["current", "future"].includes(process.env.PORTFOLIO_PHASE ?? "")
+    ? {
+        googleBot: {
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      }
+    : { index: false },
 };
 
 export default function RootLayout({
   children,
+  ar = false,
 }: Readonly<{
   children: React.ReactNode;
+  ar?: boolean;
 }>) {
   return (
     <html
-      lang="en"
+      lang={ar ? "ar" : "en"}
+      dir={ar ? "rtl" : "ltr"}
       className={`bg-background ${chakra.variable} ${bai.variable} ${geistMono.variable} antialiased`}
       data-theme="dark"
       // Lets Next disable smooth scrolling during route changes (else pages land mid-scroll).
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-      </head>
       <link rel="icon" href="/icon.png" sizes="any" />
       <body>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <NextTopLoader
           color="#74c56b"
           initialPosition={0.2}
@@ -101,11 +78,18 @@ export default function RootLayout({
           shadow={false}
           zIndex={100}
         />
-        <Suspense fallback={null}>
-          <AnalyticsTracker />
-        </Suspense>
+        {process.env.M02_LOCAL !== "1" && (
+          <Suspense fallback={null}>
+            <AnalyticsTracker />
+          </Suspense>
+        )}
         {children}
-        <Toaster position="top-right" richColors closeButton />
+        <Toaster
+          dir={ar ? "rtl" : "ltr"}
+          position={ar ? "top-left" : "top-right"}
+          richColors
+          closeButton
+        />
       </body>
     </html>
   );

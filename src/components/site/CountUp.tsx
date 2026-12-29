@@ -10,6 +10,7 @@ export default function CountUp({ value }: { value: number }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.closest("[data-arrival]")) return; // coming back: already counted
     if (el.getBoundingClientRect().top < innerHeight) return; // already on screen
     let raf = 0;
     el.textContent = "0";

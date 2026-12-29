@@ -1,8 +1,8 @@
 import SectionHead from "@/components/site/SectionHead";
 import ExperienceRows from "@/components/site/ExperienceRows";
-import { experience } from "@/content/profile";
+import identity from "@/content/identity.json";
 
-export default function ExperienceList() {
+export default function ExperienceList({ ar }: { ar: boolean }) {
   return (
     <section
       id="experience"
@@ -13,11 +13,11 @@ export default function ExperienceList() {
       <div className="wrap">
         <SectionHead
           num="02"
-          label="Experience"
-          title="Where I've worked"
+          label={ar ? "الخبرة" : "Experience"}
+          title={ar ? "أين عملت" : "Where I've worked"}
           id="xp-title"
         />
-        <ExperienceRows roles={experience} />
+        <ExperienceRows roles={identity[ar ? "ar" : "en"].experience} />
       </div>
     </section>
   );

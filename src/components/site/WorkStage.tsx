@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition, useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import Names, { Name } from "@/components/site/Names";
 import { paint, reveal } from "@/lib/dither";
 
 export type WorkRow = {
   key: string;
   title: string;
-  meta: string;
+  groups: string[];
+  year: string;
   href: string;
   slug: string;
   image?: string | null;
@@ -17,20 +19,17 @@ export type WorkRow = {
   tags?: string[];
 };
 
-// Projects as a stage: one per screen, under a heading that stays pinned with it. Without JS (and under reduced
-// motion) it is a plain stacked list, every panel visible and every link
-// reachable. With JS it pins: scroll only picks which panel is active, and the
-// swap (text, then the cover resolving out of the dither) plays on its own
-// clock, so stopping mid-scroll never leaves a half-drawn frame.
-
 export default function WorkStage({
   rows,
+  ar,
   head,
 }: {
   rows: WorkRow[];
+  ar: boolean;
   head?: React.ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
   const [active, setActive] = useState(0);
   const current = useRef(-1);
@@ -39,9 +38,8 @@ export default function WorkStage({
   const shownKeys = useRef("");
 
   useEffect(() => {
-    // too short a screen (a landscape phone) can't hold a panel: keep the stacked list
     const mq = matchMedia(
-      "(min-height: 600px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)",
     );
     const sync = () => setPinned(mq.matches);
     sync();
@@ -51,7 +49,11 @@ export default function WorkStage({
 
   useEffect(() => {
     const el = root.current;
-    if (!pinned || !el) return;
+    if (!el) return;
+    if (!pinned) {
+      setActive(0);
+      return;
+    }
     // filter changed while deep in the stage: start the new set at its first project
     if (shownKeys.current && shownKeys.current !== rowKeys) {
       const top = el.getBoundingClientRect().top;
@@ -92,6 +94,11 @@ export default function WorkStage({
       if (prev >= 0) arm(prev);
       const cv = canvasOf(idx);
       const src = panels[idx]?.dataset.img;
+      // coming back with the browser's button: the cover is already resolved
+      if (cv && el.closest("[data-landing]")) {
+        cv.dataset.state = "done";
+        return;
+      }
       // short pause so the outgoing panel clears before the cover starts resolving
       if (cv && src)
         setTimeout(() => {
@@ -113,6 +120,12 @@ export default function WorkStage({
     };
   }, [pinned, rowKeys, rows.length]);
 
+  const move = (direction: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollBy({ left: (ar ? -1 : 1) * direction * el.clientWidth });
+  };
+
   // Keyboard: focusing a panel's link scrolls its slot onto the stage.
   const bring = (i: number) => {
     const el = root.current;
@@ -132,10 +145,59 @@ export default function WorkStage({
       <div className="wstage-pin">
         <div className="wrap wstage-frame">
           {head}
-          <div className="wstage-in">
+          {!pinned && rows.length > 1 && (
+            <div className="work-controls">
+              <span
+                className="text-dim me-auto text-sm tabular-nums"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                {active + 1} / {rows.length}
+              </span>
+              <button
+                type="button"
+                aria-label={ar ? "المشروع السابق" : "Previous project"}
+                disabled={active === 0}
+                onClick={() => move(-1)}
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label={ar ? "المشروع التالي" : "Next project"}
+                disabled={active === rows.length - 1}
+                onClick={() => move(1)}
+              >
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          )}
+          <div
+            key={rowKeys}
+            ref={track}
+            className="wstage-in"
+            onScroll={
+              pinned
+                ? undefined
+                : (event) => {
+                    const el = event.currentTarget;
+                    setActive(
+                      Math.round(Math.abs(el.scrollLeft) / el.clientWidth),
+                    );
+                  }
+            }
+          >
             {rows.map((row, i) => {
               const num = String(i + 1).padStart(2, "0");
-              const title = <span className="wst-name">{row.title}</span>;
+              const title = (
+                <span
+                  dir="auto"
+                  className="wst-name"
+                  data-shared={`project-title-${row.slug}`}
+                >
+                  {row.title}
+                </span>
+              );
               return (
                 <article
                   key={row.key}
@@ -147,7 +209,7 @@ export default function WorkStage({
                 >
                   <div className="wp-text">
                     <p className="wp-meta">
-                      <b>{num}</b> — {row.meta}
+                      <b>{num}</b> — <Names names={row.groups} year={row.year} />
                     </p>
                     <h3 className="wp-title">
                       <ViewTransition
@@ -158,11 +220,20 @@ export default function WorkStage({
                         {title}
                       </ViewTransition>
                     </h3>
-                    {row.blurb && <p className="wp-blurb">{row.blurb}</p>}
+                    {row.blurb && (
+                      <p className="wp-blurb" lang="en" dir="ltr">
+                        {row.blurb}
+                      </p>
+                    )}
                     {row.tags && row.tags.length > 0 && (
-                      <ul className="wp-tags" aria-label="Stack">
+                      <ul
+                        className="wp-tags"
+                        aria-label={ar ? "التقنيات" : "Stack"}
+                      >
                         {row.tags.map((t) => (
-                          <li key={t}>{t}</li>
+                          <li key={t}>
+                            <Name>{t}</Name>
+                          </li>
                         ))}
                       </ul>
                     )}
@@ -172,7 +243,7 @@ export default function WorkStage({
                       transitionTypes={["nav-forward"]}
                       onFocus={() => bring(i)}
                     >
-                      Read the case study
+                      {ar ? "اقرأ تفاصيل المشروع" : "Read the case study"}
                       <span className="sr-only">: {row.title}</span>
                       <ArrowUpRight
                         className="size-4"
@@ -187,7 +258,6 @@ export default function WorkStage({
                     className="wp-visual"
                     tabIndex={-1}
                     aria-hidden="true"
-                    data-cur="view"
                     transitionTypes={["nav-forward"]}
                   >
                     {row.image ? (
@@ -196,7 +266,10 @@ export default function WorkStage({
                         share="morph"
                         default="none"
                       >
-                        <span className="wp-cover">
+                        <span
+                          className="wp-cover"
+                          data-shared={`project-${row.slug}`}
+                        >
                           <Image
                             src={row.image}
                             alt=""
@@ -204,11 +277,13 @@ export default function WorkStage({
                             sizes="(min-width: 1024px) 58vw, 92vw"
                             className="object-cover"
                           />
-                          <canvas />
+                          {pinned && <canvas />}
                         </span>
                       </ViewTransition>
                     ) : (
-                      <span className="wp-cover" />
+                      <span className="wp-cover project-lettering" dir="ltr">
+                        {row.title}
+                      </span>
                     )}
                   </Link>
                 </article>

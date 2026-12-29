@@ -29,7 +29,11 @@ export default function ResolveHeading({
     const c = cv.current;
     if (!el || !c) return;
     const done = () => { el.dataset.state = "done"; };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      el.closest("[data-arrival]")
+    )
+      return done();
 
     let raf = 0;
     let alive = true;
@@ -49,6 +53,7 @@ export default function ResolveHeading({
       src.height = H;
       const sx = src.getContext("2d")!;
       sx.textBaseline = "middle";
+      sx.textAlign = "left";
       for (const ch of el.querySelectorAll<HTMLElement>(".ch")) {
         const r = ch.getBoundingClientRect();
         const cs = getComputedStyle(ch);

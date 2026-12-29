@@ -3,7 +3,9 @@
 // public/assets/images/apps and list only the places it can really be downloaded.
 // Social profiles live in profile.ts (`socials`).
 
+import identity from "./identity.json";
 export interface PromotedApp {
+  ar: string;
   name: string;
   line: string;
   icon: string;
@@ -18,8 +20,9 @@ export interface PromotedApp {
 export const apps: PromotedApp[] = [
   {
     name: "suuuperXO",
-    line: "Nine little tic-tac-toe boards, one big game. Play a bot, a friend beside you or a friend online.",
+    line: "Nine small boards. Your move decides where your opponent plays next.",
+    ar: "تسع لوحات صغيرة. نقلتك تحدّد أين سيلعب خصمك.",
     icon: "/assets/images/apps/suuuperxo.webp",
-    get: { appStore: "https://apps.apple.com/app/id6846118685" },
+    get: { appStore: identity.apple },
   },
 ];

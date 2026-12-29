@@ -1,16 +1,16 @@
 # Discoverability: how the site is found, and how to keep it that way
 
 How zg0ul.com presents Mohammad Zgoul to search engines and AI assistants, what
-each piece does, and the rules for changing it. Decided 2026-12-04.
+each piece does, and the rules for changing it. Decided 2026-12-04, updated
+2026-12-29 for the Arabic pages.
 
 ## What is in place
 
 | Piece | Where | Status |
 |---|---|---|
-| One canonical per page | `pageMeta()` in `src/lib/og/meta.ts`; home sets `/` itself | Established practice |
-| No root canonical | `src/app/layout.tsx` (it would be inherited by every page) | Established |
-| Title template `%s · Mohammad Zgoul` | `src/app/layout.tsx` | Established |
-| Share images per page | `opengraph-image.tsx` next to each page, `src/lib/og/card.tsx` | Established |
+| One canonical per page | `pageMeta()` in `src/lib/og/meta.ts`, with the English/Arabic pair | Established practice |
+| Indexing | On unless a build is local or a preview (`next.config.ts`). `PORTFOLIO_PHASE` defaults to `current` | Project rule |
+| Share images per page | `src/app/opengraph-image/`, `src/lib/og/card.tsx` | Established |
 | JSON-LD graph | `src/lib/seo/jsonld.ts`, rendered by `components/site/JsonLd.tsx` | Established (schema.org, Google ProfilePage) |
 | robots.txt | `src/app/robots.ts` | Established |
 | sitemap.xml | `src/app/sitemap.ts` | Established |
@@ -23,9 +23,10 @@ Every public page carries `WebSite` + `Person` (`https://zg0ul.com/#person`).
 `/about` adds `ProfilePage` whose `mainEntity` is that person. Project pages add
 `CreativeWork` (author → the person) and a `BreadcrumbList`.
 
-The person node is built from `content/profile.ts` only: current role and
-employer are `experience[0]`, school is `education`, awards are `awards`,
-`sameAs` is `contact.profiles`. **Never hand-write a fact into the JSON-LD.**
+The person node uses `content/identity.json` for names, role and employer, and
+`content/profile.ts` for school, skills and `sameAs` (`contact.profiles`).
+`identity.json` is a copy from Identity-OS: change it there, never here,
+and leave its `projects` out when copying. **Never hand-write a fact into the JSON-LD.**
 Structured data that claims more than the visible page is a Google spam-policy
 violation, and it is how a site starts telling assistants things that aren't
 true.
@@ -49,24 +50,28 @@ Everything is allowed except `/admin` and `/api/`. That includes:
 ## Rules for changing the site
 
 1. **New public page**: export `metadata = pageMeta(title, description, path)`
-   (or return it from `generateMetadata`). Add the URL to `sitemap.ts`. Give it
-   an `opengraph-image.tsx` if it is a main page. Exactly one `h1`.
-2. **New fact about Mohammad** (role, employer, award): change
-   `content/profile.ts` only. The pages, the JSON-LD, llms.txt and the résumé
-   text all read from it. Then regenerate the PDF and run `pnpm resume:render`
-   so the page images match.
-3. **Headings animated with `LetterRise`** already contain real spaces. Don't
+   (or return it from `generateMetadata`), in English and under `src/app/ar`.
+   Add the URL to `sitemap.ts`. Exactly one `h1`.
+2. **Projects**: the CMS decides what is public, and all project text
+   lives there, never in this repo. The CMS holds English only, so
+   `/ar/projects/[slug]` shows Arabic menus around the English text, points its
+   canonical at the English page and stays out of the sitemaps.
+   `scripts/classic-check.mjs` fails if project text returns to the code.
+3. **Profile changes**: edit `src/content/profile.ts` for the profile and structured data.
+   For the résumé, edit `src/content/resume.json` (Arabic: `resume-ar.ts`), then run
+   `node scripts/render-public-resume.mjs` to update the PDF file and check its page breaks.
+4. **Headings animated with `LetterRise`** already contain real spaces. Don't
    build a new letter-split heading without them: crawlers read text content,
    not `aria-label`.
-4. **Before merging** anything that touches metadata, routes or content:
+5. **Before merging** anything that touches metadata, routes or content:
    `pnpm build && pnpm start -p 3100` and in another shell `pnpm seo:check`.
    It fails on wrong canonicals, duplicate titles, conflicting robots metas,
    broken JSON-LD, non-200 sitemap URLs and spaceless h1s. It warns on
    project descriptions under 50 characters (fix those in the admin).
-5. **Links page** (`/links`, the link for social bios): add an app in
+6. **Links page** (`/links`, the link for social bios): add an app in
    `src/content/links.ts`, with its icon in `public/assets/images/apps`. Add a
    profile in `socials` (`src/content/profile.ts`), which also feeds `sameAs`.
-6. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
+7. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
    it from the sitemap. Never list a redirecting URL in the sitemap.
 
 ## Knowledge base → site publishing (design, not built)

@@ -11,6 +11,7 @@ async function getContributions(): Promise<{
   total: number;
   days: Day[];
 } | null> {
+  if (process.env.M02_LOCAL === "1") return null;
   try {
     const res = await fetch(
       "https://github-contributions-api.jogruber.de/v4/zg0ul?y=last",
@@ -36,9 +37,14 @@ const LEVEL_BG = [
 ];
 
 /** A year of GitHub activity as a square pixel grid (it reads like the dither). */
-export default async function Contributions() {
+export default async function Contributions({ ar }: { ar: boolean }) {
   const gh = await getContributions();
-  if (!gh) return null;
+  if (!gh)
+    return (
+      <a className="btn btn-g" href={contact.github} dir="ltr">
+        github.com/zg0ul ↗
+      </a>
+    );
   // Pad the first week so columns line up with weekdays (Sunday first).
   const pad = gh.days.length ? new Date(gh.days[0].date).getUTCDay() : 0;
   const weeks = Math.ceil((gh.days.length + pad) / 7);
@@ -51,7 +57,7 @@ export default async function Contributions() {
         <p className="font-display text-[clamp(40px,6vw,64px)] leading-none font-bold tracking-[-0.035em]">
           {gh.total.toLocaleString("en-US")}{" "}
           <span className="text-body font-sans text-base font-normal tracking-normal">
-            contributions in the past year
+            {ar ? "مساهمة خلال العام الماضي" : "contributions in the past year"}
           </span>
         </p>
         <a
@@ -69,6 +75,7 @@ export default async function Contributions() {
         <div
           aria-hidden="true"
           className="gh-grid"
+          dir="ltr"
           style={
             {
               "--weeks": weeks,
@@ -81,7 +88,7 @@ export default async function Contributions() {
           {gh.days.map((day, i) => (
             <span
               key={day.date}
-              title={`${day.count} on ${day.date}`}
+              title={`${day.count} ${ar ? "في" : "on"} ${day.date}`}
               className="cell"
               data-old={old(Math.floor((i + pad) / 7))}
               style={

@@ -54,24 +54,26 @@ export default function LetterRise({
             <Fragment key={wi}>
               {wi > 0 && " "}
               <span className="w">
-                {[...word].map((ch, ci) => {
-                  const d = (start + k++ * step).toFixed(3);
-                  const accent = ch === "." || accentLines.includes(li);
-                  return (
-                    <span
-                      key={ci}
-                      className="ch"
-                      style={{
-                        animationDelay: hero
-                          ? `calc(var(--base) + ${d}s)`
-                          : `${d}s`,
-                        color: accent ? "var(--color-neon)" : undefined,
-                      }}
-                    >
-                      {ch}
-                    </span>
-                  );
-                })}
+                {(/\p{Script=Arabic}/u.test(word) ? [word] : [...word]).map(
+                  (ch, ci) => {
+                    const d = (start + k++ * step).toFixed(3);
+                    const accent = ch === "." || accentLines.includes(li);
+                    return (
+                      <span
+                        key={ci}
+                        className="ch"
+                        style={{
+                          animationDelay: hero
+                            ? `calc(var(--base) + ${d}s)`
+                            : `${d}s`,
+                          color: accent ? "var(--color-neon)" : undefined,
+                        }}
+                      >
+                        {ch}
+                      </span>
+                    );
+                  },
+                )}
               </span>
             </Fragment>
           ))}

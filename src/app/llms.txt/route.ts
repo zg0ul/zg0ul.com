@@ -2,7 +2,8 @@
 // Experimental convenience only. Google Search ignores it, and no assistant
 // promises to read it; the HTML pages, JSON-LD and sitemap are what count.
 // Built from the same content as the pages, so it can't drift from them.
-import { awards, contact, education, experience } from "@/content/profile";
+import identity from "@/content/identity.json";
+import { contact, education } from "@/content/profile";
 import { getProjects } from "@/lib/projects";
 
 export const revalidate = 300;
@@ -13,24 +14,26 @@ export async function GET() {
   const projects = await getProjects();
   const body = `# Mohammad Zgoul
 
-> Mohammad Zgoul (zg0ul) is a full-stack engineer in ${contact.location}. He builds web platforms, mobile apps and the AI features inside them, working end to end from the database to the UI.
+> ${identity.arabicName} · ${identity.handle} · ${identity.en.intro}
 
 ## Experience
 
-${experience.map((r) => `- ${r.title}, ${r.company} (${r.period.replace(" — ", " to ")}): ${r.short}`).join("\n")}
+${identity.en.experience.map((r) => `- ${r.title}, ${r.company} (${r.period.replace(" — ", " to ")}): ${r.detail}`).join("\n")}
 
 ## Education
 
-- ${education.degree}, ${education.school} (${education.period.replace(" — ", " to ")}), GPA ${education.gpa}
+- ${education.degree}, ${education.school} (${education.period.replace(" — ", " to ")})
 
 ## Awards
 
-${awards.map((a) => `- ${a.place} place, ${a.title}, ${a.where}`).join("\n")}
+${identity.en.award} [Report](${identity.report})
 
 ## Pages
 
+- [العربية](${SITE}/ar)
+
 - [About](${SITE}/about): background, awards, education and tools
-- [Résumé](${SITE}/resume): résumé, with a PDF download (${SITE}${contact.resumePdf})
+- [Résumé](${SITE}/resume): résumé, with a PDF download (${SITE}${identity.pdf})
 - [Projects](${SITE}/projects): all projects
 - [Links](${SITE}/links): apps to download and social profiles
 

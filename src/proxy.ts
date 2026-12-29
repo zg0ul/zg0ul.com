@@ -5,6 +5,21 @@ import { SESSION_COOKIE, verifySession } from "@/lib/admin/auth";
 // API routes still verify the session themselves (checkAdminAuth / checkAdminAPIAuth).
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/api/") || pathname.startsWith("/_i/")) {
+    if (process.env.M02_LOCAL !== "1") return NextResponse.next();
+    // Only the release fixture's read-only card list may leave the local API gate.
+    if (
+      process.env.M021_RC === "1" &&
+      request.method === "GET" &&
+      pathname === "/api/projects" &&
+      request.nextUrl.searchParams.get("view") === "city"
+    )
+      return NextResponse.next();
+    return new NextResponse(null, {
+      status: 503,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
   const authed = verifySession(request.cookies.get(SESSION_COOKIE)?.value);
 
   let res: NextResponse;
@@ -22,5 +37,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/:path*", "/_i/:path*"],
 };

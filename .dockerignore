@@ -6,7 +6,13 @@ README.md
 .next
 !.next/static
 !.next/standalone
-.git.env*
+.git
+.env*
+.next-*
+tsconfig.rc-*.json
+*.tsbuildinfo
+scripts/fixtures
+**/.DS_Store
 .vercel
 tasks
 docs

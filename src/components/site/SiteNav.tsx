@@ -2,20 +2,38 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowRight } from "lucide-react";
 import { Wordmark } from "./ZMark";
+import { cityPath } from "@/lib/classic-navigation";
 import { contact } from "@/content/profile";
 
-const links = [
+const navigation = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Résumé" },
 ];
 
-export default function SiteNav() {
+function onHashChange(update:()=>void) {
+  window.addEventListener("hashchange",update);
+  return ()=>window.removeEventListener("hashchange",update);
+}
+
+export default function SiteNav({ city }: { city: string | null }) {
   const pathname = usePathname();
+  const hash=useSyncExternalStore(onHashChange,()=>window.location.hash,()=>"");
+  const cityHref=city ? city+cityPath(pathname,hash) : undefined;
+  const ar = pathname.split("/")[1] === "ar";
+  const root = ar ? "/ar" : "/";
+  const links = navigation.map((link, i) =>
+    ar
+      ? {
+          href: i === 0 ? root : root + link.href,
+          label: ["الرئيسية", "أعمالي", "نبذة", "السيرة الذاتية"][i],
+        }
+      : link,
+  );
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
@@ -40,14 +58,22 @@ export default function SiteNav() {
     ].filter(Boolean) as HTMLElement[];
     root.setAttribute("data-menu", "");
     behind.forEach((el) => el.setAttribute("inert", ""));
-    sheet.current?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    sheet.current
+      ?.querySelector<HTMLElement>("a")
+      ?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       refocus.current = true;
       setOpen(false);
     };
+    const desktop = matchMedia("(min-width: 48rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     window.addEventListener("keydown", onKey);
     return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
       root.removeAttribute("data-menu");
       behind.forEach((el) => el.removeAttribute("inert"));
       window.removeEventListener("keydown", onKey);
@@ -55,7 +81,7 @@ export default function SiteNav() {
   }, [open]);
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === root ? pathname === root : pathname.startsWith(href);
 
   return (
     <>
@@ -69,11 +95,14 @@ export default function SiteNav() {
         }
       >
         <div className="wrap">
-          <div className="bar rounded-full px-2.5" data-open={open || undefined}>
-            <div className="flex h-15 items-center justify-between gap-4 pl-2">
+          <div
+            className="bar rounded-full px-2.5"
+            data-open={open || undefined}
+          >
+            <div className="flex h-15 items-center justify-between gap-1 ps-1">
               <Link
-                href="/"
-                aria-label="zg0ul, home"
+                href={root}
+                aria-label={ar ? "الصفحة الرئيسية" : "zg0ul, home"}
                 className="nav-logo text-neon inline-flex min-h-11 items-center"
               >
                 <span className="nav-wm">
@@ -81,7 +110,10 @@ export default function SiteNav() {
                 </span>
               </Link>
 
-              <nav aria-label="Primary" className="hidden md:block">
+              <nav
+                aria-label={ar ? "التنقّل الرئيسي" : "Primary"}
+                className="hidden md:block"
+              >
                 <ul className="flex items-center">
                   {links.map((l) => (
                     <li key={l.href}>
@@ -97,9 +129,10 @@ export default function SiteNav() {
                 </ul>
               </nav>
 
-              <div className="flex items-center gap-2">
-                <Link className="btn btn-p btn-sm" href="/#contact">
-                  Let&apos;s talk
+              <div className="flex items-center gap-1">
+                <Switches cityHref={cityHref} />
+                <Link className="btn btn-p btn-sm" href={root + "#contact"}>
+                  {ar ? "تواصل" : "Let's talk"}
                   <ArrowRight
                     className="size-[15px]"
                     strokeWidth={2.2}
@@ -113,7 +146,15 @@ export default function SiteNav() {
                   data-open={open || undefined}
                   aria-expanded={open}
                   aria-controls="mobile-menu"
-                  aria-label={open ? "Close menu" : "Open menu"}
+                  aria-label={
+                    ar
+                      ? open
+                        ? "أغلق القائمة"
+                        : "افتح القائمة"
+                      : open
+                        ? "Close menu"
+                        : "Open menu"
+                  }
                   onClick={() => {
                     refocus.current = open;
                     setOpen((o) => !o);
@@ -138,17 +179,18 @@ export default function SiteNav() {
         data-open={open || undefined}
         inert={!open}
       >
-        <nav aria-label="Menu">
+        <nav aria-label={ar ? "القائمة" : "Menu"}>
           <ul>
             {links.map((l, i) => (
               <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
                 <Link
                   href={l.href}
+                  onClick={() => setOpen(false)}
                   className="mm-link"
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
                   <span className="mm-label">
-                    {[...l.label].map((c, k) => (
+                    {(ar ? [l.label] : [...l.label]).map((c, k) => (
                       <span
                         key={k}
                         className="mm-ch"
@@ -168,21 +210,70 @@ export default function SiteNav() {
         </nav>
         <div className="mm-foot">
           <p className="text-dim text-[13px] tracking-[0.07em] uppercase">
-            Say hello
+            {ar ? "راسلني" : "Say hello"}
           </p>
-          <a className="mm-mail" href={`mailto:${contact.email}`}>
+          <a dir="ltr" className="mm-mail" href={`mailto:${contact.email}`}>
             {contact.email}
           </a>
           <div className="flex flex-wrap gap-2">
-            <a className="btn btn-g btn-sm" href={contact.github} target="_blank" rel="noreferrer">
+            {cityHref && <a
+              className="btn btn-g btn-sm"
+              href={cityHref}
+            >
+              {ar ? "المدينة التفاعلية" : "Interactive city"}
+            </a>}
+            <a
+              className="btn btn-g btn-sm"
+              href={contact.github}
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
-            <a className="btn btn-g btn-sm" href={contact.linkedin} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-g btn-sm"
+              href={contact.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
               LinkedIn
             </a>
           </div>
         </div>
       </div>
+    </>
+  );
+}
+
+export function Switches({
+  cityHref,
+  standalone = false,
+}: {
+  cityHref?: string;
+  standalone?: boolean;
+}) {
+  const path = usePathname();
+  const ar = path.split("/")[1] === "ar";
+  const other = ar ? path.slice(3) || "/" : path === "/" ? "/ar" : "/ar" + path;
+  return (
+    <>
+      {cityHref && <a
+        href={cityHref}
+        className={standalone ? "nl" : "nl hidden md:inline-flex"}
+      >
+        {ar ? "المدينة" : "City"}
+      </a>}
+      <a
+        className="nl lang-link"
+        lang={ar ? "en" : "ar"}
+        hrefLang={ar ? "en" : "ar"}
+        href={other}
+        onClick={(event) => {
+          event.currentTarget.href = other + location.search + location.hash;
+        }}
+      >
+        {ar ? "EN" : "العربية"}
+      </a>
     </>
   );
 }

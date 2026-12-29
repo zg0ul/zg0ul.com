@@ -1,5 +1,25 @@
 # Lessons
 
+## 2026-12-29 — Project text belongs to the CMS, never to the code
+
+I put 17 projects' text in source files, including eight unpublished ones, and committed it to a branch of this public repo before Mohammad knew. If the CMS lacks a field (Arabic text, a project not uploaded yet), show less and say so. Never fill the gap from the code. `scripts/classic-check.mjs` now fails on it.
+
+## 2026-12-29 — Back is not a link, and it was never tested as one
+
+React skips page transitions for the browser's Back and Forward buttons, so the work page replayed its entrance from blank. The old "back button" check only looked at the final state. Record every frame after `history.back()`. Three traps: Next keeps `template.tsx` mounted between `/projects` and `/projects/[slug]`; a `popstate` listener added in an effect runs after the router's, even with capture; CSS smooth scrolling animates the browser's scroll restoration.
+
+## 2026-12-29 — A cursor can't be chosen from a picture
+
+I picked a logo bracket from a drawing and Mohammad found it too big and didn't like it. Match the system arrow's size first, and give him a page where each option is live under his own mouse.
+
+## 2026-12-29 — Measure text over a moving background
+
+Mohammad circled "01 — Selected work" crossing the bright horizon on a phone. I had checked the hero at rest at 15 sizes and missed what happens between two scroll positions. Any background that moves or stays while text scrolls needs a scripted scroll that counts bright pixels behind each word, in both languages, on phones and with reduced motion. That check then found an Arabic counter, a carousel counter and a phone button that looked fine in the screenshots I had picked.
+
+## 2026-12-12 — Mobile section boundaries and project browsing
+
+Check the scroll from the last visible item into the next section, not just the opening viewport. On small screens keep one project in view with explicit navigation instead of replacing a pinned experience with a long stack.
+
 ## 2026-11-13 — Redesign directions missed the brief
 
 **What happened:** Turned "I prefer mobile engineering the most" into the whole visual concept (phone frames, home-screen launcher, "every app is mine"). User rejected it as too mobile-focused and the copy as needy/possessive.
