@@ -1,144 +1,48 @@
-import { validProjectSlug, hasProjectText } from "@/lib/project-slug";
 import { cache } from "react";
-import { createClient } from "@supabase/supabase-js";
 import { getTechById } from "@/components/TechIcons";
+import {
+  CASES_URL,
+  newest,
+  readAnswer,
+  type Project,
+  type Snapshot,
+} from "@/lib/case-studies";
 
+export type { Project };
 export const PROJECTS_TAG = "projects";
 
-// Public, read-only project data for the site. Uses the anon key (RLS allows
-// reads) and no cookies, so pages using it can be statically cached.
+// The newest list that arrived in one piece. Pages and API routes are bundled
+// apart, so a variable in this file would exist once for each of them.
+const memory = globalThis as { caseStudies?: Snapshot };
 
-export interface Project {
-  id: string;
-  title: string;
-  slug: string;
-  short_description: string;
-  long_description: string | null;
-  featured_image: string | null;
-  github_url: string | null;
-  live_url: string | null;
-  categories: string[] | null;
-  technologies: string[] | null;
-  featured: boolean;
-  start_date: string | null;
-  end_date: string | null;
-  created_at: string;
-  updated_at: string | null;
-  display_order?: number;
-  gallery_images?: string[];
+async function readDashboard(fresh: boolean) {
+  const response = await fetch(CASES_URL, {
+    // An older dashboard, or a mistake in its sign-in, answers with a redirect.
+    redirect: "error",
+    signal: AbortSignal.timeout(10_000),
+    next: { tags: [PROJECTS_TAG], revalidate: fresh ? 0 : 300 },
+  });
+  if (!response.ok)
+    throw new Error(`The dashboard answered ${response.status}`);
+  const read = readAnswer(await response.json());
+  memory.caseStudies = newest(memory.caseStudies, read);
+  return memory.caseStudies.projects;
 }
 
-const publicClient = (fresh: boolean) =>
-  createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      auth: { persistSession: false, autoRefreshToken: false },
-      // Tag every query so admin writes can invalidate the data cache
-      // (revalidateTag(PROJECTS_TAG)); otherwise a rebuild or revalidation
-      // can reuse a cached response that's still within its 5-minute window.
-      global: {
-        fetch: (input, init) =>
-          fetch(input, {
-            ...init,
-            next: { tags: [PROJECTS_TAG], revalidate: fresh ? 0 : 300 },
-          }),
-      },
-    },
-  );
-
-const local = process.env.M02_LOCAL === "1";
-
-type Row = Project & Record<string, unknown>;
-
-// The original schema publishes by anonymous row-level access. Require
-// affirmative publication if the database also supplies a publication flag.
-// Only pass through the public project fields, never the whole database row.
-function published(row: Row): boolean {
-  return (
-    validProjectSlug(row.slug) &&
-    hasProjectText(row.title) &&
-    hasProjectText(row.short_description) &&
-    (!("published" in row) || row.published === true) &&
-    (!("is_published" in row) || row.is_published === true) &&
-    (!("status" in row) || row.status === "published") &&
-    (!("visibility" in row) || row.visibility === "public") &&
-    (!("is_public" in row) || row.is_public === true) &&
-    (!("draft" in row) || row.draft === false) &&
-    (!("is_draft" in row) || row.is_draft === false) &&
-    (!("published_at" in row) ||
-      (typeof row.published_at === "string" &&
-        Date.parse(row.published_at) <= Date.now()))
-  );
-}
-
-function publicFields(row: Row): Project {
-  return {
-    id: row.id,
-    slug: row.slug,
-    title: row.title,
-    short_description: row.short_description,
-    long_description: row.long_description,
-    featured_image: row.featured_image || null,
-    github_url: row.github_url || null,
-    live_url: row.live_url || null,
-    categories: row.categories,
-    technologies: row.technologies,
-    featured: row.featured,
-    start_date: row.start_date,
-    end_date: row.end_date,
-    created_at: row.created_at,
-    updated_at: row.updated_at,
-    display_order: row.display_order,
-    gallery_images: row.gallery_images,
-  };
-}
-
-async function cmsRows(fresh: boolean): Promise<Row[]> {
-  if (local) return JSON.parse(process.env.M021_PUBLIC_FIXTURE ?? "[]");
-  const { data, error } = await publicClient(fresh)
-    .from("projects")
-    .select("*")
-    .order("end_date", { ascending: false, nullsFirst: false });
-  // A failed refresh must not replace the last good catalog with an empty one.
-  if (error) throw new Error("Published project query failed");
-  return data;
-}
-
-export async function publicCmsProject(id: string) {
-  if (local) return (await publicCmsProjects()).find((p) => p.id === id);
-  const { data, error } = await publicClient(true)
-    .from("projects")
-    .select("*")
-    .eq("id", id)
-    .limit(1);
-  if (error) throw new Error("Published project query failed");
-  const row = data?.[0];
-  return row && published(row) ? publicFields(row) : undefined;
-}
-export async function publicCmsProjects() {
-  return (await cmsRows(true))
-    .filter(published)
-    .map(publicFields)
-    .sort(
-      (a, b) =>
-        (a.display_order ?? Infinity) - (b.display_order ?? Infinity) ||
-        b.created_at.localeCompare(a.created_at),
-    );
-}
-
-// The CMS decides what is published and holds every word of project text. It is
-// English only, so the Arabic pages show the same text inside Arabic labels.
+// The dashboard decides what is published and holds every word of project text.
+// It is English only, so the Arabic pages show the same text inside Arabic labels.
+// A fresh read reports a failure. Pages use the last good list instead, because
+// a refresh drops their stored copies and they may be rebuilt during an outage.
 export const getProjects = cache(async (fresh = false): Promise<Project[]> => {
-  const source = await cmsRows(fresh);
-  const blocked = new Set(
-    source.filter((row) => !published(row)).map((row) => row.slug),
-  );
-  const bySlug = new Map<string, Project>();
-  for (const row of source)
-    if (!blocked.has(row.slug) && !bySlug.has(row.slug))
-      bySlug.set(row.slug, publicFields(row));
-  return [...bySlug.values()];
+  if (process.env.M02_LOCAL === "1")
+    return JSON.parse(process.env.M021_PUBLIC_FIXTURE ?? "[]");
+  try {
+    return await readDashboard(fresh);
+  } catch (error) {
+    if (fresh || !memory.caseStudies) throw error;
+    console.error("Showing the last case studies that arrived:", error);
+    return memory.caseStudies.projects;
+  }
 });
 export async function getProject(slug: string) {
   return (await getProjects()).find((p) => p.slug === slug) ?? null;
@@ -176,7 +80,7 @@ export const projectGroups = (p: Project, ar = false) =>
   );
 
 /** Plain, serializable card data so cards can render in client components
- *  without bundling supabase-js or the tech icon set. */
+ *  without bundling the tech icon set. */
 export interface ProjectCardData {
   id: string;
   slug: string;

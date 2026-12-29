@@ -1,5 +1,9 @@
 # Lessons
 
+## 2026-12-29 — Refreshing a page also throws the old one away
+
+`revalidateTag(tag, { expire: 0 })` and `revalidatePath` drop the stored pages. If the data source then fails before each page is visited again, every one of them answers 500, the home page too. "The site keeps its last good pages" is only true for the timed refresh. `getProjects` therefore remembers the last good list. Test an outage straight after a refresh, before any visit.
+
 ## 2026-12-29 — Project text belongs to the CMS, never to the code
 
 I put 17 projects' text in source files, including eight unpublished ones, and committed it to a branch of this public repo before Mohammad knew. If the CMS lacks a field (Arabic text, a project not uploaded yet), show less and say so. Never fill the gap from the code. Saved copies for tests count too: they went into the PR and had to come out again.

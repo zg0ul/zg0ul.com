@@ -888,9 +888,6 @@
     height: auto;
     margin: 0;
   }
-  .anno-fig[data-place] {
-    cursor: crosshair;
-  }
   .anno-pin {
     position: absolute;
     width: 28px;

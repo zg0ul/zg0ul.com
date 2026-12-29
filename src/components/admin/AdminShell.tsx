@@ -8,9 +8,8 @@ import { toast } from "sonner";
 import ZMark from "@/components/site/ZMark";
 
 const links = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/projects", label: "Projects" },
   { href: "/admin/analytics", label: "Analytics" },
+  { href: "https://dashboard.zg0ul.com", label: "Case studies" },
 ];
 
 // Top bar for every admin page except the login screen.
@@ -25,8 +24,7 @@ export default function AdminShell({
 
   if (pathname === "/admin/login") return <>{children}</>;
 
-  const isActive = (href: string) =>
-    href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
+  const isActive = (href: string) => pathname.startsWith(href);
 
   const logout = async () => {
     setLeaving(true);

@@ -14,9 +14,8 @@ type Element = NonNullable<ExtraProps["node"]>;
 type ElementContent = Element["children"][number];
 
 // Renders a project case study: GitHub-flavored markdown plus content blocks
-// written as fenced code blocks with a block name (see BLOCKS below and
-// docs in the admin editor). Plain markdown only: nothing is executed.
-// Used by the public project page and the admin editor preview.
+// written as fenced code blocks with a block name (see BLOCKS below).
+// Plain markdown only: nothing is executed.
 
 export const slugify = (s: string) =>
   s
@@ -249,7 +248,6 @@ const youTubeId = (href?: string) =>
 
 function components(
   shiftHeadings: boolean,
-  onPlace?: (raw: number, x: number, y: number) => void,
 ): Components {
   const heading = (Tag: "h2" | "h3" | "h4") =>
     function Heading({ children }: { children?: React.ReactNode }) {
@@ -329,7 +327,7 @@ function components(
       );
       if (lang === "annotate") {
         const steps = parseAnnotate(textOf(code));
-        return steps.length ? <AnnotateStory steps={steps} onPlace={onPlace} /> : null;
+        return steps.length ? <AnnotateStory steps={steps} /> : null;
       }
       const Block = BLOCKS[lang];
       return Block ? <Block src={textOf(code)} /> : <pre>{children}</pre>;
@@ -339,17 +337,14 @@ function components(
 
 export default function CaseStudy({
   markdown,
-  onPlace,
 }: {
   markdown: string;
-  /** Editor preview: click an annotated image to add a note there. */
-  onPlace?: (raw: number, x: number, y: number) => void;
 }) {
   const shift = !/^##\s/m.test(markdown.replace(/```[\s\S]*?```/g, ""));
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      components={components(shift, onPlace)}
+      components={components(shift)}
     >
       {groupAnnotations(markdown)}
     </ReactMarkdown>
