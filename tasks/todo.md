@@ -421,3 +421,15 @@ Dropped by the owner on 2026-12-11. The finished Arabic `/ar` version is kept in
 - [x] Owner: UptimeRobot monitors on `pasteit.live` and `zg0ul.com` (5-minute checks).
 - [ ] Owner: UptimeRobot monitor on `https://api.fanak.app/health`.
 - [x] Owner: turned off "publicly available" on the two databases with a `-proxy` container and deleted n8n (2026-12-12). From outside, the usual Postgres ports on the VPS are closed; the owner's `docker ps` check confirms the rest.
+
+## Read case studies from the dashboard (branch `feat/read-from-dashboard`, 2026-12-29)
+
+Case studies and their pictures moved from Supabase to the private dashboard's database.
+
+- [x] Pages read `https://dashboard.zg0ul.com/public/case-studies` (`src/lib/case-studies.ts`, `src/lib/projects.ts`). `DASHBOARD_URL` points a local build elsewhere.
+- [x] `/case-images/<name>` serves the pictures from here. The ones in use are built into the site.
+- [x] `POST /api/refresh` shows a publication at once. `/api/ready` asks the dashboard.
+- [x] An unexpected or empty answer never replaces good pages, and a build without case studies fails.
+- [x] Removed the old project editor and its routes. It would have saved to a place no page reads.
+- [ ] **Merge only when that address lists the case studies.** Until then the build fails and the old version stays live. Then follow step 10 of the dashboard's deployment guide.
+- [ ] After the insights page (PR #10) replaces the old tracking: remove `/api/analytics`, `/admin` and the Supabase packages and settings.

@@ -52,7 +52,7 @@ Everything is allowed except `/admin` and `/api/`. That includes:
 1. **New public page**: export `metadata = pageMeta(title, description, path)`
    (or return it from `generateMetadata`), in English and under `src/app/ar`.
    Add the URL to `sitemap.ts`. Exactly one `h1`.
-2. **Projects**: the CMS decides what is public, and all project text
+2. **Projects**: the private dashboard (the CMS) decides what is public, and all project text
    lives there, never in this repo. The CMS holds English only, so
    `/ar/projects/[slug]` shows Arabic menus around the English text, points its
    canonical at the English page and stays out of the sitemaps.
@@ -66,7 +66,7 @@ Everything is allowed except `/admin` and `/api/`. That includes:
    `pnpm build && pnpm start -p 3100` and in another shell `pnpm seo:check`.
    It fails on wrong canonicals, duplicate titles, conflicting robots metas,
    broken JSON-LD, non-200 sitemap URLs and spaceless h1s. It warns on
-   project descriptions under 50 characters (fix those in the admin).
+   project descriptions under 50 characters (fix those in the dashboard).
 6. **Links page** (`/links`, the link for social bios): add an app in
    `src/content/links.ts`, with its icon in `public/assets/images/apps`. Add a
    profile in `socials` (`src/content/profile.ts`), which also feeds `sameAs`.
@@ -86,8 +86,8 @@ The intended flow keeps a human gate and no new infrastructure:
    facts) or a case-study Markdown body (for projects), citing the note ID and
    revision in the PR description.
 3. Mohammad reviews it as a normal pull request on this repo. Project case
-   studies are pasted into the admin editor, because the projects table only
-   accepts writes through the admin.
+   studies are pasted into the dashboard's editor, which is the only place
+   that can change them.
 4. `pnpm seo:check` runs before merge.
 
 Why not sync automatically: the site's claims are public and permanent (caches,

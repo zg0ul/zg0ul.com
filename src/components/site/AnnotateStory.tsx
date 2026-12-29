@@ -21,18 +21,15 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 export default function AnnotateStory({
   steps,
-  onPlace,
 }: {
   steps: AnnoStep[];
-  /** Editor preview: clicking an image reports where (percent of the image). */
-  onPlace?: (raw: number, x: number, y: number) => void;
 }) {
   const wide = useSyncExternalStore(
     subscribe,
     () => matchMedia(SCENE_MQ).matches,
     () => false,
   );
-  const scene = wide && steps.length > 1 && !onPlace;
+  const scene = wide && steps.length > 1;
   const [hl, setHl] = useState<string | null>(null);
   let n = 0;
   const numbered = steps.map((s) => ({
@@ -58,21 +55,7 @@ export default function AnnotateStory({
               {s.text && <span className="anno-text">{s.text}</span>}
             </figcaption>
           )}
-          <div
-            className="anno-fig"
-            data-place={onPlace ? "" : undefined}
-            onClick={
-              onPlace
-                ? (e) => {
-                    const r = e.currentTarget.querySelector("img")!.getBoundingClientRect();
-                    const x = ((e.clientX - r.left) / r.width) * 100;
-                    const y = ((e.clientY - r.top) / r.height) * 100;
-                    if (x >= 0 && x <= 100 && y >= 0 && y <= 100)
-                      onPlace(s.raw, Math.round(x), Math.round(y));
-                  }
-                : undefined
-            }
-          >
+          <div className="anno-fig">
             <img src={s.image} alt="" loading="lazy" />
             {s.notes.map((note) => (
               <button
@@ -82,10 +65,9 @@ export default function AnnotateStory({
                 style={{ left: `${note.x}%`, top: `${note.y}%` }}
                 data-hl={hl === `${note.n}` || undefined}
                 aria-label={`Note ${note.n}`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setHl((h) => (h === `${note.n}` ? null : `${note.n}`));
-                }}
+                onClick={() =>
+                  setHl((h) => (h === `${note.n}` ? null : `${note.n}`))
+                }
               >
                 {note.n}
               </button>

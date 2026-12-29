@@ -10,20 +10,16 @@ if (rc && phase !== "current" && phase !== "future")
 const dist =
   process.env.CLASSIC_DIST || (rc ? `.next-rc-${phase}` : ".next-m02");
 const isDev = process.env.NODE_ENV !== "production";
-const supabaseHost = new URL(
-  process.env.NEXT_PUBLIC_SUPABASE_URL ??
-    "https://pmerpfdlvkhayhritnhy.supabase.co",
-).host;
 
 // 'unsafe-inline' scripts are needed for Next's inline bootstrap without
 // per-request nonces (nonces would force every page to render dynamically).
-// Everything else is locked to this origin plus Supabase storage.
+// Everything else is locked to this origin.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://${supabaseHost} https://i.ytimg.com`,
-  `media-src 'self' https://${supabaseHost}`,
+  "img-src 'self' data: blob: https://i.ytimg.com",
+  "media-src 'self'",
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "frame-src 'none'",
@@ -98,13 +94,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
     ];
-  },
-  images: {
-    // Only optimize images from our own Supabase storage. (SVGs in /public
-    // skip the optimizer automatically, so dangerouslyAllowSVG isn't needed.)
-    remotePatterns: local
-      ? []
-      : [{ protocol: "https", hostname: supabaseHost }],
   },
 };
 
