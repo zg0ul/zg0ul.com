@@ -92,7 +92,8 @@ function Stats({ src }: { src: string }) {
       {items.map(([value, label], i) => (
         <div key={i} className="bcard p-5">
           <p className="font-display text-neon text-[clamp(36px,5vw,52px)] leading-none font-[750] tracking-[-0.04em]">
-            {value}
+            {/* On its own, so "54+" keeps its plus sign after the number in Arabic. */}
+            <bdi>{value}</bdi>
           </p>
           {label && (
             <p className="text-body mt-2 text-sm leading-snug">{label}</p>
@@ -166,7 +167,7 @@ function Chips({ src }: { src: string }) {
 
 function Callout({ src }: { src: string }) {
   return (
-    <div className="cs-block border-neon border-l-2 py-1 pl-6">
+    <div className="cs-block border-neon border-s-2 py-1 ps-6">
       <p className="font-display text-foreground text-[clamp(24px,3vw,34px)] leading-[1.2] font-semibold tracking-[-0.03em]">
         <Inline>{src.trim()}</Inline>
       </p>
@@ -246,9 +247,7 @@ const youTubeId = (href?: string) =>
     /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/,
   )?.[1];
 
-function components(
-  shiftHeadings: boolean,
-): Components {
+function components(shiftHeadings: boolean): Components {
   const heading = (Tag: "h2" | "h3" | "h4") =>
     function Heading({ children }: { children?: React.ReactNode }) {
       return <Tag id={slugify(reactText(children))}>{children}</Tag>;
@@ -335,16 +334,17 @@ function components(
   };
 }
 
-export default function CaseStudy({
-  markdown,
-}: {
-  markdown: string;
-}) {
+// Made once: new components on every render would rebuild the whole article for
+// each letter typed in the dashboard's preview.
+const plain = components(false);
+const shifted = components(true);
+
+export default function CaseStudy({ markdown }: { markdown: string }) {
   const shift = !/^##\s/m.test(markdown.replace(/```[\s\S]*?```/g, ""));
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
-      components={components(shift)}
+      components={shift ? shifted : plain}
     >
       {groupAnnotations(markdown)}
     </ReactMarkdown>

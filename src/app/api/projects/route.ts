@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
-import { getProjects, projectYear, techName } from "@/lib/projects";
+import { inLanguage } from "@/lib/case-studies";
+import { projectYear, techName } from "@/lib/project-display";
+import { getProjects } from "@/lib/projects";
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     // Keep the city’s searchable cards in sync without serving articles or private columns.
     if (searchParams.get("view") === "city") {
-      // No Arabic project text exists yet, so there is nothing to send for it.
       const ar = searchParams.get("lang") === "ar";
-      const cards = (ar ? [] : await getProjects()).map((project) => ({
+      // The city shows Arabic cards only where Arabic text was written.
+      const shown = (await getProjects())
+        .filter((project) => !ar || project.short_description_ar)
+        .map((project) => inLanguage(project, ar));
+      const cards = shown.map((project) => ({
         slug: project.slug,
         title: project.title,
         year: projectYear(project),

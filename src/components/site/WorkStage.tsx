@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ViewTransition, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Names, { Name } from "@/components/site/Names";
+import { textIn, type LocalProject } from "@/lib/case-studies";
 import { paint, reveal } from "@/lib/dither";
 
 export type WorkRow = {
@@ -15,7 +16,8 @@ export type WorkRow = {
   href: string;
   slug: string;
   image?: string | null;
-  blurb?: string;
+  blurb: string;
+  blurbLang: LocalProject["summaryLang"];
   tags?: string[];
 };
 
@@ -221,7 +223,7 @@ export default function WorkStage({
                       </ViewTransition>
                     </h3>
                     {row.blurb && (
-                      <p className="wp-blurb" lang="en" dir="ltr">
+                      <p className="wp-blurb" {...textIn(row.blurbLang)}>
                         {row.blurb}
                       </p>
                     )}

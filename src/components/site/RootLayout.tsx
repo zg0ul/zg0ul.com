@@ -51,9 +51,12 @@ export const rootMetadata: Metadata = {
 export default function RootLayout({
   children,
   ar = false,
+  preview = false,
 }: Readonly<{
   children: React.ReactNode;
   ar?: boolean;
+  /** Drawn inside the dashboard: finished at once, and not counted as a visit. */
+  preview?: boolean;
 }>) {
   return (
     <html
@@ -67,21 +70,25 @@ export default function RootLayout({
     >
       <link rel="icon" href="/icon.png" sizes="any" />
       <body>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <NextTopLoader
-          color="#74c56b"
-          initialPosition={0.2}
-          easing="ease"
-          speed={300}
-          showSpinner={false}
-          height={2}
-          shadow={false}
-          zIndex={100}
-        />
-        {process.env.M02_LOCAL !== "1" && (
-          <Suspense fallback={null}>
-            <AnalyticsTracker />
-          </Suspense>
+        {!preview && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+            <NextTopLoader
+              color="#74c56b"
+              initialPosition={0.2}
+              easing="ease"
+              speed={300}
+              showSpinner={false}
+              height={2}
+              shadow={false}
+              zIndex={100}
+            />
+            {process.env.M02_LOCAL !== "1" && (
+              <Suspense fallback={null}>
+                <AnalyticsTracker />
+              </Suspense>
+            )}
+          </>
         )}
         {children}
         <Toaster

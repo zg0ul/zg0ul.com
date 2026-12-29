@@ -55,7 +55,7 @@ export default function AnnotateStory({
               {s.text && <span className="anno-text">{s.text}</span>}
             </figcaption>
           )}
-          <div className="anno-fig">
+          <div className="anno-fig" dir="ltr">
             <img src={s.image} alt="" loading="lazy" />
             {s.notes.map((note) => (
               <button
@@ -203,13 +203,15 @@ function Scene({ steps }: { steps: NumberedStep[] }) {
 
   const all = steps.flatMap((s) => s.notes);
 
+  // The lines are drawn from a picture on the left to notes on the right, so
+  // the scene keeps that order in Arabic and only its words turn around.
   return (
-    <div className="anno-track cs-block" ref={track} style={{ height: `${100 + S * 55}svh` }}>
+    <div dir="ltr" className="anno-track cs-block" ref={track} style={{ height: `${100 + S * 55}svh` }}>
       <div className="anno-stage">
         <div className="anno-stage-inner" ref={stage}>
           <div className="anno-caption">
             {steps.map((s, i) => (
-              <div key={i} className="anno-copy" data-on={i === step || undefined}>
+              <div key={i} dir="auto" className="anno-copy" data-on={i === step || undefined}>
                 <span className="anno-count">
                   {String(i + 1).padStart(2, "0")} / {String(S).padStart(2, "0")}
                 </span>
@@ -237,7 +239,7 @@ function Scene({ steps }: { steps: NumberedStep[] }) {
             {all.map((note) => (
               <li key={note.n}>
                 <b aria-hidden="true">{note.n}</b>
-                <span>{note.text}</span>
+                <span dir="auto">{note.text}</span>
               </li>
             ))}
           </ol>
