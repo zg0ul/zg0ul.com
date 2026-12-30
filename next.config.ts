@@ -96,6 +96,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Development only: forward the visit counter to a local service, e.g.
+  // INSIGHTS_DEV_URL=http://127.0.0.1:8790. In production Traefik routes /_i/*
+  // before requests reach Next.
+  async rewrites() {
+    const insights = process.env.INSIGHTS_DEV_URL;
+    return isDev && !local && insights
+      ? [{ source: "/_i/:path*", destination: `${insights}/_i/:path*` }]
+      : [];
+  },
   async redirects() {
     // Awards moved into the About page.
     return [

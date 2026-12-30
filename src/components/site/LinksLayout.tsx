@@ -1,5 +1,6 @@
 import RootLayout from "./RootLayout";
 import DitherField from "@/components/site/DitherField";
+import InsightsScript from "@/components/site/InsightsScript";
 import JsonLd from "@/components/site/JsonLd";
 import MotionRuntime from "@/components/site/MotionRuntime";
 import { siteGraph } from "@/lib/seo/jsonld";
@@ -16,6 +17,7 @@ export default function LinksLayout({
       <DitherField />
       {children}
       <MotionRuntime />
+      <InsightsScript />
     </RootLayout>
   );
 }
