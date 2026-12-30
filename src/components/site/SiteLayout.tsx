@@ -5,6 +5,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import DitherField from "@/components/site/DitherField";
 import MotionRuntime from "@/components/site/MotionRuntime";
 import SmoothScroll from "@/components/site/SmoothScroll";
+import InsightsScript from "@/components/site/InsightsScript";
 import JsonLd from "@/components/site/JsonLd";
 import { siteGraph } from "@/lib/seo/jsonld";
 
@@ -32,6 +33,7 @@ export default function SiteLayout({
       <SiteFooter ar={ar} />
       <MotionRuntime />
       <SmoothScroll />
+      <InsightsScript />
     </RootLayout>
   );
 }

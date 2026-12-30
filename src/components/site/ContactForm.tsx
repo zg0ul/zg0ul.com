@@ -5,6 +5,7 @@ import { ArrowRight, Check, Copy, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { usePageTracking } from "@/components/AnalyticsTracker";
+import { insights } from "@/lib/insights";
 import { cn } from "@/lib/utils";
 
 interface FormData {
@@ -131,6 +132,7 @@ export default function ContactForm({
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify([...recent, now]));
         } catch {}
+        insights("contact_sent");
         trackFormSubmission("contact_form", true);
         trackCustomEvent("contact_form_success", {
           form_type: "contact",
@@ -144,6 +146,7 @@ export default function ContactForm({
         );
         setForm({ name: "", email: "", message: "" });
       } else {
+        insights("contact_failed", { status: res.status });
         trackFormSubmission("contact_form", false);
         trackCustomEvent("contact_form_error", {
           error_type: res.status === 429 ? "rate_limit" : "server_error",
@@ -172,6 +175,7 @@ export default function ContactForm({
 
   const copyEmail = async () => {
     const ok = await copyToClipboard(email);
+    if (ok) insights("email_copied");
     trackCustomEvent(ok ? "email_copied" : "email_copy_failed", {
       email,
       source: "contact_form",
