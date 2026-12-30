@@ -904,6 +904,17 @@
   .anno-pin[data-hl] {
     transform: scale(1.35);
   }
+  /* smaller on phones, so a pin doesn't hide what it points at */
+  @media (max-width: 640px) {
+    .anno-pin {
+      width: 22px;
+      height: 22px;
+      margin: -11px 0 0 -11px;
+      font-size: 12px;
+      line-height: 22px;
+      box-shadow: 0 0 0 3px rgb(10 11 15 / 0.6);
+    }
+  }
   .anno-notes,
   .anno-side {
     display: grid;
@@ -917,9 +928,9 @@
     display: grid;
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 14px;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.55;
-    color: var(--color-body);
+    color: var(--color-foreground);
   }
   .anno-notes li {
     cursor: pointer;
@@ -956,6 +967,10 @@
   body:has(.anno-track[data-active]) .cs-toc {
     opacity: 0;
     pointer-events: none;
+  }
+  /* and the dots clear, because the notes are reading text */
+  body:has(.anno-track[data-active]) .dither {
+    opacity: 0;
   }
   .anno-stage {
     position: sticky;
@@ -1035,12 +1050,23 @@
     position: absolute;
     left: 0;
     right: 0;
+    align-items: center;
+    font-size: 20px;
+    line-height: 1.45;
     transform: translateY(-50%);
     opacity: 0;
     transition: opacity 0.35s var(--ease-out);
   }
+  /* keeps a short Arabic note beside its number */
+  .anno-side li span {
+    justify-self: start;
+  }
   .anno-side li[data-on] {
     opacity: 1;
+  }
+  .anno-side li[data-now] b {
+    background: var(--color-neon);
+    color: var(--color-background);
   }
   .anno-lines {
     position: absolute;
@@ -1053,9 +1079,14 @@
   .anno-lines path {
     fill: none;
     stroke: var(--color-neon);
-    stroke-width: 1.2;
+    stroke-width: 2;
     stroke-dasharray: 1;
     stroke-dashoffset: calc(1 - var(--d, 0));
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-out);
+  }
+  .anno-lines path[data-on] {
+    opacity: 1;
   }
   .anno-ruler {
     position: absolute;
@@ -1272,6 +1303,9 @@
   .case-prose ol.anno-side {
     list-style: none;
     padding: 0;
+  }
+  .case-prose ol.anno-notes {
+    margin-top: 20px;
   }
   .case-prose figcaption.anno-copy {
     margin: 0 0 20px;
