@@ -163,6 +163,7 @@ export default function ContactForm({
         );
       }
     } catch {
+      insights("contact_failed", { status: "network" });
       toast.error(
         ar
           ? "حدث خطأ. راسلني بالبريد مباشرة."
