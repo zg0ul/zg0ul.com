@@ -8,7 +8,9 @@ import type { AnnoNote, AnnoStep } from "@/lib/annotate";
 // One or more annotated screenshots. Always rendered as numbered figures with
 // a numbered list (works without JS, on phones and with reduced motion).
 // A story of 2+ steps on a roomy desktop becomes a sticky scene: scrolling
-// moves through the steps and draws a line from each pin to its note.
+// moves through the steps and draws a line from the newest pin to its note.
+// Only that one line shows: the notes follow the story's order, not the pins'
+// positions, so several lines at once would cross.
 
 const SCENE_MQ =
   "(min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
@@ -47,8 +49,10 @@ export default function AnnotateStory({
             <figcaption className="anno-copy">
               {steps.length > 1 && (
                 <span className="anno-count">
-                  {String(i + 1).padStart(2, "0")} /{" "}
-                  {String(steps.length).padStart(2, "0")}
+                  <bdi dir="ltr">
+                    {String(i + 1).padStart(2, "0")} /{" "}
+                    {String(steps.length).padStart(2, "0")}
+                  </bdi>
                 </span>
               )}
               {s.title && <span className="anno-title">{s.title}</span>}
@@ -143,11 +147,14 @@ function Scene({ steps }: { steps: NumberedStep[] }) {
           pins[k].style.top = `${ay - f.getBoundingClientRect().top}px`;
           const ly = sideBox.top + (sideBox.height * (j + 1)) / (step.notes.length + 1);
           notes[k].style.top = `${ly - sideBox.top}px`;
-          const lx = sideBox.left - 16;
-          const ex = b.right + 28;
+          const x = b.right + 36 - s.left; // where the line turns, between picture and notes
+          const y1 = ay - s.top;
+          const y2 = ly - s.top;
+          const r = Math.min(12, Math.abs(y2 - y1) / 2);
+          const v = Math.sign(y2 - y1) * r;
           paths[k].setAttribute(
             "d",
-            `M${ax - s.left} ${ay - s.top} H${ex - s.left} L${lx - 12 - s.left} ${ly - s.top} H${lx - s.left}`,
+            `M${ax + 14 - s.left} ${y1} H${x - r} Q${x} ${y1} ${x} ${y1 + v} V${y2 - v} Q${x} ${y2} ${x + r} ${y2} H${sideBox.left - 10 - s.left}`,
           );
           k++;
         });
@@ -168,13 +175,16 @@ function Scene({ steps }: { steps: NumberedStep[] }) {
       let k = 0;
       steps.forEach((step, si) => {
         const m = step.notes.length;
+        const now = si === i ? Math.min(m - 1, Math.floor(((local - 0.1) / 0.75) * m)) : -1;
         step.notes.forEach((_, j) => {
           // notes draw one after another across 10%–85% of their step
           const a = 0.1 + (0.75 * j) / m;
           const d = si !== i ? 0 : clamp((local - a) / (0.75 / m));
           paths[k].style.setProperty("--d", String(d));
+          paths[k].toggleAttribute("data-on", j === now);
           pins[k].toggleAttribute("data-on", si === i && d > 0);
           notes[k].toggleAttribute("data-on", si === i && d > 0.85);
+          notes[k].toggleAttribute("data-now", j === now);
           k++;
         });
       });
@@ -213,7 +223,9 @@ function Scene({ steps }: { steps: NumberedStep[] }) {
             {steps.map((s, i) => (
               <div key={i} dir="auto" className="anno-copy" data-on={i === step || undefined}>
                 <span className="anno-count">
-                  {String(i + 1).padStart(2, "0")} / {String(S).padStart(2, "0")}
+                  <bdi dir="ltr">
+                    {String(i + 1).padStart(2, "0")} / {String(S).padStart(2, "0")}
+                  </bdi>
                 </span>
                 {s.title && <span className="anno-title">{s.title}</span>}
                 {s.text && <span className="anno-text">{s.text}</span>}
