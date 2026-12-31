@@ -432,4 +432,10 @@ Case studies and their pictures moved from Supabase to the private dashboard's d
 - [x] An unexpected or empty answer never replaces good pages, and a build without case studies fails.
 - [x] Removed the old project editor and its routes. It would have saved to a place no page reads.
 - [ ] **Merge only when that address lists the case studies.** Until then the build fails and the old version stays live. Then follow step 10 of the dashboard's deployment guide.
-- [ ] After the insights page (PR #10) replaces the old tracking: remove `/api/analytics`, `/admin` and the Supabase packages and settings.
+- [ ] Once the old tracker's week beside Insights is over (PR #19): remove `/api/analytics`, `/admin` and the Supabase packages and settings.
+
+## Edit the links page from the dashboard (branch `feat/links-from-dashboard`, 2026-12-31)
+
+- [x] `/links` and `/ar/links` read `https://dashboard.zg0ul.com/public/links` (`src/lib/links.ts`). The last good answer stays up during an outage.
+- [x] `POST /api/refresh` covers links too, so a saved change shows at once.
+- [ ] **Merge only when that address answers.** Until then the build fails and the old version stays live.

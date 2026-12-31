@@ -1,19 +1,18 @@
 // Static profile content for Home and About. Résumé content lives in resume.json.
 
-/** Public profiles: the buttons on /links and the structured data (sameAs). */
-export const socials = [
-  { label: "GitHub", url: "https://github.com/zg0ul" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/zg0ul" },
-  { label: "X", url: "https://x.com/zg0ul" },
-  { label: "YouTube", url: "https://www.youtube.com/@zg0ul" },
-  { label: "Instagram", url: "https://www.instagram.com/zg0ul" },
-] as const;
-
 export const contact = {
   email: "mohammad@zg0ul.com",
   github: "https://github.com/zg0ul",
   linkedin: "https://linkedin.com/in/zg0ul",
-  profiles: socials.map((s) => s.url),
+  /** Public profiles for the structured data (sameAs) and llms.txt. The buttons
+   * on /links are edited in the dashboard. */
+  profiles: [
+    "https://github.com/zg0ul",
+    "https://www.linkedin.com/in/zg0ul",
+    "https://x.com/zg0ul",
+    "https://www.youtube.com/@zg0ul",
+    "https://www.instagram.com/zg0ul",
+  ],
   location: "Jordan",
 };
 

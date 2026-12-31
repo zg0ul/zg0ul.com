@@ -35,11 +35,11 @@ const copy = {
   "/links": [
     [
       "Links",
-      "Find my game on the App Store, browse projects and get in touch.",
+      "Download my apps and games, browse my projects and get in touch.",
     ],
     [
       "روابطي",
-      "حمّل لعبتي من متجر آبل، وتصفّح المشاريع وتعرّف على طرق التواصل معي.",
+      "حمّل تطبيقاتي وألعابي، وتصفّح مشاريعي وتعرّف على طرق التواصل معي.",
     ],
   ],
   "/resume": [
