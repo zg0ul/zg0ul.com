@@ -4,21 +4,14 @@ import { city, cityRooms } from "@/lib/og/meta";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
-import type { IconType } from "react-icons";
-import {
-  FaApple,
-  FaGithub,
-  FaGooglePlay,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-  FaYoutube,
-} from "react-icons/fa6";
+import { FaApple, FaGooglePlay } from "react-icons/fa6";
+import SiteIcon from "@/components/site/SiteIcon";
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
 import ZMark, { Wordmark } from "@/components/site/ZMark";
-import { apps } from "@/content/links";
-import { contact, socials } from "@/content/profile";
+import { contact } from "@/content/profile";
+import { textIn } from "@/lib/case-studies";
+import { getLinks } from "@/lib/published-links";
 
 const stores = [
   { key: "appStore", label: "Get it on the App Store", Icon: FaApple },
@@ -26,17 +19,10 @@ const stores = [
   { key: "download", label: "Download the app", Icon: Download },
 ] as const;
 
-const socialIcons: Record<(typeof socials)[number]["label"], IconType> = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedinIn,
-  X: FaXTwitter,
-  YouTube: FaYoutube,
-  Instagram: FaInstagram,
-};
-
 const d = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
 
-// Named click for Insights, which otherwise records only the outbound host.
+// Named click for Insights, which otherwise records only the outbound host. The
+// dashboard keeps names short enough for its limit of 64 characters.
 const event = (...parts: string[]) =>
   ["links", ...parts]
     .join("-")
@@ -45,7 +31,8 @@ const event = (...parts: string[]) =>
 
 const row = "btn btn-g bg-surface w-full";
 
-export default function LinksPage({ ar }: { ar: boolean }) {
+export default async function LinksPage({ ar }: { ar: boolean }) {
+  const { apps, links } = await getLinks();
   return (
     <main
       id="main"
@@ -83,7 +70,12 @@ export default function LinksPage({ ar }: { ar: boolean }) {
             : "I build web platforms, mobile apps and AI tools."}
         </p>
         <div className="flex">
-          <Switches cityHref={cityRooms ? city+(ar?"/ar/links":"/links") : undefined} standalone />
+          <Switches
+            cityHref={
+              cityRooms ? city + (ar ? "/ar/links" : "/links") : undefined
+            }
+            standalone
+          />
         </div>
       </header>
 
@@ -94,7 +86,7 @@ export default function LinksPage({ ar }: { ar: boolean }) {
         >
           {apps.map((app, i) => (
             <li
-              key={app.name}
+              key={i}
               className="hero-in border-line-strong bg-surface rounded-[24px] border p-4"
               style={d(0.15 + i * 0.05)}
             >
@@ -110,18 +102,22 @@ export default function LinksPage({ ar }: { ar: boolean }) {
                   <h2 className="text-xl leading-tight font-semibold tracking-[-0.02em]">
                     {app.name}
                   </h2>
-                  <p className="text-body mt-1 text-[15px] leading-snug">
-                    {ar ? app.ar : app.line}
+                  <p
+                    // English standing in on the Arabic page keeps to its side.
+                    className={`text-body mt-1 text-[15px] leading-snug ${ar ? "text-right" : ""}`}
+                    {...textIn(ar && app.lineAr ? "ar" : "en")}
+                  >
+                    {(ar && app.lineAr) || app.line}
                   </p>
                 </div>
               </div>
               <div className="mt-4 grid gap-2">
                 {stores
-                  .filter(({ key }) => app.get[key])
+                  .filter(({ key }) => app[key])
                   .map(({ key, label, Icon }, j) => (
                     <a
                       key={key}
-                      href={app.get[key]}
+                      href={app[key]}
                       download={key === "download" || undefined}
                       data-insights-event={event(app.name, key)}
                       className={`btn justify-center ${i + j === 0 ? "btn-p" : "btn-g"}`}
@@ -164,28 +160,26 @@ export default function LinksPage({ ar }: { ar: boolean }) {
             />
           </Link>
         </li>
-        {socials.map(({ label, url }, i) => {
-          const Icon = socialIcons[label];
-          return (
-            <li key={label} className="hero-in" style={d(0.3 + i * 0.05)}>
-              <a
-                href={url}
-                rel="me"
-                className={row}
-                data-insights-event={event(label)}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-                {label}
-                <ArrowUpRight
-                  className="text-dim ms-auto size-4"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </a>
-            </li>
-          );
-        })}
-        <li className="hero-in" style={d(0.3 + socials.length * 0.05)}>
+        {links.map(({ label, labelAr, url }, i) => (
+          <li key={i} className="hero-in" style={d(0.3 + i * 0.05)}>
+            <a
+              href={url}
+              // Only my own profiles are me. Any other page is just a link.
+              rel={contact.profiles.includes(url) ? "me" : undefined}
+              className={row}
+              data-insights-event={event(label)}
+            >
+              <SiteIcon url={url} className="size-5" />
+              {(ar && labelAr) || label}
+              <ArrowUpRight
+                className="text-dim ms-auto size-4"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        ))}
+        <li className="hero-in" style={d(0.3 + links.length * 0.05)}>
           <a
             href={`mailto:${contact.email}`}
             className={row}

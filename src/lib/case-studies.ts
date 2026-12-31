@@ -12,6 +12,10 @@ export const imageUrl = (name: string) =>
 const NAME = String.raw`[0-9a-f]{64}\.(?:png|jpg|gif|webp)`;
 const wholeName = new RegExp(`^${NAME}$`);
 export const isImageName = (name: string) => wholeName.test(name);
+export const isImagePath = (path: unknown) =>
+  typeof path === "string" &&
+  path.startsWith("/case-images/") &&
+  isImageName(path.slice(13));
 
 /** Every picture the public pages show. */
 export const imageNames = (projects: Project[]) => [
@@ -51,7 +55,7 @@ export interface Project {
 const string = (v: unknown) => typeof v === "string";
 const text = (v: unknown) => string(v) && (v as string).trim() !== "";
 const like = (re: RegExp) => (v: unknown) => string(v) && re.test(v as string);
-const time = like(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/);
+export const time = like(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/);
 const day = (v: unknown) => v === null || like(/^\d{4}-\d\d-\d\d$/)(v);
 const link = like(/^(?:https?:\/\/\S+)?$/);
 // A dashboard from before Arabic text leaves these out.
@@ -197,5 +201,7 @@ export function readAnswer(answer: unknown): Snapshot {
 }
 
 /** An answer that was slow to arrive must not undo a newer one. */
-export const newest = (known: Snapshot | undefined, read: Snapshot) =>
-  known && known.version > read.version ? known : read;
+export const newest = <T extends { version: string }>(
+  known: T | undefined,
+  read: T,
+) => (known && known.version > read.version ? known : read);

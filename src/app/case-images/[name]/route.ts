@@ -1,13 +1,17 @@
 import { createHash } from "node:crypto";
 import { imageNames, imageUrl, isImageName } from "@/lib/case-studies";
+import { iconNames } from "@/lib/links";
 import { getProjects } from "@/lib/projects";
+import { getLinks } from "@/lib/published-links";
 
 // The dashboard stores the pictures. Keeping a copy of each answer here, and
 // building the ones in use into the site, lets the pages work without it.
 export const dynamic = "force-static";
 
 export async function generateStaticParams() {
-  return imageNames(await getProjects()).map((name) => ({ name }));
+  const [projects, links] = await Promise.all([getProjects(), getLinks()]);
+  const names = new Set([...imageNames(projects), ...iconNames(links)]);
+  return [...names].map((name) => ({ name }));
 }
 
 export async function GET(

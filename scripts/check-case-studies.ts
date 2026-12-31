@@ -1,4 +1,4 @@
-// Self-check for src/lib/case-studies.ts. Run: pnpm cases:check
+// Self-check for src/lib/case-studies.ts, links.ts and dashboard.ts. Run: pnpm cases:check
 import assert from "node:assert/strict";
 
 process.env.DASHBOARD_URL = "http://dashboard.example";
@@ -164,4 +164,61 @@ assert.equal(
   "http://dashboard.example/case-images/" + picture("c"),
 );
 
-console.log("case studies: ok");
+// The links page. One wrong field refuses the whole answer.
+const { iconNames, LINKS_URL, readLinks } = await import("../src/lib/links.ts");
+assert.equal(LINKS_URL, "http://dashboard.example/public/links");
+const app = {
+  name: "Tic",
+  line: "A small game.",
+  lineAr: "",
+  icon: "/case-images/" + picture("e"),
+  appStore: "https://apps.apple.com/app/id1",
+  googlePlay: "",
+  download: "",
+};
+const link = { label: "GitHub", labelAr: "", url: "https://github.com/a" };
+const page = readLinks({ version, apps: [app], links: [link] });
+assert.deepEqual(iconNames(page), [picture("e")]);
+readLinks({ version, apps: [], links: [] });
+for (const answer of [
+  null,
+  { error: "Unavailable" },
+  { version: null, apps: [], links: [] },
+  { version, apps: [] },
+  { version, apps: [null], links: [] },
+  {
+    version,
+    apps: [{ ...app, icon: "https://elsewhere.example/a.png" }],
+    links: [],
+  },
+  { version, apps: [{ ...app, download: "javascript:alert(1)" }], links: [] },
+  { version, apps: [{ ...app, name: " " }], links: [] },
+  { version, apps: [], links: [{ ...link, url: "javascript:alert(1)" }] },
+  { version, apps: [], links: [{ ...link, url: "" }] },
+])
+  assert.throws(() => readLinks(answer), JSON.stringify(answer));
+
+// An answer whose body arrives late must not replace a newer one.
+const { readDashboard } = await import("../src/lib/dashboard.ts");
+const bodies = [
+  new Promise((send) => setTimeout(send, 50, { version: "1" })),
+  Promise.resolve({ version: "2" }),
+];
+const { fetch, console: log } = globalThis;
+const answers = bodies.map((body) => ({ ok: true, json: () => body }));
+globalThis.fetch = (async () => answers.shift() ?? { ok: false }) as never;
+const parse = (answer: unknown) => answer as { version: string };
+const read = () => readDashboard("http://dashboard.example/x", parse);
+assert.deepEqual(await Promise.all([read(), read()]), [
+  { version: "2" },
+  { version: "2" },
+]);
+// During an outage pages keep the last answer, and a fresh read reports it.
+const { error } = log;
+log.error = () => {};
+assert.deepEqual(await read(), { version: "2" });
+log.error = error;
+await assert.rejects(readDashboard("http://dashboard.example/x", parse, true));
+globalThis.fetch = fetch;
+
+console.log("case studies and links: ok");

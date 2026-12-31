@@ -70,9 +70,11 @@ Everything is allowed except `/admin` and `/api/`. That includes:
    It fails on wrong canonicals, duplicate titles, conflicting robots metas,
    broken JSON-LD, non-200 sitemap URLs and spaceless h1s. It warns on
    project descriptions under 50 characters (fix those in the dashboard).
-6. **Links page** (`/links`, the link for social bios): add an app in
-   `src/content/links.ts`, with its icon in `public/assets/images/apps`. Add a
-   profile in `socials` (`src/content/profile.ts`), which also feeds `sameAs`.
+6. **Links page** (`/links`, the link for social bios): apps and links are edited
+   in the dashboard (Portfolio, then Links page) and read from its `/public/links`.
+   The logo beside a link comes from its address, in `SiteIcon.tsx`. A new public
+   profile also belongs in `contact.profiles` (`src/content/profile.ts`), which
+   feeds `sameAs`.
 7. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
    it from the sitemap. Never list a redirecting URL in the sitemap.
 
