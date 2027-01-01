@@ -96,8 +96,8 @@ export default function ProjectPage({
                     src={p.featured_image}
                     alt={ar ? `غلاف ${p.title}` : `${p.title} cover`}
                     fill
-                    priority
-                    sizes="(min-width: 1024px) 55vw, 100vw"
+                    preload
+                    sizes="(min-width: 1357px) 700px, (min-width: 1024px) 52vw, 92vw"
                     className="object-contain"
                   />
                 </div>
@@ -266,7 +266,7 @@ export default function ProjectPage({
 
       {next && (
         <section
-          aria-label={ar ? "المشروع التالي" : "Next project"}
+          aria-label={ar ? "مشروع آخر" : "More of my work"}
           className="pb-20 md:pb-30"
         >
           <div className="wrap">
@@ -277,7 +277,7 @@ export default function ProjectPage({
             >
               <div className="up">
                 <p className="label mb-4">
-                  {ar ? "المشروع التالي" : "Next project"}
+                  {ar ? "مشروع آخر" : "More of my work"}
                 </p>
                 <p
                   className="ctitle font-display min-w-0 text-[clamp(48px,7vw,96px)] leading-[0.9] font-[750] tracking-[-0.04em] [overflow-wrap:anywhere]"

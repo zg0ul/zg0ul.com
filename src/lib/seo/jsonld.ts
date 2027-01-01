@@ -2,7 +2,8 @@ import identity from "@/content/identity.json";
 import { contact, education, skills } from "@/content/profile";
 import { SITE } from "@/lib/og/meta";
 import { inLanguage, type Project } from "@/lib/case-studies";
-import { techName } from "@/lib/project-display";
+import { hasTranslation } from "@/lib/seo/project";
+import { projectGroups, techName } from "@/lib/project-display";
 
 const PERSON_ID = SITE + "/#person";
 const WEBSITE_ID = SITE + "/#website";
@@ -62,36 +63,85 @@ export function profilePageGraph(ar: boolean) {
   ]);
 }
 
+export function collectionGraph(ar: boolean) {
+  const url = SITE + (ar ? "/ar" : "") + "/projects";
+  return graph([
+    {
+      "@type": "CollectionPage",
+      "@id": url + "#page",
+      url,
+      name: ar ? "مشاريعي" : "Projects",
+      inLanguage: ar ? "ar" : "en",
+      isPartOf: { "@id": WEBSITE_ID },
+      author: { "@id": PERSON_ID },
+    },
+  ]);
+}
+
 export function projectGraph(project: Project, ar: boolean) {
   // Without an Arabic article the Arabic page points search engines to the
   // English one, so it describes that one.
-  const own = ar && !!project.long_description_ar;
+  const own = ar && hasTranslation(project);
   const p = inLanguage(project, own);
   const base = SITE + (own ? "/ar" : "") + "/projects";
   const url = base + "/" + p.slug;
+  const groups = projectGroups(project);
+  const language = own ? "ar" : "en";
+  const work = SITE + "/projects/" + p.slug + "#work";
+  const image = p.featured_image
+    ? new URL(p.featured_image, SITE).href
+    : undefined;
+  const person = { "@id": PERSON_ID };
   return graph([
     {
-      "@type": "CreativeWork",
-      "@id": url + "#work",
+      "@type": "WebPage",
+      "@id": url + "#page",
       url,
       name: p.title,
+      inLanguage: language,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": url + "#article" },
+      breadcrumb: { "@id": url + "#breadcrumbs" },
+    },
+    {
+      "@type": "TechArticle",
+      "@id": url + "#article",
+      url,
+      headline: p.title,
       description: p.short_description,
-      inLanguage: own ? "ar" : "en",
-      ...((p.github_url || p.live_url) && {
-        sameAs: [p.github_url, p.live_url].filter(Boolean),
-      }),
-      ...(p.featured_image && {
-        image: new URL(p.featured_image, SITE).href,
-      }),
+      inLanguage: language,
+      image,
+      author: person,
+      mainEntityOfPage: { "@id": url + "#page" },
+      about: { "@id": work },
+    },
+    {
+      // A single underlying project, even when there are two articles.
+      // The writer contributed to team projects too. Authorship belongs to the article.
+      "@type": groups.includes("Hardware")
+        ? "CreativeWork"
+        : groups.includes("Game")
+          ? "VideoGame"
+          : groups.includes("Mobile")
+            ? "MobileApplication"
+            : groups.includes("Web")
+              ? "SoftwareApplication"
+              : "CreativeWork",
+      "@id": work,
+      url: SITE + "/projects/" + p.slug,
+      name: project.title,
+      description: p.short_description,
+      image,
+      ...(p.live_url && { sameAs: p.live_url }),
       ...(p.start_date && { dateCreated: p.start_date }),
       ...(p.technologies?.length && {
         keywords: p.technologies.map(techName).join(", "),
       }),
-      contributor: { "@id": PERSON_ID },
-      isPartOf: { "@id": WEBSITE_ID },
+      contributor: person,
     },
     {
       "@type": "BreadcrumbList",
+      "@id": url + "#breadcrumbs",
       itemListElement: [
         {
           "@type": "ListItem",

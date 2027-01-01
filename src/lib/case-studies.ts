@@ -196,6 +196,10 @@ export function readAnswer(answer: unknown): Snapshot {
     !cases.every(isCase)
   )
     throw new Error("Unexpected case study list from the dashboard");
+  // The editor accepts partial drafts. A published response must contain
+  // one complete English article per slug or we retain the last good snapshot.
+  if (cases.some(c => !c.article.trim()) || new Set(cases.map(c => c.slug)).size !== cases.length)
+    throw new Error("Incomplete or duplicate published case study");
   const projects = cases.map(toProject);
   return { version: version as string, projects: projects.sort(byEnd) };
 }

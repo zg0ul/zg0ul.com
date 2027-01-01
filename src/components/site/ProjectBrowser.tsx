@@ -203,6 +203,7 @@ export default function ProjectBrowser({
               </ViewTransition>
               <h3 className="px-title">
                 <Link
+                  prefetch={false}
                   href={`${ar ? "/ar" : ""}/projects/${p.slug}`}
                   transitionTypes={["nav-forward"]}
                 >

@@ -4,24 +4,24 @@ How zg0ul.com presents Mohammad Zgoul to search engines and AI assistants, what
 each piece does, and the rules for changing it. Decided 2026-12-04, updated
 2026-12-29 for the Arabic pages.
 
+The [January search audit](search-audit.md) records the live baseline, verification, release safeguards and 7/28/60/90-day measurement plan. See the [search intent map](search-strategy.md) for project queries, article priorities and link placements.
+
 ## What is in place
 
 | Piece | Where | Status |
 |---|---|---|
 | One canonical per page | `pageMeta()` in `src/lib/og/meta.ts`, with the English/Arabic pair | Established practice |
-| Indexing | On unless a build is local or a preview (`next.config.ts`). `PORTFOLIO_PHASE` defaults to `current` | Project rule |
+| Indexing | Indexable in the current phase by default. Known preview hosts have a noindex header. Use the preview phase for all other staging builds | Project rule |
 | Share images per page | `src/app/opengraph-image/`, `src/lib/og/card.tsx` | Established |
 | JSON-LD graph | `src/lib/seo/jsonld.ts`, rendered by `components/site/JsonLd.tsx` | Established (schema.org, Google ProfilePage) |
 | robots.txt | `src/app/robots.ts` | Established |
 | sitemap.xml | `src/app/sitemap.ts` | Established |
 | llms.txt | `src/app/llms.txt/route.ts` | **Experimental**: Google Search ignores it; no assistant promises to read it |
-| Regression check | `pnpm seo:check` (`scripts/seo-check.mjs`) | Project tooling |
+| Regression checks | `pnpm seo:test` and `pnpm seo:audit` (also available as `pnpm seo:check`) | Local examples and HTTP crawl |
 
 ### The entity model
 
-Every public page carries `WebSite` + `Person` (`https://zg0ul.com/#person`).
-`/about` adds `ProfilePage` whose `mainEntity` is that person. Project pages add
-`CreativeWork` (author → the person) and a `BreadcrumbList`.
+Every public page carries a WebSite and a Person identified by `https://zg0ul.com/#person`. About adds a ProfilePage about that person. Each projects index is a CollectionPage. A case WebPage points to a BreadcrumbList and a localized TechArticle written by Mohammad. Both languages point to the same underlying work at the English URL with the fragment `#work`. The article has an author. The work credits a contributor because some projects involved a team. The dashboard version uses the displayed categories to choose a specific type for games and software. Other projects remain CreativeWork.
 
 The person node uses `content/identity.json` for names, role and employer, and
 `content/profile.ts` for school, skills and `sameAs` (`contact.profiles`).
@@ -52,31 +52,23 @@ Everything is allowed except `/admin` and `/api/`. That includes:
 1. **New public page**: export `metadata = pageMeta(title, description, path)`
    (or return it from `generateMetadata`), in English and under `src/app/ar`.
    Add the URL to `sitemap.ts`. Exactly one `h1`.
-2. **Projects**: the private dashboard (the CMS) decides what is public, and all project text
-   lives there, never in this repo. Arabic text is optional
-   there. Without an Arabic article, `/ar/projects/[slug]` shows Arabic menus around the
-   English text, points its canonical at the English page and stays out of the sitemaps.
-   With one, it is paired with the English page and listed.
-   `/preview` and `/ar/preview` draw unpublished drafts for the dashboard. They are never
-   indexed, and only the dashboard may frame them.
+2. **Projects** live in the publishing system. Keep all project copy and article fixtures out of git. On the dashboard version, publish the product name, URL slug, summary, body, cover, categories and technologies. The first complete sentence of the summary can supply the title topic. Write a natural standalone phrase of 12–68 characters without repeating the name. The fallback uses the first two named technologies. The whole summary supplies the description. The H1 stays the product name.
+   - Include a specific decision, its constraint and a verified result or limitation. Describe images and keep a relevant link to another published case where it helps the reader. Check both the link and its language.
+   - Give Arabic its own summary and article, and keep the product name when appropriate. Only a complete pair gets reciprocal alternates, English x-default and two sitemap entries. Until then keep the English canonical. The legacy English-only reader cannot publish translations.
+   - Check the draft preview, publication state, count on both indexes, related card, English/Arabic URL pair, share image, sitemap timestamp and any corresponding résumé `caseSlug`. A slug on an existing résumé entry only adds a link if the case is published. The project catalog is never built from résumé entries.
 3. **Profile changes**: edit `src/content/profile.ts` for the profile and structured data.
    For the résumé, edit `src/content/resume.json` (Arabic: `resume-ar.ts`), then run
    `node scripts/render-public-resume.mjs` to update the PDF file and check its page breaks.
 4. **Headings animated with `LetterRise`** already contain real spaces. Don't
    build a new letter-split heading without them: crawlers read text content,
    not `aria-label`.
-5. **Before merging** anything that touches metadata, routes or content:
-   `pnpm build && pnpm start -p 3100` and in another shell `pnpm seo:check`.
-   It fails on wrong canonicals, duplicate titles, conflicting robots metas,
-   broken JSON-LD, non-200 sitemap URLs and spaceless h1s. It warns on
-   project descriptions under 50 characters (fix those in the dashboard).
+5. **Before merging**, run `pnpm seo:test`, the project checks and a production build. Against the running current-phase server use `pnpm seo:audit http://127.0.0.1:3100`. The old `pnpm seo:check` command runs the same audit. It fetches the public inventory, both indexes, HTML, local assets, sitemap, robots and error paths. It sends no forms and does not run page scripts. Supply a second argument with the path to an independent JSON array of published rows when a fixture server disables the API. Keep snapshots ignored. Failure returns a nonzero exit code. The HTML parser ships with the pinned Next version. Verify that import on upgrades.
 6. **Links page** (`/links`, the link for social bios): apps and links are edited
    in the dashboard (Portfolio, then Links page) and read from its `/public/links`.
    The logo beside a link comes from its address, in `SiteIcon.tsx`. A new public
    profile also belongs in `contact.profiles` (`src/content/profile.ts`), which
    feeds `sameAs`.
-7. **Removing a page**: add a permanent redirect in `next.config.ts` and drop
-   it from the sitemap. Never list a redirecting URL in the sitemap.
+7. **Removing a page** requires dropping it from incoming links and the sitemap. Use a permanent redirect only for an equivalent successor. Return a real 404 when there is none.
 
 ## Knowledge base → site publishing (design, not built)
 
@@ -108,8 +100,7 @@ The MCP server is never exposed to the site or to crawlers.
   profiles is how search engines and assistants connect them into one person.
 - Google Search Console: verify the domain, submit the sitemap, watch
   "Pages" for excluded URLs.
-- Bing Webmaster Tools: import from Search Console. Bing's index feeds
-  ChatGPT search and Copilot.
+- Bing Webmaster Tools: import from Search Console. Review Bing and Copilot coverage there. Check OpenAI crawler access separately.
 - An assistant not mentioning Mohammad is not evidence of a bug here. Answers
   depend on the assistant's index freshness, the question, and how many other
   sites link to zg0ul.com.

@@ -74,6 +74,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Reusing the production image on a preview host must not expose a
+      // second indexable copy. Keep public crawl access so bots see noindex.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:staging|preview|new)\\.zg0ul\\.com" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
       // Only the dashboard may frame a page, and only the draft preview.
       {
         source: "/((?!(?:ar/)?preview$).*)",
