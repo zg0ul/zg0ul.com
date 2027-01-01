@@ -20,7 +20,7 @@ const example = (slug: string, endDate: string | null, more = {}) => ({
   slug,
   title: "Example",
   summary: "A made-up case study.",
-  article: "",
+  article: "An example article.",
   cover: "",
   github: "",
   website: "",
@@ -65,6 +65,8 @@ assert.deepEqual(imageNames(list), [picture("a"), picture("b", "webp")]);
 
 for (const [answer, why] of [
   [null, "no answer"],
+  [{ version, cases: [example("empty", null, {article:" "})] }, "unpublished article"],
+  [{ version, cases: [example("a", null), example("a", null)] }, "duplicate slug"],
   [{ error: "Unavailable" }, "an error answer"],
   [{ version, cases: [] }, "an empty list must not empty the site"],
   [{ version: null, cases: [example("ok", null)] }, "no version"],

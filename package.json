@@ -11,6 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-seo.ts",
     "seo:check": "node scripts/seo-check.mjs",
     "admin:setup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/admin-setup.mjs",
     "admin:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-admin-auth.mjs",

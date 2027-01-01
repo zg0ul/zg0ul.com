@@ -1,10 +1,13 @@
+import Link from "next/link";
+import { getProjects } from "@/lib/projects";
 import { Download } from "lucide-react";
 import LetterRise from "@/components/site/LetterRise";
 import identity from "@/content/identity.json";
 import { arabicResume } from "@/content/resume-ar";
 import englishResume from "@/content/resume.json";
 
-export default function ResumePage({ ar }: { ar: boolean }) {
+export default async function ResumePage({ ar }: { ar: boolean }) {
+  const published = new Set((await getProjects()).map((p) => p.slug));
   const resume = ar ? arabicResume : englishResume;
   return (
     <article className="wrap relative pt-8 pb-24 lg:pt-12" data-dither="0.18">
@@ -60,40 +63,58 @@ export default function ResumePage({ ar }: { ar: boolean }) {
         <section className="resume-section" key={section.title}>
           <h2>{section.title}</h2>
           <div className="divide-line min-w-0 divide-y">
-            {section.entries.map((entry) => (
-              <div key={entry.title} className="py-8 first:pt-0 last:pb-0">
-                <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:gap-6">
-                  <h3 className="text-2xl leading-tight font-semibold tracking-tight">
-                    {"url" in entry && entry.url ? (
-                      <a
-                        className="hover:text-neon underline decoration-1 underline-offset-4"
-                        href={entry.url}
+            {section.entries.map((entry) => {
+              const slug = "caseSlug" in entry ? entry.caseSlug : undefined;
+              return (
+                <div key={entry.title} className="py-8 first:pt-0 last:pb-0">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:justify-between sm:gap-6">
+                    <h3 className="text-2xl leading-tight font-semibold tracking-tight">
+                      {"url" in entry && entry.url ? (
+                        <a
+                          className="hover:text-neon underline decoration-1 underline-offset-4"
+                          href={entry.url}
+                        >
+                          <bdi>{entry.title}</bdi> ↗
+                        </a>
+                      ) : (
+                        <bdi>{entry.title}</bdi>
+                      )}
+                    </h3>
+                    <span className="text-dim shrink-0 text-sm sm:pt-1.5">
+                      <bdi
+                        dir={
+                          /^\d{4} – \d{4}$/.test(entry.period) ? "ltr" : "auto"
+                        }
                       >
-                        <bdi>{entry.title}</bdi> ↗
-                      </a>
-                    ) : (
-                      <bdi>{entry.title}</bdi>
+                        {entry.period}
+                      </bdi>
+                    </span>
+                  </div>
+                  <p className="mt-2">
+                    <bdi>{entry.detail}</bdi>
+                    {"location" in entry && (
+                      <span className="text-dim"> · {entry.location}</span>
                     )}
-                  </h3>
-                  <span className="text-dim shrink-0 text-sm sm:pt-1.5">
-                    <bdi dir={/^\d{4} – \d{4}$/.test(entry.period)?"ltr":"auto"}>{entry.period}</bdi>
-                  </span>
-                </div>
-                <p className="mt-2">
-                  <bdi>{entry.detail}</bdi>
-                  {"location" in entry && (
-                    <span className="text-dim"> · {entry.location}</span>
+                  </p>
+                  {entry.points.length > 0 && (
+                    <ul className="marker:text-neon mt-4 list-disc space-y-3 ps-5">
+                      {entry.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   )}
-                </p>
-                {entry.points.length > 0 && (
-                  <ul className="marker:text-neon mt-4 list-disc space-y-3 ps-5">
-                    {entry.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
+                  {slug && published.has(slug) && (
+                    <Link
+                      className="nl mt-3 inline-flex min-h-11 items-center text-sm"
+                      href={`${ar ? "/ar" : ""}/projects/${slug}`}
+                    >
+                      {ar ? "تفاصيل المشروع" : "Read the case study"} ·{" "}
+                      <bdi>{entry.title}</bdi>
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       ))}

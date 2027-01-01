@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import identity from "@/content/identity.json";
+import { SITE, languages } from "@/lib/seo/project";
+export { SITE, languages };
 
-export const SITE = "https://zg0ul.com";
 // Only the future phase has a room in the interactive city for each Classic
 // page. Until then Classic offers one optional link to that site's home.
 export const cityRooms = process.env.PORTFOLIO_PHASE === "future";
@@ -10,15 +11,6 @@ export const city = !cityRooms
   : process.env.M02_LOCAL === "1"
     ? "http://127.0.0.1:4631"
     : SITE;
-
-export function languages(path: string, origin = SITE) {
-  const en = origin + (path === "/" ? "" : path);
-  return {
-    en,
-    ar: origin + "/ar" + (path === "/" ? "" : path),
-    "x-default": en,
-  };
-}
 
 export function pageMeta(
   title: string,
@@ -43,7 +35,7 @@ export function pageMeta(
   const social = {
     title: full,
     description,
-    ...(preview && { images: preview }),
+    ...(preview && { images: preview.map((url) => ({ url, alt: full })) }),
   };
   return {
     title: full,
@@ -51,7 +43,7 @@ export function pageMeta(
     alternates: { canonical, ...(paired && { languages: lang }) },
     openGraph: {
       ...social,
-      type: "website",
+      type: path.startsWith("/projects/") ? "article" : "website",
       locale: ar ? "ar_JO" : "en_US",
       siteName: name,
       url: canonical,

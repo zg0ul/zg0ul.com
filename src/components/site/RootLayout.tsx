@@ -15,12 +15,14 @@ const chakra = Chakra_Petch({
   variable: "--font-chakra",
 });
 const bai = Bai_Jamjuree({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "600"],
   style: ["normal", "italic"],
   variable: "--font-bai",
 });
 const geistMono = Geist_Mono({
+  preload: false,
   subsets: ["latin"],
   variable: "--font-geist-mono",
 });

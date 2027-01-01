@@ -99,6 +99,7 @@
       "entries": [
         {
           "title": "suuuperXO",
+          "caseSlug": "suuuperxo",
           "url": "https://apps.apple.com/us/app/suuuperxo/id6846118685",
           "detail": "Flutter, Dart, Firebase",
           "period": "2026",
@@ -116,6 +117,7 @@
         },
         {
           "title": "PasteItLive",
+          "caseSlug": "pasteitlive",
           "period": "2026",
           "detail": "Next.js, Convex, Hono, Cloudflare R2",
           "url": "https://pasteit.live",
@@ -125,6 +127,7 @@
         },
         {
           "title": "Personal Knowledge MCP Server",
+          "caseSlug": "personal-knowledge-mcp",
           "period": "2026",
           "detail": "TypeScript, Node.js, MCP SDK, Docker",
           "points": [
@@ -133,6 +136,7 @@
         },
         {
           "title": "EVChargee",
+          "caseSlug": "evchargee",
           "period": "2026",
           "detail": "React Native, Expo, TypeScript, SQLite",
           "points": [

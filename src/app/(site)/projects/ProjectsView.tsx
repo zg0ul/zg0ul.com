@@ -1,3 +1,5 @@
+import JsonLd from "@/components/site/JsonLd";
+import { collectionGraph } from "@/lib/seo/jsonld";
 import LetterRise from "@/components/site/LetterRise";
 import ResolveHeading from "@/components/site/ResolveHeading";
 import ProjectBrowser from "@/components/site/ProjectBrowser";
@@ -9,6 +11,7 @@ export default async function ProjectsPage({ ar }: { ar: boolean }) {
 
   return (
     <>
+      <JsonLd data={collectionGraph(ar)} />
       <section
         aria-labelledby="pj-title"
         data-dither="0.3"
